@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ENTERPRISE_INTEGRATIONS } from "../../data/illustrative-enterprise-data/enterpriseDataset";
 import "./enterprise-visuals.css";
 
@@ -147,6 +148,213 @@ export function EnterpriseIntegrationExhibit() {
         Integration architecture, edition compatibility, and synchronization cadence are assessed
         during technical discovery. Bank reconciliation uses email or WhatsApp statement intake.
       </p>
+    </div>
+  );
+}
+
+const CONSEQUENCE_EVENTS = [
+  {
+    id: "delay",
+    label: "Customer payment delayed",
+    affected: ["Receivables", "Cash", "Supplier Obligations"],
+    explanation:
+      "A delayed receipt on a major B2B invoice tightens near-term cash availability, requiring collection follow-up and review of scheduled supplier payouts.",
+  },
+  {
+    id: "po-increase",
+    label: "Purchase commitment increased",
+    affected: ["Procurement", "Supplier Obligations", "Inventory", "Cash"],
+    explanation:
+      "Higher raw material commitments increase upcoming accounts payable and warehouse stock levels, shifting working capital requirements.",
+  },
+  {
+    id: "inventory-shift",
+    label: "Inventory allocation changed",
+    affected: ["Inventory", "Sales Commitments", "Receivables"],
+    explanation:
+      "Reallocating stock between plants or depots affects order fulfilment timing and downstream customer invoicing.",
+  },
+  {
+    id: "recon-exception",
+    label: "Invoice requires reconciliation",
+    affected: ["GST & Compliance", "Receivables", "Cash"],
+    explanation:
+      "A mismatch between books and GSTR-2B or an unmapped bank statement line pauses close verification until resolved by your team.",
+  },
+];
+
+export function FinancialConsequenceMap() {
+  const [eventId, setEventId] = useState(CONSEQUENCE_EVENTS[0].id);
+  const current =
+    CONSEQUENCE_EVENTS.find((e) => e.id === eventId) || CONSEQUENCE_EVENTS[0];
+
+  const nodes = [
+    "Sales Commitments",
+    "Customer Credit",
+    "Inventory",
+    "Procurement",
+    "Receivables",
+    "Supplier Obligations",
+    "Cash",
+    "GST & Compliance",
+  ];
+
+  return (
+    <div className="ent-exhibit" role="region" aria-label="Enterprise Financial Consequence Map">
+      <div className="ent-exhibit-head">
+        <div>
+          <span className="ent-mono-label">Dependency Visualization · Illustrative</span>
+          <h4 className="ent-exhibit-title">Every Operational Decision Has a Financial Consequence</h4>
+        </div>
+        <span className="ent-tag">Select Event</span>
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1.25rem" }} role="tablist" aria-label="Business Events">
+        {CONSEQUENCE_EVENTS.map((ev) => {
+          const active = ev.id === eventId;
+          return (
+            <button
+              key={ev.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setEventId(ev.id)}
+              style={{
+                padding: "0.5rem 0.9rem",
+                border: `1px solid ${active ? "#185FA5" : "#DCE3EC"}`,
+                background: active ? "#185FA5" : "#FAFAFC",
+                color: active ? "#FFFFFF" : "#1F2937",
+                fontSize: "0.86rem",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {ev.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "0.65rem", marginBottom: "1.25rem" }}>
+        {nodes.map((node) => {
+          const isAffected = current.affected.includes(node);
+          return (
+            <div
+              key={node}
+              style={{
+                padding: "0.85rem",
+                border: `1.5px solid ${isAffected ? "#185FA5" : "#DCE3EC"}`,
+                background: isAffected ? "#EAF3FC" : "#FAFAFC",
+                color: isAffected ? "#101828" : "#4B5563",
+                fontWeight: isAffected ? 700 : 500,
+                fontSize: "0.9rem",
+              }}
+            >
+              {node}
+              {isAffected && (
+                <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", color: "#185FA5", marginTop: "4px" }}>
+                  IMPACTED
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <p style={{ margin: 0, fontSize: "0.98rem", lineHeight: 1.6, color: "#1F2937" }}>
+        {current.explanation}
+      </p>
+    </div>
+  );
+}
+
+const ROLES_OVERSIGHT = [
+  {
+    id: "cfo",
+    label: "CFO",
+    focus: ["Working Capital", "Liquidity Outlook", "Group Governance"],
+    note: "Needs consolidated visibility across receivables, payables, and inventory capital without waiting for manual spreadsheets.",
+  },
+  {
+    id: "controller",
+    label: "Finance Controller",
+    focus: ["Close Readiness", "Bank Reconciliation", "Policy Exceptions"],
+    note: "Monitors unmapped Email/WhatsApp bank statement lines, inter-unit cut-offs, and pending approval sign-offs.",
+  },
+  {
+    id: "procurement",
+    label: "Procurement Leader",
+    focus: ["PO Commitments", "Vendor Terms", "GSTR-2B Holds"],
+    note: "Tracks supplier invoice variances and coordinates with finance on vendor GST compliance holds.",
+  },
+  {
+    id: "operations",
+    label: "Operations Leader",
+    focus: ["Plant & Depot Stock", "Fulfilment Timing", "Slow-Moving SKUs"],
+    note: "Aligns inventory allocation and reorder decisions with working capital priorities.",
+  },
+  {
+    id: "compliance",
+    label: "Compliance & Tax",
+    focus: ["GSTR-2B Matching", "ITC Exceptions", "Audit Context"],
+    note: "Identifies missing supplier filings and tax classification variances ahead of statutory preparation.",
+  },
+  {
+    id: "it",
+    label: "IT & Integration",
+    focus: ["ERP Coexistence", "IAM Governance", "Channel Setup"],
+    note: "Evaluates Tally, Zoho, SAP, Email, and WhatsApp Business integration architecture.",
+  },
+];
+
+export function RolePerspectiveExhibit() {
+  const [roleId, setRoleId] = useState(ROLES_OVERSIGHT[0].id);
+  const current = ROLES_OVERSIGHT.find((r) => r.id === roleId) || ROLES_OVERSIGHT[0];
+
+  return (
+    <div className="ent-exhibit--porcelain" role="region" aria-label="Enterprise Role Oversight Perspective">
+      <div className="ent-exhibit-head">
+        <div>
+          <span className="ent-mono-label">Shared Spatial Context</span>
+          <h4 className="ent-exhibit-title">Different Responsibilities. Shared Financial Context.</h4>
+        </div>
+        <span className="ent-tag ent-tag--violet">Role Perspective</span>
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1.25rem" }} role="tablist" aria-label="Enterprise Roles">
+        {ROLES_OVERSIGHT.map((r) => {
+          const active = r.id === roleId;
+          return (
+            <button
+              key={r.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setRoleId(r.id)}
+              style={{
+                padding: "0.5rem 0.9rem",
+                border: `1px solid ${active ? "#101828" : "#DCE3EC"}`,
+                background: active ? "#101828" : "#FFFFFF",
+                color: active ? "#FFFFFF" : "#1F2937",
+                fontSize: "0.86rem",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {r.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.85rem" }}>
+        {current.focus.map((f) => (
+          <span key={f} className="ent-tag">
+            {f}
+          </span>
+        ))}
+      </div>
+      <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.6, color: "#1F2937" }}>{current.note}</p>
     </div>
   );
 }

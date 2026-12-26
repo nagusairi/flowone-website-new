@@ -1,0 +1,208 @@
+/* flowOne for Enterprises — Variation B: The Enterprise Intelligence Fabric */
+.entb-page {
+  background: #ffffff;
+  color: #101828;
+  font-family: "Lorin", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-top: 0;
+  overflow-x: clip;
+}
+
+.entb-wrap {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.entb-display {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
+  color: #101828;
+  margin: 0;
+}
+
+.entb-hero {
+  padding: clamp(2.75rem, 5.5vw, 4.75rem) 0 clamp(3rem, 5.5vw, 4.75rem);
+  background: radial-gradient(circle at 75% 15%, #eaf3fc 0%, #fafafc 55%, #ffffff 100%);
+  border-bottom: 1px solid #dce3ec;
+}
+
+.entb-hero-title {
+  font-size: clamp(3.3rem, 7vw, 6.8rem);
+  margin: 0 0 1.2rem;
+}
+
+.entb-hero-title span {
+  color: #185fa5;
+}
+
+.entb-lead {
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  line-height: 1.65;
+  color: #374151;
+  margin: 0 0 1.8rem;
+  max-width: 60ch;
+}
+
+.entb-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.entb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #185fa5;
+  color: #ffffff;
+  border: 1px solid #185fa5;
+  padding: 0.85rem 1.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.entb-btn-primary:hover {
+  background: #134d87;
+}
+
+.entb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #101828;
+  border: 1px solid #cbd5e1;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.entb-btn-secondary:hover {
+  border-color: #185fa5;
+  background: #f8fafc;
+}
+
+.entb-section {
+  padding: clamp(3.75rem, 6.5vw, 5.75rem) 0;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.entb-section--porcelain {
+  background: #fafafc;
+}
+
+.entb-section--lavender {
+  background: linear-gradient(180deg, #ffffff 0%, #f0eeff 52%, #eaf3fc 100%);
+}
+
+.entb-h2 {
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  margin: 0.65rem 0 1rem;
+}
+
+.entb-h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  margin: 0 0 0.65rem;
+}
+
+.entb-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .entb-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.entb-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.4rem 0;
+}
+
+.entb-tab {
+  padding: 0.55rem 0.95rem;
+  border: 1px solid #dce3ec;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.entb-tab[aria-selected="true"],
+.entb-tab[aria-pressed="true"],
+.entb-tab--active {
+  background: #185fa5;
+  color: #ffffff;
+  border-color: #185fa5;
+}
+
+.entb-faq-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  margin-top: 1.75rem;
+  border-top: 2px solid #101828;
+}
+
+.entb-faq-item {
+  border-bottom: 1px solid #dce3ec;
+}
+
+.entb-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0.25rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #101828;
+  cursor: pointer;
+}
+
+.entb-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.entb-faq-panel--open {
+  grid-template-rows: 1fr;
+}
+
+.entb-faq-inner {
+  overflow: hidden;
+}
+
+.entb-faq-answer {
+  padding: 0 0.25rem 1.25rem;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #374151;
+}
+
+.entb-closing {
+  padding: clamp(4.25rem, 7.5vw, 6.5rem) 0;
+  background: radial-gradient(circle at 50% 20%, #eaf3fc 0%, #f0eeff 48%, #ffffff 100%);
+  border-top: 1px solid #dce3ec;
+}

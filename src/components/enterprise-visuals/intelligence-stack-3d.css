@@ -1,0 +1,186 @@
+/* Scroll-Driven 3D Intelligence Stack */
+.is3d-section {
+  position: relative;
+  background: radial-gradient(circle at 72% 45%, #eaf3fc 0%, #fafafc 55%, #ffffff 100%);
+  border-top: 1px solid #dce3ec;
+  border-bottom: 1px solid #dce3ec;
+  overflow: clip;
+}
+
+.is3d-pinned-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+}
+
+.is3d-grid {
+  max-width: 1360px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.39fr) minmax(0, 0.61fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (max-width: 1023px) {
+  .is3d-pinned-wrap {
+    min-height: auto;
+    padding: 3.5rem 0;
+  }
+  .is3d-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.is3d-progress-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.is3d-phase-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #dce3ec;
+  background: #ffffff;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.is3d-phase-pill--active {
+  background: #185fa5;
+  border-color: #185fa5;
+  color: #ffffff;
+}
+
+.is3d-cap-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.is3d-cap-chip {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #cfe2f7;
+  background: #eaf3fc;
+  color: #185fa5;
+}
+
+/* 3D Stage */
+.is3d-stage {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1350px;
+}
+
+@media (max-width: 640px) {
+  .is3d-stage {
+    height: 360px;
+  }
+}
+
+.is3d-scene {
+  position: relative;
+  width: 420px;
+  height: 320px;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-28deg);
+}
+
+@media (max-width: 640px) {
+  .is3d-scene {
+    width: 260px;
+    height: 220px;
+  }
+}
+
+.is3d-slab {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+  will-change: transform, opacity;
+  box-shadow: 0 18px 34px rgba(16, 24, 40, 0.08);
+}
+
+.is3d-slab-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  border-radius: 0 0 10px 10px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+
+/* Material Presets */
+.is3d-slab--optical {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #cbd5e1;
+}
+.is3d-slab--optical.is3d-slab--upper {
+  background: rgba(234, 243, 252, 0.72);
+  backdrop-filter: blur(8px);
+  border-color: #93c5fd;
+}
+.is3d-slab--optical.is3d-slab--intel {
+  background: rgba(240, 238, 255, 0.78);
+  backdrop-filter: blur(8px);
+  border-color: #534ab7;
+}
+
+.is3d-slab--frosted {
+  background: rgba(234, 243, 252, 0.58);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid #93c5fd;
+}
+
+.is3d-slab--porcelain {
+  background: #ffffff;
+  border: 1.5px solid #101828;
+}
+
+.is3d-slab--active {
+  border-color: #185fa5 !important;
+  box-shadow: 0 22px 44px rgba(24, 95, 165, 0.16);
+}
+
+.is3d-slab-num {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #185fa5;
+}
+
+.is3d-slab-title {
+  font-family: "Lorin", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #101828;
+}
+
+.is3d-slab-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  color: #4b5563;
+}

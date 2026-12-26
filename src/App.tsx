@@ -43,6 +43,7 @@ type AppView =
   | "business-without-silos"
   | "enterprise-hub"
   | "executive-briefing"
+  | "intelligence-fabric"
   | "enterprise-visual-lab";
 
 function resolveInitialView(): AppView {
@@ -112,7 +113,11 @@ export default function App() {
         url.pathname = "/for-smes/";
         if (nextView === "sme-hub") url.searchParams.delete("view");
         else url.searchParams.set("view", nextView);
-      } else if (nextView === "enterprise-hub" || nextView === "executive-briefing") {
+      } else if (
+        nextView === "enterprise-hub" ||
+        nextView === "executive-briefing" ||
+        nextView === "intelligence-fabric"
+      ) {
         url.pathname = "/for-enterprises/";
         if (nextView === "enterprise-hub") url.searchParams.delete("view");
         else url.searchParams.set("view", nextView);
@@ -147,6 +152,10 @@ export default function App() {
       ) : view === "executive-briefing" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Variation A...</div>}>
           <EnterpriseHub initialVariation="executive-briefing" />
+        </Suspense>
+      ) : view === "intelligence-fabric" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Variation B...</div>}>
+          <EnterpriseHub initialVariation="intelligence-fabric" />
         </Suspense>
       ) : view === "enterprise-visual-lab" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Visual Lab...</div>}>
@@ -237,6 +246,7 @@ export default function App() {
         view !== "sme-visual-lab" &&
         view !== "enterprise-hub" &&
         view !== "executive-briefing" &&
+        view !== "intelligence-fabric" &&
         view !== "enterprise-visual-lab" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">

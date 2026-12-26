@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { ENTERPRISE_VARIATIONS, EnterpriseVariationId } from "./enterpriseVariationRegistry";
 
 const EnterpriseExecutiveBriefing = lazy(() => import("./EnterpriseExecutiveBriefing"));
+const EnterpriseIntelligenceFabric = lazy(() => import("./EnterpriseIntelligenceFabric"));
 
 interface EnterpriseHubProps {
   initialVariation?: EnterpriseVariationId | "hub";
@@ -122,6 +123,10 @@ export default function EnterpriseHub({ initialVariation = "hub" }: EnterpriseHu
       {selected === "executive-briefing" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading Enterprise Variation A...</div>}>
           <EnterpriseExecutiveBriefing />
+        </Suspense>
+      ) : selected === "intelligence-fabric" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading Enterprise Variation B...</div>}>
+          <EnterpriseIntelligenceFabric />
         </Suspense>
       ) : (
         <main style={{ maxWidth: "1280px", marginInline: "auto", padding: "clamp(2.5rem, 5vw, 4.5rem) 1.5rem" }}>

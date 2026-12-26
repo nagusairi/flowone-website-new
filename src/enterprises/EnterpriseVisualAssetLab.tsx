@@ -6,7 +6,13 @@ import {
   DepartmentalFlowExhibit,
   EnterpriseIntegrationExhibit,
   ExecutiveSignalExhibit,
+  FinancialConsequenceMap,
+  RolePerspectiveExhibit,
 } from "../components/enterprise-visuals/EnterpriseExhibits";
+import {
+  IntelligenceStack3D,
+  StackMaterialPreset,
+} from "../components/enterprise-visuals/IntelligenceStack3D";
 import {
   EnterpriseCloseAndGstLedgers,
   EnterpriseExecutiveBrief,
@@ -16,6 +22,7 @@ import {
 export default function EnterpriseVisualAssetLab() {
   const [demoOpen, setDemoOpen] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [material, setMaterial] = useState<StackMaterialPreset>("optical");
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -59,7 +66,34 @@ export default function EnterpriseVisualAssetLab() {
               Corporate editorial exhibits, governance matrices, and executive briefs for `/for-enterprises/`.
             </p>
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+            <div style={{ display: "flex", gap: "4px" }} role="group" aria-label="3D Stack Material Presets">
+              {(
+                [
+                  { id: "frosted", label: "A: Frosted Glass" },
+                  { id: "porcelain", label: "B: Porcelain" },
+                  { id: "optical", label: "C: Optical (Default)" },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={material === m.id}
+                  onClick={() => setMaterial(m.id)}
+                  style={{
+                    padding: "0.45rem 0.75rem",
+                    border: "1px solid #101828",
+                    background: material === m.id ? "#185FA5" : "#FFFFFF",
+                    color: material === m.id ? "#FFFFFF" : "#101828",
+                    fontSize: "0.8rem",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               aria-pressed={reducedMotion}
@@ -69,15 +103,18 @@ export default function EnterpriseVisualAssetLab() {
               Reduced Motion: {reducedMotion ? "ON" : "OFF"}
             </button>
             <a
-              href="/for-enterprises/?view=executive-briefing"
+              href="/for-enterprises/?view=intelligence-fabric"
               style={{ padding: "0.5rem 0.9rem", border: "1px solid #101828", background: "#101828", color: "#FFFFFF", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}
             >
-              View Enterprise Variation A →
+              View Enterprise Variation B →
             </a>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
+          <IntelligenceStack3D material={material} staticPreview />
+          <FinancialConsequenceMap />
+          <RolePerspectiveExhibit />
           <ExecutiveSignalExhibit reducedMotion={reducedMotion} />
           <DepartmentalFlowExhibit />
           <EnterpriseGovernanceMatrix />
