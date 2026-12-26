@@ -29,7 +29,7 @@
   font-family: var(--me-font-body);
   line-height: 1.55;
   overflow-x: clip;
-  padding-top: 76px;
+  padding-top: 0;
 }
 
 .me-container {
