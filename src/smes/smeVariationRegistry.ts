@@ -1,0 +1,65 @@
+export type SmeVariationId =
+  | "connected-control"
+  | "business-in-motion"
+  | "architecture-of-control"
+  | "working-capital-journey"
+  | "sme-financial-os"
+  | "business-without-silos";
+
+export interface SmeVariationMeta {
+  id: SmeVariationId;
+  code: string;
+  name: string;
+  description: string;
+  implemented: boolean;
+}
+
+export const SME_VARIATIONS: SmeVariationMeta[] = [
+  {
+    id: "connected-control",
+    code: "A",
+    name: "Connected Control",
+    description:
+      "Technical editorial framing + deconstructed bento grid + Working Capital Command Centre.",
+    implemented: true,
+  },
+  {
+    id: "business-in-motion",
+    code: "B",
+    name: "The Business in Motion",
+    description: "Reserved for future SME variation B.",
+    implemented: false,
+  },
+  {
+    id: "architecture-of-control",
+    code: "C",
+    name: "The Architecture of Control",
+    description: "Reserved for future SME variation C.",
+    implemented: false,
+  },
+  {
+    id: "working-capital-journey",
+    code: "D",
+    name: "The Working Capital Journey",
+    description: "Reserved for future SME variation D.",
+    implemented: false,
+  },
+  {
+    id: "sme-financial-os",
+    code: "E",
+    name: "The SME Financial OS",
+    description: "Reserved for future SME variation E.",
+    implemented: false,
+  },
+  {
+    id: "business-without-silos",
+    code: "F",
+    name: "Business Without Silos",
+    description: "Reserved for future SME variation F.",
+    implemented: false,
+  },
+];
+
+export function isSmeVariationId(value: string | null): value is SmeVariationId {
+  return SME_VARIATIONS.some((v) => v.id === value && v.implemented);
+}

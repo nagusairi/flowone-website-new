@@ -20,8 +20,18 @@ import {
   IntegrationConvergenceDiagram,
   UnrestrictedFlowDiagram,
 } from "../components/startup-visuals/StartupChartsAndDiagrams";
+import {
+  SmeCopilotSimulation,
+  SmeFinancialClosePanel,
+  SmeGstAndBankReconPanels,
+  SmeWorkingCapitalCommandCentre,
+} from "../components/sme-visuals/SmeDashboards";
+import {
+  FinanceOpsArchitectureDiagram,
+  SmeReceivablesAgeingChart,
+} from "../components/sme-visuals/SmeDiagrams";
 
-type Category = "All" | "Dashboards" | "Diagrams & Charts" | "Copilot";
+type Category = "All" | "Dashboards" | "Diagrams & Charts" | "Copilot" | "SMEs";
 
 export default function StartupsVisualAssetLab() {
   const [demoOpen, setDemoOpen] = useState(false);
@@ -141,6 +151,48 @@ export default function StartupsVisualAssetLab() {
         variations: "Variations A–F",
         node: <FinanceCopilotDashboard />,
       },
+      {
+        id: "sme-command-centre",
+        title: "SME Working Capital Command Centre",
+        category: "SMEs" as const,
+        variations: "SME Variation A",
+        node: <SmeWorkingCapitalCommandCentre />,
+      },
+      {
+        id: "sme-ageing",
+        title: "SME Receivables Ageing Breakdown",
+        category: "SMEs" as const,
+        variations: "SME Variation A",
+        node: <SmeReceivablesAgeingChart />,
+      },
+      {
+        id: "sme-ops-finance",
+        title: "SME Finance & Operations Architecture",
+        category: "SMEs" as const,
+        variations: "SME Variation A",
+        node: <FinanceOpsArchitectureDiagram />,
+      },
+      {
+        id: "sme-gst-bank",
+        title: "SME GST & Bank Statement Reconciliation",
+        category: "SMEs" as const,
+        variations: "SME Variation A",
+        node: <SmeGstAndBankReconPanels />,
+      },
+      {
+        id: "sme-close",
+        title: "SME Financial Close & Control Checklist",
+        category: "SMEs" as const,
+        variations: "SME Variation A",
+        node: <SmeFinancialClosePanel />,
+      },
+      {
+        id: "sme-copilot",
+        title: "SME Finance Copilot Simulation",
+        category: "SMEs" as const,
+        variations: "SME Variation A",
+        node: <SmeCopilotSimulation />,
+      },
     ],
     [reducedMotion, cashAlt]
   );
@@ -228,7 +280,7 @@ export default function StartupsVisualAssetLab() {
           }}
         >
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            {(["All", "Dashboards", "Diagrams & Charts", "Copilot"] as const).map((cat) => (
+            {(["All", "Dashboards", "Diagrams & Charts", "Copilot", "SMEs"] as const).map((cat) => (
               <button
                 key={cat}
                 type="button"

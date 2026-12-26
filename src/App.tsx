@@ -4,6 +4,7 @@ import NewHomepage from "./NewHomepage";
 import FinalHomepage from "./FinalHomepage";
 import FlowoneFinal from "./FlowoneFinal";
 import { STARTUPS_VARIATIONS, isStartupsVariationId } from "./startups/variationRegistry";
+import { isSmeVariationId } from "./smes/smeVariationRegistry";
 
 const MegaMenuHandoffViewer = lazy(() => import("./components/MegaMenuHandoffViewer"));
 const StartupsStructuredMomentum = lazy(() => import("./startups/StartupsStructuredMomentum"));
@@ -12,6 +13,7 @@ const StartupsMomentumEffect = lazy(() => import("./startups/StartupsMomentumEff
 const StartupsArchitecturalPrecision = lazy(() => import("./startups/StartupsArchitecturalPrecision"));
 const StartupsHub = lazy(() => import("./startups/StartupsHub"));
 const StartupsVisualAssetLab = lazy(() => import("./startups/StartupsVisualAssetLab"));
+const SmeHub = lazy(() => import("./smes/SmeHub"));
 
 type AppView =
   | "final"
@@ -27,7 +29,9 @@ type AppView =
   | "growth-narrative"
   | "living-financial-os"
   | "beyond-the-canvas"
-  | "startups-visual-lab";
+  | "startups-visual-lab"
+  | "sme-hub"
+  | "connected-control";
 
 function resolveInitialView(): AppView {
   if (typeof window === "undefined") return "final";
@@ -41,6 +45,8 @@ function resolveInitialView(): AppView {
   if (v === "momentum-effect") return "momentum-effect";
   if (v === "structured-momentum-a1") return "structured-momentum-a1";
   if (path.startsWith("/design-lab/startups-visuals")) return "startups-visual-lab";
+  if (isSmeVariationId(v)) return v;
+  if (path.startsWith("/for-smes")) return "sme-hub";
   if (isStartupsVariationId(v)) return v;
   if (path.startsWith("/for-startups")) return "startups-hub";
   if (v === "final" || path === "/final") return "final";
@@ -78,6 +84,10 @@ export default function App() {
         url.pathname = "/for-startups/";
         if (nextView === "startups-hub") url.searchParams.delete("view");
         else url.searchParams.set("view", nextView);
+      } else if (nextView === "sme-hub" || nextView === "connected-control") {
+        url.pathname = "/for-smes/";
+        if (nextView === "sme-hub") url.searchParams.delete("view");
+        else url.searchParams.set("view", nextView);
       } else if (nextView === "startups-visual-lab") {
         url.pathname = "/design-lab/startups-visuals/";
         url.searchParams.delete("view");
@@ -99,7 +109,15 @@ export default function App() {
 
   return (
     <>
-      {view === "startups-visual-lab" ? (
+      {view === "sme-hub" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Hub...</div>}>
+          <SmeHub initialVariation="hub" />
+        </Suspense>
+      ) : view === "connected-control" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Variation A...</div>}>
+          <SmeHub initialVariation="connected-control" />
+        </Suspense>
+      ) : view === "startups-visual-lab" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Visual Asset Lab...</div>}>
           <StartupsVisualAssetLab />
         </Suspense>
@@ -142,6 +160,8 @@ export default function App() {
         view !== "living-financial-os" &&
         view !== "beyond-the-canvas" &&
         view !== "startups-visual-lab" &&
+        view !== "sme-hub" &&
+        view !== "connected-control" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">
             <span className="flowone-switcher-tag">
