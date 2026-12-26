@@ -403,3 +403,177 @@ export function FlowBreaksDiagram() {
     </div>
   );
 }
+
+export const CONTROL_STACK_LAYERS = [
+  {
+    id: "ai-intelligence",
+    number: "05",
+    name: "AI Intelligence",
+    summary: "AI assistance, forecasting and predictive insights.",
+    fill: "#534AB7",
+    text: "#FFFFFF",
+    stroke: "#4338CA",
+  },
+  {
+    id: "governance-control",
+    number: "04",
+    name: "Governance & Control",
+    summary: "GST workflows, reconciliation, approvals and financial close.",
+    fill: "#185FA5",
+    text: "#FFFFFF",
+    stroke: "#134D87",
+  },
+  {
+    id: "connected-operations",
+    number: "03",
+    name: "Connected Operations",
+    summary: "Procurement, suppliers, inventory and warehouse activities.",
+    fill: "#CFE2F7",
+    text: "#101828",
+    stroke: "#93C5FD",
+  },
+  {
+    id: "working-capital",
+    number: "02",
+    name: "Working Capital",
+    summary: "Receivables, collections, credit, cash and payables.",
+    fill: "#EAF3FC",
+    text: "#101828",
+    stroke: "#BFDBFE",
+  },
+  {
+    id: "financial-foundation",
+    number: "01",
+    name: "Financial Foundation",
+    summary: "Accounting, documents and reporting.",
+    fill: "#F5F5F7",
+    text: "#101828",
+    stroke: "#DCE3EC",
+  },
+];
+
+export function BusinessControlStackDiagram({
+  selectedId = "governance-control",
+  onSelect,
+  assembled = false,
+}: {
+  selectedId?: string;
+  onSelect?: (id: string) => void;
+  assembled?: boolean;
+}) {
+  return (
+    <div className="sme-card" role="region" aria-label="The Business Control Stack Five-Layer Architecture">
+      <svg
+        viewBox="0 0 540 310"
+        style={{ width: "100%", height: "auto", display: "block" }}
+        role="img"
+        aria-label="Five-layer Business Control Stack: Financial Foundation, Working Capital, Connected Operations, Governance and Control, and AI Intelligence"
+      >
+        {/* Vertical structural axis */}
+        <line x1="270" y1="16" x2="270" y2="294" stroke="#534AB7" strokeWidth="1.5" strokeDasharray="4 4" />
+
+        {CONTROL_STACK_LAYERS.map((layer, idx) => {
+          const isSelected = layer.id === selectedId;
+          const y = assembled ? 32 + idx * 46 : 20 + idx * 54;
+          return (
+            <g
+              key={layer.id}
+              role={onSelect ? "button" : undefined}
+              tabIndex={onSelect ? 0 : undefined}
+              aria-pressed={onSelect ? isSelected : undefined}
+              aria-label={`Layer ${layer.number}: ${layer.name}`}
+              onClick={() => onSelect && onSelect(layer.id)}
+              onKeyDown={(e) => {
+                if (onSelect && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  onSelect(layer.id);
+                }
+              }}
+              style={{ cursor: onSelect ? "pointer" : "default" }}
+            >
+              <rect
+                x={isSelected ? 52 : 64}
+                y={y}
+                width={isSelected ? 436 : 412}
+                height="40"
+                rx="6"
+                fill={layer.fill}
+                stroke={isSelected ? "#101828" : layer.stroke}
+                strokeWidth={isSelected ? "2" : "1.25"}
+              />
+              <text
+                x="84"
+                y={y + 24}
+                fontSize="11"
+                fontWeight="700"
+                fill={layer.text}
+                fontFamily="IBM Plex Mono, monospace"
+              >
+                {layer.number}
+              </text>
+              <text
+                x="118"
+                y={y + 24}
+                fontSize="13"
+                fontWeight="700"
+                fill={layer.text}
+                fontFamily="Lorin, sans-serif"
+              >
+                {layer.name}
+              </text>
+              <text
+                x="462"
+                y={y + 24}
+                textAnchor="end"
+                fontSize="10"
+                fill={layer.text}
+                opacity="0.85"
+                fontFamily="IBM Plex Mono, monospace"
+              >
+                {isSelected ? "ACTIVE" : "LAYER"}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+export function FragmentedStructureDiagram() {
+  const blocks = [
+    { x: 24, y: 24, title: "Receivables", note: "Overdue follow-ups" },
+    { x: 224, y: 24, title: "Bank Statements", note: "Email / WhatsApp PDFs" },
+    { x: 424, y: 24, title: "GST Registers", note: "GSTR-2B exceptions" },
+    { x: 114, y: 120, title: "Inventory", note: "Capital tied in stock" },
+    { x: 334, y: 120, title: "Approvals & Chat", note: "Unlinked threads" },
+  ];
+
+  return (
+    <div className="sme-card sme-card--soft" role="region" aria-label="Disconnected SME Business Components">
+      <svg
+        viewBox="0 0 610 198"
+        style={{ width: "100%", height: "auto", display: "block" }}
+        role="img"
+        aria-label="Separate business components with incomplete connections"
+      >
+        <line x1="184" y1="54" x2="224" y2="54" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="4 4" />
+        <line x1="384" y1="54" x2="424" y2="54" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="4 4" />
+        <line x1="194" y1="120" x2="290" y2="84" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="4 4" />
+        <line x1="414" y1="120" x2="340" y2="84" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="4 4" />
+
+        {blocks.map((b) => (
+          <g key={b.title}>
+            <rect x={b.x} y={b.y} width="160" height="58" rx="6" fill="#FFFFFF" stroke="#DCE3EC" />
+            <text x={b.x + 12} y={b.y + 25} fontSize="13" fontWeight="700" fill="#101828" fontFamily="Lorin, sans-serif">
+              {b.title}
+            </text>
+            <text x={b.x + 12} y={b.y + 43} fontSize="10.5" fill="#4B5563" fontFamily="IBM Plex Mono, monospace">
+              {b.note}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}

@@ -1,0 +1,258 @@
+/* flowOne for SMEs — Variation C: The Architecture of Control (Swiss Minimalism) */
+.smec-page {
+  background: #ffffff;
+  color: #101828;
+  font-family: "Lorin", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-top: 0;
+  overflow-x: hidden;
+}
+
+.smec-wrap {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.smec-display {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 0.93;
+  color: #101828;
+  margin: 0;
+}
+
+.smec-hero {
+  padding: clamp(2.75rem, 5vw, 4.75rem) 0 clamp(3rem, 5.5vw, 5rem);
+  background: #ffffff;
+  border-bottom: 1px solid #dce3ec;
+}
+
+.smec-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .smec-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smec-hero-title {
+  font-size: clamp(3.3rem, 6.8vw, 6.75rem);
+  margin: 1rem 0 1.25rem;
+}
+
+.smec-hero-title span {
+  color: #185fa5;
+}
+
+.smec-lead {
+  font-size: clamp(1.02rem, 1.2vw, 1.16rem);
+  line-height: 1.65;
+  color: #374151;
+  margin: 0 0 1.85rem;
+  max-width: 58ch;
+}
+
+.smec-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.smec-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #185fa5;
+  color: #ffffff;
+  border: 1px solid #185fa5;
+  border-radius: 6px;
+  padding: 0.85rem 1.65rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.smec-btn-primary:hover {
+  background: #134d87;
+}
+
+.smec-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #101828;
+  border: 1px solid #dce3ec;
+  border-radius: 6px;
+  padding: 0.85rem 1.55rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.smec-btn-secondary:hover {
+  border-color: #185fa5;
+  background: #fafafc;
+}
+
+.smec-section {
+  padding: clamp(4rem, 6.5vw, 5.75rem) 0;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.smec-section--porcelain {
+  background: #fafafc;
+}
+
+.smec-section--soft {
+  background: #f5f5f7;
+}
+
+.smec-h2 {
+  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+  margin: 0.85rem 0 1rem;
+}
+
+.smec-h3 {
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.smec-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.smec-split--reverse {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+@media (max-width: 960px) {
+  .smec-split,
+  .smec-split--reverse {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smec-open-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #dce3ec;
+}
+
+@media (max-width: 900px) {
+  .smec-open-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smec-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.smec-tab {
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #dce3ec;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.smec-tab[aria-selected="true"],
+.smec-tab[aria-pressed="true"],
+.smec-tab--active {
+  background: #185fa5;
+  color: #ffffff;
+  border-color: #185fa5;
+}
+
+.smec-index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2.5rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid #dce3ec;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .smec-index-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smec-faq-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 920px;
+  margin-top: 1.75rem;
+  border-top: 1px solid #dce3ec;
+}
+
+.smec-faq-item {
+  border-bottom: 1px solid #dce3ec;
+}
+
+.smec-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 0.25rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #101828;
+  cursor: pointer;
+}
+
+.smec-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smec-faq-panel--open {
+  grid-template-rows: 1fr;
+}
+
+.smec-faq-inner {
+  overflow: hidden;
+}
+
+.smec-faq-answer {
+  padding: 0 0.25rem 1.25rem;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #374151;
+}
+
+.smec-closing {
+  padding: clamp(4rem, 7vw, 6.25rem) 0;
+  background: #fafafc;
+}

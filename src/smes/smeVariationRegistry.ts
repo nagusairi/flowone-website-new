@@ -35,8 +35,9 @@ export const SME_VARIATIONS: SmeVariationMeta[] = [
     id: "architecture-of-control",
     code: "C",
     name: "The Architecture of Control",
-    description: "Reserved for future SME variation C.",
-    implemented: false,
+    description:
+      "Swiss architectural minimalism anchored by the five-layer Business Control Stack.",
+    implemented: true,
   },
   {
     id: "working-capital-journey",

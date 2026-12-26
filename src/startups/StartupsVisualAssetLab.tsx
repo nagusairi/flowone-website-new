@@ -27,9 +27,11 @@ import {
   SmeWorkingCapitalCommandCentre,
 } from "../components/sme-visuals/SmeDashboards";
 import {
+  BusinessControlStackDiagram,
   BusinessCurrentHeroDiagram,
   FinanceOpsArchitectureDiagram,
   FlowBreaksDiagram,
+  FragmentedStructureDiagram,
   SmeReceivablesAgeingChart,
 } from "../components/sme-visuals/SmeDiagrams";
 
@@ -208,6 +210,20 @@ export default function StartupsVisualAssetLab() {
         category: "SMEs" as const,
         variations: "SME Variation B",
         node: <FlowBreaksDiagram />,
+      },
+      {
+        id: "sme-control-stack",
+        title: "The Business Control Stack (5-Layer Architecture)",
+        category: "SMEs" as const,
+        variations: "SME Variation C",
+        node: <BusinessControlStackDiagram selectedId="governance-control" />,
+      },
+      {
+        id: "sme-fragmented-structure",
+        title: "Disconnected SME Structure Diagram",
+        category: "SMEs" as const,
+        variations: "SME Variation C",
+        node: <FragmentedStructureDiagram />,
       },
     ],
     [reducedMotion, cashAlt]
