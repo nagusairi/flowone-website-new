@@ -187,6 +187,24 @@
   border-color: #534ab7;
 }
 
+/* Precision Monolith (Variation F: matte porcelain + satin glass + restrained cobalt/violet edges) */
+.is3d-slab--precision-monolith {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 250, 252, 0.92) 100%);
+  border: 1px solid #d0d7e2;
+  box-shadow:
+    0 18px 40px rgba(16, 24, 40, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+.is3d-slab--precision-monolith.is3d-slab--upper {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(234, 243, 252, 0.72) 100%);
+  border-color: rgba(24, 95, 165, 0.42);
+}
+.is3d-slab--precision-monolith.is3d-slab--intel {
+  background: linear-gradient(145deg, rgba(250, 250, 252, 0.95) 0%, rgba(240, 238, 255, 0.75) 100%);
+  border-color: rgba(83, 74, 183, 0.46);
+}
+
 .is3d-slab--active {
   border-color: #185fa5 !important;
   box-shadow: 0 22px 44px rgba(24, 95, 165, 0.16);

@@ -31,6 +31,10 @@ import {
   EnterpriseExecutiveBrief,
   EnterpriseGovernanceMatrix,
 } from "../components/enterprise-visuals/EnterpriseBriefAndLedgers";
+import {
+  OperationalRelationshipsDiagram,
+  PrecisionMonolithHero,
+} from "../components/enterprise-visuals/PrecisionMonolithVisuals";
 
 export default function EnterpriseVisualAssetLab() {
   const [demoOpen, setDemoOpen] = useState(false);
@@ -88,6 +92,7 @@ export default function EnterpriseVisualAssetLab() {
                   { id: "optical", label: "C: Optical (Default)" },
                   { id: "cartographic", label: "D: Cartographic Atlas" },
                   { id: "modular", label: "E: Modular Transformation" },
+                  { id: "precision-monolith", label: "F: Precision Monolith" },
                 ] as const
               ).map((m) => (
                 <button
@@ -128,6 +133,10 @@ export default function EnterpriseVisualAssetLab() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
           <IntelligenceStack3D material={material} staticPreview />
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem", alignItems: "center", border: "1px solid #E2E8F0", padding: "1.5rem", background: "#FAFAFC" }}>
+            <PrecisionMonolithHero />
+            <OperationalRelationshipsDiagram />
+          </div>
           <DefaultDecisionTheatrePreview />
           <EnterprisePrioritySelector />
           <GeometricTransformationSculpture assembled />

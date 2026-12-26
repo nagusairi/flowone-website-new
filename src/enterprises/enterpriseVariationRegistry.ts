@@ -4,7 +4,7 @@ export type EnterpriseVariationId =
   | "intelligence-atlas"
   | "enterprise-transformation"
   | "decision-theatre"
-  | "enterprise-var-f";
+  | "precision-institution";
 
 export interface EnterpriseVariationMeta {
   id: EnterpriseVariationId;
@@ -56,11 +56,12 @@ export const ENTERPRISE_VARIATIONS: EnterpriseVariationMeta[] = [
     implemented: true,
   },
   {
-    id: "enterprise-var-f",
+    id: "precision-institution",
     code: "F",
-    name: "Variation F",
-    description: "Reserved for future enterprise design direction F.",
-    implemented: false,
+    name: "The Precision Institution",
+    description:
+      "Institutional minimalism, monumental typography, restrained sculptural monolith, and high-precision financial exhibits.",
+    implemented: true,
   },
 ];
 

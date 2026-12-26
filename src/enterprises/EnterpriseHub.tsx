@@ -6,6 +6,7 @@ const EnterpriseIntelligenceFabric = lazy(() => import("./EnterpriseIntelligence
 const EnterpriseIntelligenceAtlas = lazy(() => import("./EnterpriseIntelligenceAtlas"));
 const EnterpriseTransformation = lazy(() => import("./EnterpriseTransformation"));
 const EnterpriseDecisionTheatrePage = lazy(() => import("./EnterpriseDecisionTheatrePage"));
+const EnterprisePrecisionInstitution = lazy(() => import("./EnterprisePrecisionInstitution"));
 
 interface EnterpriseHubProps {
   initialVariation?: EnterpriseVariationId | "hub";
@@ -142,6 +143,10 @@ export default function EnterpriseHub({ initialVariation = "hub" }: EnterpriseHu
       ) : selected === "decision-theatre" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading Enterprise Variation E...</div>}>
           <EnterpriseDecisionTheatrePage />
+        </Suspense>
+      ) : selected === "precision-institution" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading Enterprise Variation F...</div>}>
+          <EnterprisePrecisionInstitution />
         </Suspense>
       ) : (
         <main style={{ maxWidth: "1280px", marginInline: "auto", padding: "clamp(2.5rem, 5vw, 4.5rem) 1.5rem" }}>
