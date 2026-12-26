@@ -1,0 +1,691 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+/* ==========================================================================
+   flowOne for Startups — Variation B: The Momentum Effect
+   Cinematic Editorial Experience · Scoped under .me-page
+   ========================================================================== */
+
+.me-page {
+  --me-blue: #185FA5;
+  --me-blue-bright: #0528F2;
+  --me-cyan: #049DD9;
+  --me-violet: #534AB7;
+  --me-porcelain: #FAFAFC;
+  --me-white: #FFFFFF;
+  --me-soft: #F5F5F7;
+  --me-ink: #101828;
+  --me-graphite: #1F2937;
+  --me-muted: #475467;
+  --me-ice: #EAF3FC;
+  --me-lavender: #F0EEFF;
+  --me-border: #E2E8F0;
+  --me-border-strong: #CBD5E1;
+  --me-font-display: "Bebas Neue", sans-serif;
+  --me-font-body: "Lorin", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --me-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  background-color: var(--me-white);
+  color: var(--me-ink);
+  font-family: var(--me-font-body);
+  line-height: 1.55;
+  overflow-x: clip;
+  padding-top: 76px;
+}
+
+.me-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+.me-section {
+  padding-block: clamp(4.5rem, 8.5vw, 8rem);
+  position: relative;
+}
+
+.me-bg-white { background-color: var(--me-white); }
+.me-bg-porcelain { background-color: var(--me-porcelain); }
+.me-bg-soft { background-color: var(--me-soft); }
+.me-bg-ice {
+  background: linear-gradient(180deg, #F6F9FD 0%, #EAF3FC 100%);
+}
+
+/* FlowoneFinal Eyebrow Pill System */
+.me-page .hero-eyebrow-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.me-hero .hero-eyebrow-container {
+  justify-content: center;
+}
+
+.me-page .hero-modern-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.32rem 0.75rem 0.32rem 0.38rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
+  border: 1px solid rgba(5, 40, 242, 0.16);
+  border-radius: 9999px;
+  box-shadow: 0 2px 10px -2px rgba(5, 40, 242, 0.08);
+  max-width: 100%;
+}
+
+.me-page .hero-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem 0.55rem;
+  background: linear-gradient(135deg, #0528F2 0%, #049DD9 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.me-page .hero-eyebrow-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #0D0D0D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.me-page .hero-eyebrow-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(5, 40, 242, 0.07);
+  color: #0528F2;
+  flex-shrink: 0;
+}
+
+/* Editorial Typography */
+.me-h1 {
+  font-family: var(--me-font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 8.2vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: 0.012em;
+  color: var(--me-ink);
+  margin: 0 0 1.5rem;
+}
+
+.me-h2 {
+  font-family: var(--me-font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  line-height: 0.96;
+  letter-spacing: 0.012em;
+  color: var(--me-ink);
+  margin: 0 0 1.15rem;
+}
+
+.me-h3 {
+  font-family: var(--me-font-body);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  line-height: 1.25;
+  color: var(--me-ink);
+  margin: 0 0 0.65rem;
+}
+
+.me-lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.62;
+  color: var(--me-graphite);
+  max-width: 58ch;
+  margin: 0;
+}
+
+.me-body {
+  font-size: 0.985rem;
+  line-height: 1.65;
+  color: var(--me-muted);
+  margin: 0;
+}
+
+.me-mono {
+  font-family: var(--me-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.me-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2.25rem;
+}
+
+.me-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.8rem 1.75rem;
+  border-radius: 999px;
+  background: var(--me-blue);
+  color: #FFFFFF;
+  font-family: var(--me-font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1px solid var(--me-blue);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 160ms ease, box-shadow 180ms ease;
+}
+
+.me-btn-primary:hover {
+  background: #134C87;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(24, 95, 165, 0.22);
+}
+
+.me-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--me-ink);
+  font-family: var(--me-font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1px solid var(--me-border-strong);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 160ms ease;
+}
+
+.me-btn-secondary:hover {
+  border-color: var(--me-blue);
+  background: var(--me-ice);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   SECTION 01 — HERO: THE ASCENDING FLOW
+   ========================================================================== */
+.me-hero {
+  position: relative;
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem) clamp(3rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 62%, rgba(24, 95, 165, 0.1) 0%, rgba(83, 74, 183, 0.05) 45%, transparent 78%),
+    linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+  border-bottom: 1px solid var(--me-border);
+  text-align: center;
+}
+
+.me-hero-inner {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.me-hero .me-lead {
+  margin-inline: auto;
+}
+
+.me-hero .me-actions {
+  justify-content: center;
+}
+
+.me-ascending-stage {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(234, 243, 252, 0.6) 0%, rgba(255, 255, 255, 0.95) 100%);
+  border: 1px solid rgba(24, 95, 165, 0.16);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  overflow: hidden;
+  text-align: left;
+}
+
+.me-ribbon-svg {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  display: block;
+}
+
+.me-ribbon-pulse {
+  stroke-dasharray: 12 24;
+  animation: meFlowPulse 3.6s linear infinite;
+}
+
+@keyframes meFlowPulse {
+  to { stroke-dashoffset: -72; }
+}
+
+.me-ascending-nodes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(24, 95, 165, 0.14);
+}
+
+.me-asc-node {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--me-border);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.me-asc-node.is-active {
+  border-color: var(--me-blue);
+  background: var(--me-white);
+  box-shadow: 0 8px 20px rgba(24, 95, 165, 0.1);
+  transform: translateY(-2px);
+}
+
+.me-asc-step {
+  font-family: var(--me-font-mono);
+  font-size: 0.66rem;
+  color: var(--me-blue);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.me-asc-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--me-ink);
+  display: block;
+}
+
+/* ==========================================================================
+   SECTION 02 — WHEN GROWTH CREATES FRICTION (OPEN EDITORIAL CANVAS)
+   ========================================================================== */
+.me-friction-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.me-friction-copy {
+  grid-column: span 5;
+}
+
+.me-friction-canvas {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.me-friction-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--me-border-strong);
+  cursor: pointer;
+  background: transparent;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  text-align: left;
+  width: 100%;
+  transition: padding-left 180ms ease;
+}
+
+.me-friction-item:last-child {
+  border-bottom: 1px solid var(--me-border-strong);
+}
+
+.me-friction-item.is-active {
+  padding-left: 0.5rem;
+}
+
+.me-friction-num {
+  font-family: var(--me-font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--me-blue);
+}
+
+.me-friction-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--me-ink);
+  display: block;
+}
+
+.me-friction-consequence {
+  font-size: 0.88rem;
+  color: var(--me-muted);
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.me-friction-tag {
+  font-family: var(--me-font-mono);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--me-ice);
+  color: var(--me-blue);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SECTION 03 — FINANCIAL FOUNDATIONS IN MOTION (3 EDITORIAL CHAPTERS)
+   ========================================================================== */
+.me-chapter {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-top: 1px solid var(--me-border);
+}
+
+.me-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+.me-chapter-copy { grid-column: span 5; }
+.me-chapter-visual { grid-column: span 7; }
+.me-chapter.is-reversed .me-chapter-copy { order: 2; }
+.me-chapter.is-reversed .me-chapter-visual { order: 1; }
+
+.me-cap-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.me-cap-pill {
+  font-family: var(--me-font-mono);
+  font-size: 0.74rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--me-white);
+  border: 1px solid var(--me-border-strong);
+  color: var(--me-graphite);
+}
+
+.me-stage-surface {
+  background: var(--me-white);
+  border: 1px solid var(--me-border-strong);
+  border-radius: 16px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 18px 42px rgba(16, 24, 40, 0.05);
+}
+
+.me-timeline-row {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--me-border);
+}
+
+.me-timeline-row:last-child { border-bottom: none; }
+
+.me-review-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.me-review-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--me-border);
+  background: var(--me-porcelain);
+}
+
+.me-review-step.is-highlight {
+  background: var(--me-ice);
+  border-color: rgba(24, 95, 165, 0.3);
+}
+
+/* ==========================================================================
+   SECTION 04 — THE GROWTH JOURNEY (3 ARCHITECTURAL PLATFORMS)
+   ========================================================================== */
+.me-platforms-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.me-platform-card {
+  text-align: left;
+  background: var(--me-white);
+  border: 1px solid var(--me-border-strong);
+  border-radius: 14px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.me-platform-card[aria-selected="true"] {
+  border-color: var(--me-blue);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EAF3FC 100%);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(24, 95, 165, 0.12);
+}
+
+.me-platform-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--me-graphite);
+}
+
+/* ==========================================================================
+   SECTION 05 — INTEGRATIONS CONVERGENCE
+   ========================================================================== */
+.me-converge-strip {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.me-converge-node {
+  background: var(--me-white);
+  border: 1px solid var(--me-border-strong);
+  border-radius: 12px;
+  padding: 1.15rem 1rem;
+  text-align: center;
+}
+
+.me-converge-hub {
+  margin-top: 1.25rem;
+  background: #101828;
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SECTION 06 — THE INTELLIGENCE MOMENT (SINGLE QUESTION FOCUS)
+   ========================================================================== */
+.me-moment-shell {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.me-moment-questions {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.me-moment-q {
+  text-align: left;
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--me-border-strong);
+  background: var(--me-white);
+  font-family: var(--me-font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--me-ink);
+  cursor: pointer;
+}
+
+.me-moment-q[aria-pressed="true"] {
+  border-color: var(--me-violet);
+  background: var(--me-lavender);
+}
+
+.me-moment-stage {
+  grid-column: span 7;
+  background: var(--me-white);
+  border: 1px solid var(--me-border-strong);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 44px rgba(83, 74, 183, 0.08);
+}
+
+/* ==========================================================================
+   SECTION 07 — EDITORIAL AUDIENCE INDEX (NO BOXED CARDS)
+   ========================================================================== */
+.me-index-grid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.me-index-list { grid-column: span 6; }
+.me-index-detail {
+  grid-column: span 6;
+  background: var(--me-porcelain);
+  border: 1px solid var(--me-border-strong);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+/* ==========================================================================
+   SECTION 11 — CINEMATIC CONVERSION (LUMINOUS BLUE & WHITE)
+   ========================================================================== */
+.me-closing {
+  background:
+    radial-gradient(ellipse 80% 90% at 50% 100%, rgba(24, 95, 165, 0.16) 0%, rgba(4, 157, 217, 0.08) 45%, transparent 78%),
+    linear-gradient(180deg, #FFFFFF 0%, #EAF3FC 100%);
+  border-top: 1px solid var(--me-border);
+  text-align: center;
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+}
+
+.me-closing .me-lead { margin-inline: auto; }
+.me-closing .me-actions { justify-content: center; }
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .me-ascending-nodes,
+  .me-converge-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .me-friction-copy,
+  .me-friction-canvas,
+  .me-chapter-copy,
+  .me-chapter-visual,
+  .me-moment-questions,
+  .me-moment-stage,
+  .me-index-list,
+  .me-index-detail {
+    grid-column: span 12;
+  }
+
+  .me-chapter.is-reversed .me-chapter-copy,
+  .me-chapter.is-reversed .me-chapter-visual {
+    order: initial;
+  }
+
+  .me-platforms-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .me-ascending-nodes,
+  .me-converge-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .me-friction-item {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .me-friction-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .me-timeline-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .me-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .me-btn-primary,
+  .me-btn-secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-ribbon-pulse { animation: none; }
+  .me-btn-primary,
+  .me-btn-secondary,
+  .me-asc-node,
+  .me-friction-item,
+  .me-platform-card {
+    transition: none;
+  }
+}

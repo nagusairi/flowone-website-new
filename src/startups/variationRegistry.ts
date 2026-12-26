@@ -1,7 +1,7 @@
 export type StartupsVariationId =
   | "structured-momentum"
   | "structured-momentum-a1"
-  | "cinematic-editorial"
+  | "momentum-effect"
   | "architectural-swiss"
   | "immersive-scrollytelling"
   | "living-product"
@@ -33,11 +33,11 @@ export const STARTUPS_VARIATIONS: StartupsVariationMeta[] = [
     implemented: true,
   },
   {
-    id: "cinematic-editorial",
+    id: "momentum-effect",
     code: "B",
-    name: "Cinematic Editorial",
-    description: "Reserved for future experiment.",
-    implemented: false,
+    name: "The Momentum Effect",
+    description: "Cinematic editorial narrative driven by The Ascending Flow.",
+    implemented: true,
   },
   {
     id: "architectural-swiss",
