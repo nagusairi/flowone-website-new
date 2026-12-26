@@ -5,7 +5,7 @@ import "./intelligence-stack-3d.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export type StackMaterialPreset = "optical" | "frosted" | "porcelain" | "cartographic";
+export type StackMaterialPreset = "optical" | "frosted" | "porcelain" | "cartographic" | "modular";
 
 export const STACK_3D_LAYERS = [
   {

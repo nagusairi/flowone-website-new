@@ -19,6 +19,10 @@ import {
   SignalPropagationAtlas,
 } from "../components/enterprise-visuals/EnterpriseAtlasDiagrams";
 import {
+  BeforeAfterContextTransformation,
+  GeometricTransformationSculpture,
+} from "../components/enterprise-visuals/EnterpriseTransformationDiagrams";
+import {
   EnterpriseCloseAndGstLedgers,
   EnterpriseExecutiveBrief,
   EnterpriseGovernanceMatrix,
@@ -79,6 +83,7 @@ export default function EnterpriseVisualAssetLab() {
                   { id: "porcelain", label: "B: Porcelain" },
                   { id: "optical", label: "C: Optical (Default)" },
                   { id: "cartographic", label: "D: Cartographic Atlas" },
+                  { id: "modular", label: "E: Modular Transformation" },
                 ] as const
               ).map((m) => (
                 <button
@@ -119,6 +124,8 @@ export default function EnterpriseVisualAssetLab() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
           <IntelligenceStack3D material={material} staticPreview />
+          <GeometricTransformationSculpture assembled />
+          <BeforeAfterContextTransformation />
           <EnterpriseAtlasHeroDiagram reducedMotion={reducedMotion} />
           <InteractiveEnterpriseAtlas />
           <SignalPropagationAtlas />

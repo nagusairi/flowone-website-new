@@ -2,7 +2,7 @@ export type EnterpriseVariationId =
   | "executive-briefing"
   | "intelligence-fabric"
   | "intelligence-atlas"
-  | "enterprise-var-d"
+  | "enterprise-transformation"
   | "enterprise-var-e"
   | "enterprise-var-f";
 
@@ -40,11 +40,12 @@ export const ENTERPRISE_VARIATIONS: EnterpriseVariationMeta[] = [
     implemented: true,
   },
   {
-    id: "enterprise-var-d",
+    id: "enterprise-transformation",
     code: "D",
-    name: "Variation D",
-    description: "Reserved for future enterprise design direction D.",
-    implemented: false,
+    name: "The Enterprise Transformation",
+    description:
+      "Before-and-after workflow transformations, geometric sculpture, and Modular 3D Transformation Stack.",
+    implemented: true,
   },
   {
     id: "enterprise-var-e",
