@@ -5,13 +5,81 @@ interface StartupsHeroA1Props {
   onTalkToTeam: () => void;
 }
 
-type HeroConcept = "conduit" | "stack" | "ripple";
+type HeroConcept = "conduit" | "stack" | "ripple" | "rings" | "spine" | "matrix";
 type GrowthStage = "day1" | "growing" | "scale";
+type RingCapabilityId = "invoices" | "expenses" | "receivables" | "gst" | "cash" | "approvals";
+type MomentId = "invoiced" | "vendor" | "close";
+
+const RING_CAPABILITIES: Record<
+  RingCapabilityId,
+  { label: string; ring: string; detail: string; note: string }
+> = {
+  invoices: {
+    label: "Invoices",
+    ring: "INNER RING · DAY 1",
+    detail: "Structured GST-ready billing and instant customer dispatch.",
+    note: "Feeds Receivables automatically",
+  },
+  expenses: {
+    label: "Expenses",
+    ring: "INNER RING · DAY 1",
+    detail: "Vendor bills, receipts, and team spend captured in one place.",
+    note: "Feeds GST & Approvals",
+  },
+  receivables: {
+    label: "Receivables",
+    ring: "MIDDLE RING · GROWING",
+    detail: "Track due dates and send polite reminders over WhatsApp & Email.",
+    note: "Updates Cash Visibility",
+  },
+  gst: {
+    label: "GST",
+    ring: "MIDDLE RING · GROWING",
+    detail: "Compare Books versus GSTR-2B and review missing-invoice exceptions.",
+    note: "ITC Exception Queue",
+  },
+  cash: {
+    label: "Cash visibility",
+    ring: "OUTER RING · AT SCALE",
+    detail: "Combine expected receipts, upcoming payables, and statement intake.",
+    note: "Illustrative net position",
+  },
+  approvals: {
+    label: "Workflow approvals",
+    ring: "OUTER RING · AT SCALE",
+    detail: "Policy-checked payment and expense routing with human sign-off.",
+    note: "Human-in-the-loop gate",
+  },
+};
+
+const MOMENTS: Record<
+  MomentId,
+  { label: string; active: RingCapabilityId[]; summary: string }
+> = {
+  invoiced: {
+    label: "Customer Invoiced",
+    active: ["invoices", "receivables", "cash"],
+    summary: "Invoice issued → Receivable schedule created → Expected cash position updated.",
+  },
+  vendor: {
+    label: "Vendor Bill Arrived",
+    active: ["expenses", "gst", "approvals"],
+    summary: "Expense logged → GSTR-2B match checked → Routed for human approval.",
+  },
+  close: {
+    label: "Month-End Close",
+    active: ["gst", "cash", "approvals"],
+    summary: "GST exceptions reviewed → Statement intake reconciled → Close approved.",
+  },
+};
 
 export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
   const [concept, setConcept] = useState<HeroConcept>("conduit");
   const [stage, setStage] = useState<GrowthStage>("scale");
   const [focusedPlane, setFocusedPlane] = useState<0 | 1 | 2>(2);
+  const [activeRingCap, setActiveRingCap] = useState<RingCapabilityId>("cash");
+  const [activeSpineIdx, setActiveSpineIdx] = useState<number>(4);
+  const [activeMoment, setActiveMoment] = useState<MomentId>("invoiced");
 
   const tier2Active = stage === "growing" || stage === "scale";
   const tier3Active = stage === "scale";
@@ -76,33 +144,27 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
               <div className="sm-a1-arch-bar">
                 <span className="sm-arch-title">The Growth Architecture</span>
                 <div className="sm-a1-concept-pills" role="tablist" aria-label="Hero visual concept">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={concept === "conduit"}
-                    className={`sm-a1-cpill ${concept === "conduit" ? "is-active" : ""}`}
-                    onClick={() => setConcept("conduit")}
-                  >
-                    Conduit
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={concept === "stack"}
-                    className={`sm-a1-cpill ${concept === "stack" ? "is-active" : ""}`}
-                    onClick={() => setConcept("stack")}
-                  >
-                    Layered
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={concept === "ripple"}
-                    className={`sm-a1-cpill ${concept === "ripple" ? "is-active" : ""}`}
-                    onClick={() => setConcept("ripple")}
-                  >
-                    Ripple
-                  </button>
+                  {(
+                    [
+                      { id: "conduit", label: "Conduit" },
+                      { id: "stack", label: "Layered" },
+                      { id: "ripple", label: "Ripple" },
+                      { id: "rings", label: "Rings" },
+                      { id: "spine", label: "Spine" },
+                      { id: "matrix", label: "Moment" },
+                    ] as const
+                  ).map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={concept === item.id}
+                      className={`sm-a1-cpill ${concept === item.id ? "is-active" : ""}`}
+                      onClick={() => setConcept(item.id)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -323,6 +385,133 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
                   <div className="sm-ripple-footer">
                     <span>Unified Operational Ledger</span>
                     <span>Illustrative flow</span>
+                  </div>
+                </div>
+              )}
+
+              {/* CONCEPT 4: CONCENTRIC GROWTH RINGS (ORBITAL DIAL) */}
+              {concept === "rings" && (
+                <div className="sm-rings-wrap">
+                  <div className="sm-rings-canvas">
+                    <svg className="sm-rings-svg" viewBox="0 0 320 220" aria-hidden="true">
+                      <circle cx="160" cy="110" r="98" className="sm-ring-circle is-outer" />
+                      <circle cx="160" cy="110" r="68" className="sm-ring-circle is-mid" />
+                      <circle cx="160" cy="110" r="38" className="sm-ring-circle is-inner" />
+                    </svg>
+
+                    <div className="sm-ring-hub">flowOne</div>
+
+                    {(
+                      [
+                        { id: "invoices", label: "Invoices", pos: "pos-in-left" },
+                        { id: "expenses", label: "Expenses", pos: "pos-in-right" },
+                        { id: "receivables", label: "Receivables", pos: "pos-mid-left" },
+                        { id: "gst", label: "GST", pos: "pos-mid-right" },
+                        { id: "cash", label: "Cash visibility", pos: "pos-out-top" },
+                        { id: "approvals", label: "Workflow approvals", pos: "pos-out-bottom" },
+                      ] as const
+                    ).map((node) => (
+                      <button
+                        key={node.id}
+                        type="button"
+                        onClick={() => setActiveRingCap(node.id)}
+                        aria-pressed={activeRingCap === node.id}
+                        className={`sm-ring-node ${node.pos} ${activeRingCap === node.id ? "is-active" : ""}`}
+                      >
+                        {node.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="sm-rings-inspector" aria-live="polite">
+                    <div>
+                      <span className="sm-a1-dark-label">{RING_CAPABILITIES[activeRingCap].ring}</span>
+                      <strong className="sm-conduit-anchor-val">{RING_CAPABILITIES[activeRingCap].label}</strong>
+                      <span className="sm-conduit-anchor-sub">{RING_CAPABILITIES[activeRingCap].detail}</span>
+                    </div>
+                    <span className="sm-conduit-gate">{RING_CAPABILITIES[activeRingCap].note}</span>
+                  </div>
+                </div>
+              )}
+
+              {/* CONCEPT 5: CHRONOLOGICAL OPERATING SPINE (MERCURY / LINEAR) */}
+              {concept === "spine" && (
+                <div className="sm-spine-wrap" role="list" aria-label="Operating spine capabilities">
+                  {[
+                    { title: "Invoices", badge: "GST-Ready Dispatch", tone: "is-blue" },
+                    { title: "Receivables", badge: "WhatsApp / Email", tone: "is-green" },
+                    { title: "Expenses", badge: "Vendor & PO Tag", tone: "is-blue" },
+                    { title: "GST", badge: "Books vs. 2B", tone: "is-amber" },
+                    { title: "Cash visibility", badge: "Sparkline", tone: "spark" },
+                    { title: "Workflow approvals", badge: "Human Sign-off", tone: "is-violet" },
+                  ].map((row, idx) => (
+                    <button
+                      key={row.title}
+                      type="button"
+                      role="listitem"
+                      onMouseEnter={() => setActiveSpineIdx(idx)}
+                      onClick={() => setActiveSpineIdx(idx)}
+                      className={`sm-spine-row ${activeSpineIdx === idx ? "is-active" : ""}`}
+                    >
+                      <span className="sm-spine-dot" aria-hidden="true" />
+                      <span className="sm-spine-title">{row.title}</span>
+                      {row.tone === "spark" ? (
+                        <svg width="64" height="20" viewBox="0 0 64 20" fill="none" aria-hidden="true">
+                          <path d="M2 16 L16 12 L28 14 L44 6 L62 3" stroke="#185FA5" strokeWidth="1.8" strokeLinecap="round" />
+                        </svg>
+                      ) : (
+                        <span className={`sm-status-pill ${row.tone}`}>{row.badge}</span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {/* CONCEPT 6: SIMULATE A STARTUP MOMENT (STRIPE STORYTELLING) */}
+              {concept === "matrix" && (
+                <div className="sm-matrix-wrap">
+                  <div className="sm-conduit-stages" role="group" aria-label="Simulate a startup moment">
+                    {(Object.keys(MOMENTS) as MomentId[]).map((mId) => (
+                      <button
+                        key={mId}
+                        type="button"
+                        aria-pressed={activeMoment === mId}
+                        className={`sm-stage-chip ${activeMoment === mId ? "is-active" : ""}`}
+                        onClick={() => setActiveMoment(mId)}
+                      >
+                        {MOMENTS[mId].label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="sm-matrix-grid">
+                    {(
+                      [
+                        { id: "invoices", label: "Invoices", sub: "Billing" },
+                        { id: "receivables", label: "Receivables", sub: "Collections" },
+                        { id: "expenses", label: "Expenses", sub: "Payables" },
+                        { id: "gst", label: "GST", sub: "2B Match" },
+                        { id: "cash", label: "Cash visibility", sub: "Position" },
+                        { id: "approvals", label: "Workflow approvals", sub: "Sign-off" },
+                      ] as const
+                    ).map((tile) => {
+                      const lit = MOMENTS[activeMoment].active.includes(tile.id);
+                      return (
+                        <div key={tile.id} className={`sm-matrix-tile ${lit ? "is-lit" : "is-dim"}`}>
+                          <span className="sm-matrix-sub">{tile.sub}</span>
+                          <strong className="sm-matrix-label">{tile.label}</strong>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="sm-rings-inspector" aria-live="polite">
+                    <div>
+                      <span className="sm-a1-dark-label">CONNECTED PATH</span>
+                      <span className="sm-conduit-anchor-sub" style={{ color: "#FFFFFF", fontSize: "0.82rem" }}>
+                        {MOMENTS[activeMoment].summary}
+                      </span>
+                    </div>
                   </div>
                 </div>
               )}

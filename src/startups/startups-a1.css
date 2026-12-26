@@ -628,7 +628,210 @@
 
 @media (max-width: 520px) {
   .sm-conduit-tier,
-  .sm-ripple-cols {
+  .sm-ripple-cols,
+  .sm-matrix-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Concept 4: Concentric Growth Rings */
+.sm-rings-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sm-rings-canvas {
+  position: relative;
+  height: 240px;
+  background: var(--sm-white);
+  border: 1px solid var(--sm-border);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.sm-rings-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 340px;
+}
+
+.sm-ring-circle {
+  fill: none;
+  stroke: var(--sm-border-strong);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+.sm-ring-circle.is-mid {
+  stroke: rgba(24, 95, 165, 0.35);
+  stroke-dasharray: none;
+}
+
+.sm-ring-circle.is-inner {
+  stroke: var(--sm-blue);
+  stroke-dasharray: none;
+}
+
+.sm-ring-hub {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: #101828;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-family: var(--sm-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.18);
+}
+
+.sm-ring-node {
+  position: absolute;
+  background: var(--sm-white);
+  border: 1px solid var(--sm-border-strong);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-family: var(--sm-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--sm-ink);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.sm-ring-node.is-active {
+  background: var(--sm-blue);
+  border-color: var(--sm-blue);
+  color: #FFFFFF;
+}
+
+.sm-ring-node.pos-in-left { top: 44%; left: 10%; }
+.sm-ring-node.pos-in-right { top: 44%; right: 10%; }
+.sm-ring-node.pos-mid-left { top: 20%; left: 8%; }
+.sm-ring-node.pos-mid-right { top: 20%; right: 14%; }
+.sm-ring-node.pos-out-top { top: 8px; left: 50%; transform: translateX(-50%); }
+.sm-ring-node.pos-out-bottom { bottom: 8px; left: 50%; transform: translateX(-50%); }
+
+.sm-rings-inspector {
+  background: #101828;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Concept 5: Chronological Operating Spine */
+.sm-spine-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 1.25rem;
+}
+
+.sm-spine-wrap::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 16px;
+  bottom: 16px;
+  width: 1.5px;
+  background: var(--sm-border-strong);
+}
+
+.sm-spine-row {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.sm-spine-row.is-active {
+  background: var(--sm-ice);
+  border-color: rgba(24, 95, 165, 0.25);
+}
+
+.sm-spine-dot {
+  position: absolute;
+  left: -1.12rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--sm-white);
+  border: 2px solid var(--sm-border-strong);
+}
+
+.sm-spine-row.is-active .sm-spine-dot {
+  background: var(--sm-blue);
+  border-color: var(--sm-blue);
+}
+
+.sm-spine-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--sm-ink);
+}
+
+/* Concept 6: Simulate a Startup Moment Matrix */
+.sm-matrix-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sm-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.sm-matrix-tile {
+  background: var(--sm-white);
+  border: 1px solid var(--sm-border);
+  border-radius: 10px;
+  padding: 0.8rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: opacity 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.sm-matrix-tile.is-lit {
+  border-color: var(--sm-blue);
+  background: var(--sm-ice);
+}
+
+.sm-matrix-tile.is-dim {
+  opacity: 0.45;
+}
+
+.sm-matrix-sub {
+  font-family: var(--sm-font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: var(--sm-blue);
+}
+
+.sm-matrix-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sm-ink);
 }
