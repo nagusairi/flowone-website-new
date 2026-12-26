@@ -11,6 +11,7 @@ const StartupsStructuredMomentumA1 = lazy(() => import("./startups/StartupsStruc
 const StartupsMomentumEffect = lazy(() => import("./startups/StartupsMomentumEffect"));
 const StartupsArchitecturalPrecision = lazy(() => import("./startups/StartupsArchitecturalPrecision"));
 const StartupsHub = lazy(() => import("./startups/StartupsHub"));
+const StartupsVisualAssetLab = lazy(() => import("./startups/StartupsVisualAssetLab"));
 
 type AppView =
   | "final"
@@ -24,7 +25,9 @@ type AppView =
   | "momentum-effect"
   | "architectural-precision"
   | "growth-narrative"
-  | "living-financial-os";
+  | "living-financial-os"
+  | "beyond-the-canvas"
+  | "startups-visual-lab";
 
 function resolveInitialView(): AppView {
   if (typeof window === "undefined") return "final";
@@ -37,6 +40,7 @@ function resolveInitialView(): AppView {
   if (v === "architectural-precision") return "architectural-precision";
   if (v === "momentum-effect") return "momentum-effect";
   if (v === "structured-momentum-a1") return "structured-momentum-a1";
+  if (path.startsWith("/design-lab/startups-visuals")) return "startups-visual-lab";
   if (isStartupsVariationId(v)) return v;
   if (path.startsWith("/for-startups")) return "startups-hub";
   if (v === "final" || path === "/final") return "final";
@@ -68,11 +72,15 @@ export default function App() {
         nextView === "momentum-effect" ||
         nextView === "architectural-precision" ||
         nextView === "growth-narrative" ||
-        nextView === "living-financial-os"
+        nextView === "living-financial-os" ||
+        nextView === "beyond-the-canvas"
       ) {
         url.pathname = "/for-startups/";
         if (nextView === "startups-hub") url.searchParams.delete("view");
         else url.searchParams.set("view", nextView);
+      } else if (nextView === "startups-visual-lab") {
+        url.pathname = "/design-lab/startups-visuals/";
+        url.searchParams.delete("view");
       } else {
         if (url.pathname.startsWith("/for-startups")) url.pathname = "/";
         url.searchParams.set("view", nextView);
@@ -91,11 +99,16 @@ export default function App() {
 
   return (
     <>
-      {view === "startups-hub" ? (
+      {view === "startups-visual-lab" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Visual Asset Lab...</div>}>
+          <StartupsVisualAssetLab />
+        </Suspense>
+      ) : view === "startups-hub" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Hub...</div>}>
           <StartupsHub initialVariation="hub" />
         </Suspense>
-      ) : view === "living-financial-os" ||
+      ) : view === "beyond-the-canvas" ||
+        view === "living-financial-os" ||
         view === "growth-narrative" ||
         view === "architectural-precision" ||
         view === "momentum-effect" ||
@@ -127,6 +140,8 @@ export default function App() {
         view !== "architectural-precision" &&
         view !== "growth-narrative" &&
         view !== "living-financial-os" &&
+        view !== "beyond-the-canvas" &&
+        view !== "startups-visual-lab" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">
             <span className="flowone-switcher-tag">

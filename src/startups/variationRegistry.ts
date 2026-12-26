@@ -5,7 +5,7 @@ export type StartupsVariationId =
   | "architectural-precision"
   | "growth-narrative"
   | "living-financial-os"
-  | "full-bleed-editorial";
+  | "beyond-the-canvas";
 
 export interface StartupsVariationMeta {
   id: StartupsVariationId;
@@ -61,11 +61,11 @@ export const STARTUPS_VARIATIONS: StartupsVariationMeta[] = [
     implemented: true,
   },
   {
-    id: "full-bleed-editorial",
+    id: "beyond-the-canvas",
     code: "F",
-    name: "Full-Bleed Editorial",
-    description: "Reserved for future experiment.",
-    implemented: false,
+    name: "Beyond the Canvas",
+    description: "Immersive full-bleed editorial digital exhibition with unrestricted flow.",
+    implemented: true,
   },
 ];
 

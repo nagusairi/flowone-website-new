@@ -7,6 +7,7 @@ const StartupsMomentumEffect = lazy(() => import("./StartupsMomentumEffect"));
 const StartupsArchitecturalPrecision = lazy(() => import("./StartupsArchitecturalPrecision"));
 const StartupsGrowthNarrative = lazy(() => import("./StartupsGrowthNarrative"));
 const StartupsLivingOS = lazy(() => import("./StartupsLivingOS"));
+const StartupsBeyondCanvas = lazy(() => import("./StartupsBeyondCanvas"));
 
 interface StartupsHubProps {
   initialVariation?: StartupsVariationId | "hub";
@@ -141,6 +142,10 @@ export default function StartupsHub({ initialVariation = "hub", onSelectVariatio
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading Startups E...</div>}>
           <StartupsLivingOS />
         </Suspense>
+      ) : selected === "beyond-the-canvas" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading Startups F...</div>}>
+          <StartupsBeyondCanvas />
+        </Suspense>
       ) : (
         <main style={{ maxWidth: "1280px", marginInline: "auto", padding: "clamp(2.5rem, 5vw, 4.5rem) 1.5rem" }}>
           <div style={{ maxWidth: "740px", marginBottom: "2.5rem" }}>
@@ -170,10 +175,29 @@ export default function StartupsHub({ initialVariation = "hub", onSelectVariatio
             >
               Startups Page Explorations
             </h1>
-            <p style={{ fontSize: "1.08rem", lineHeight: 1.6, color: "#475467", margin: 0 }}>
+            <p style={{ fontSize: "1.08rem", lineHeight: 1.6, color: "#475467", margin: "0 0 1.25rem" }}>
               Compare all experimental Startups page designs in one place. Select any variation below or use the top
               bar to switch between live designs.
             </p>
+            <a
+              href="/design-lab/startups-visuals/"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                fontFamily: '"IBM Plex Mono", monospace',
+                fontSize: "0.78rem",
+                fontWeight: 600,
+                color: "#185FA5",
+                background: "#EAF3FC",
+                border: "1px solid #CFE2F7",
+                padding: "0.45rem 0.9rem",
+                borderRadius: "8px",
+                textDecoration: "none",
+              }}
+            >
+              Open Visual Asset Lab (/design-lab/startups-visuals/) →
+            </a>
           </div>
 
           <div

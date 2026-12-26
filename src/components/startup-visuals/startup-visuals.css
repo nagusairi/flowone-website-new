@@ -1,0 +1,251 @@
+/* Reusable Startups Visual Asset Library Styles */
+.sv-card {
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  border-radius: 14px;
+  padding: 20px;
+  color: #101828;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.04);
+  font-family: "Lorin", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.sv-card--porcelain {
+  background: #fafafc;
+}
+
+.sv-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.sv-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sv-kicker {
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #185fa5;
+}
+
+.sv-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #101828;
+  margin: 0;
+}
+
+.sv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eaf3fc;
+  color: #185fa5;
+  border: 1px solid #cfe2f7;
+}
+
+.sv-badge--violet {
+  background: #f0eeff;
+  color: #534ab7;
+  border-color: #dcd7fe;
+}
+
+.sv-badge--amber {
+  background: #fff7ed;
+  color: #b45309;
+  border-color: #fed7aa;
+}
+
+.sv-badge--neutral {
+  background: #f5f5f7;
+  color: #374151;
+  border-color: #e5e7eb;
+}
+
+.sv-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  .sv-metrics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sv-metric {
+  background: #fafafc;
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.sv-metric-label {
+  font-size: 12px;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.sv-metric-value {
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: #101828;
+}
+
+.sv-metric-value--blue {
+  color: #185fa5;
+}
+
+.sv-metric-value--violet {
+  color: #534ab7;
+}
+
+.sv-metric-value--amber {
+  color: #b45309;
+}
+
+.sv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sv-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #edf1f7;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.sv-row:hover {
+  border-color: #cfe2f7;
+  background: #fafcff;
+}
+
+.sv-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sv-row-ref {
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #101828;
+}
+
+.sv-row-sub {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.sv-row-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sv-amount {
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #101828;
+}
+
+.sv-footer-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 12px;
+  color: #4b5563;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sv-tab {
+  font-family: "Lorin", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #dce3ec;
+  background: #fafafc;
+  color: #374151;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.sv-tab[aria-selected="true"],
+.sv-tab--active {
+  background: #185fa5;
+  color: #ffffff;
+  border-color: #185fa5;
+}
+
+.sv-action-btn {
+  font-family: "Lorin", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #185fa5;
+  background: #eaf3fc;
+  color: #185fa5;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.sv-action-btn:hover {
+  background: #185fa5;
+  color: #ffffff;
+}
+
+.sv-diagram-frame {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  border-radius: 14px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.sv-diagram-caption {
+  margin-top: 8px;
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #4b5563;
+}
