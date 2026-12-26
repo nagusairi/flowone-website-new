@@ -255,56 +255,32 @@ export function MomentumBottomSections({ onOpenDemo }: MomentumBottomProps) {
                 const panelId = `me-faq-panel-${idx}`;
                 const btnId = `me-faq-btn-${idx}`;
                 return (
-                  <article
-                    key={item.q}
-                    style={{
-                      background: isOpen ? "#0528F2" : "#FFFFFF",
-                      color: isOpen ? "#FFFFFF" : "#0D0D0D",
-                      border: `1px solid ${isOpen ? "#0528F2" : "#DDE3EA"}`,
-                      borderRadius: "12px",
-                    }}
-                  >
+                  <article key={item.q} className={`me-faq-acc-item ${isOpen ? "is-open" : ""}`}>
                     <h3 style={{ margin: 0 }}>
                       <button
                         type="button"
                         id={btnId}
+                        className="me-faq-acc-trigger"
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                        style={{
-                          width: "100%",
-                          minHeight: "54px",
-                          padding: "1rem 1.25rem",
-                          background: "transparent",
-                          border: "none",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          gap: "1rem",
-                          textAlign: "left",
-                          cursor: "pointer",
-                          fontWeight: 700,
-                          fontSize: "1rem",
-                          color: isOpen ? "#FFFFFF" : "#0D0D0D",
-                        }}
                       >
                         <span>{item.q}</span>
-                        <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                        <span className="me-faq-acc-icon" aria-hidden="true">
+                          {isOpen ? "−" : "+"}
+                        </span>
                       </button>
                     </h3>
                     <div
                       id={panelId}
                       role="region"
                       aria-labelledby={btnId}
-                      hidden={!isOpen}
-                      style={{
-                        padding: "0 1.25rem 1.15rem",
-                        fontSize: "0.95rem",
-                        lineHeight: 1.6,
-                        color: "rgba(255,255,255,0.92)",
-                      }}
+                      aria-hidden={!isOpen}
+                      className="me-faq-acc-collapse"
                     >
-                      {item.a}
+                      <div className="me-faq-acc-collapse-inner">
+                        <div className="me-faq-acc-panel">{item.a}</div>
+                      </div>
                     </div>
                   </article>
                 );

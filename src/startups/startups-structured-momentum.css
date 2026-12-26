@@ -1017,10 +1017,31 @@
   font-weight: 500;
   color: #0528F2;
   flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
 }
 
 .sm-faq-acc-item.is-open .sm-faq-acc-icon {
   color: #FFFFFF;
+  transform: rotate(180deg);
+}
+
+.sm-faq-acc-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.sm-faq-acc-item.is-open .sm-faq-acc-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sm-faq-acc-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .sm-faq-acc-panel {
@@ -1030,8 +1051,12 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
-.sm-faq-acc-panel[hidden] {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  .sm-faq-acc-collapse,
+  .sm-faq-acc-icon,
+  .sm-faq-acc-item {
+    transition: none;
+  }
 }
 
 .sm-faq-acc-trigger:focus-visible {

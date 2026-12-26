@@ -219,8 +219,16 @@ export function StartupJourneysAndBottom({ onOpenDemo }: BottomSectionsProps) {
                         </span>
                       </button>
                     </h3>
-                    <div id={panelId} role="region" aria-labelledby={btnId} className="sm-faq-acc-panel" hidden={!isOpen}>
-                      {item.a}
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={btnId}
+                      aria-hidden={!isOpen}
+                      className="sm-faq-acc-collapse"
+                    >
+                      <div className="sm-faq-acc-collapse-inner">
+                        <div className="sm-faq-acc-panel">{item.a}</div>
+                      </div>
                     </div>
                   </article>
                 );

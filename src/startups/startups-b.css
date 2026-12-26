@@ -685,7 +685,86 @@
   .me-btn-secondary,
   .me-asc-node,
   .me-friction-item,
-  .me-platform-card {
+  .me-platform-card,
+  .me-faq-acc-item,
+  .me-faq-acc-collapse,
+  .me-faq-acc-icon {
     transition: none;
   }
+}
+
+/* Smooth Editorial FAQ Accordion */
+.me-faq-acc-item {
+  background: #FFFFFF;
+  border: 1px solid #DDE3EA;
+  border-radius: 12px;
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.me-faq-acc-item.is-open {
+  background: #0528F2;
+  border-color: #0528F2;
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(5, 40, 242, 0.16);
+}
+
+.me-faq-acc-trigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0D0D0D;
+}
+
+.me-faq-acc-item.is-open .me-faq-acc-trigger {
+  color: #FFFFFF;
+}
+
+.me-faq-acc-icon {
+  font-family: var(--me-font-mono);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #0528F2;
+  flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+.me-faq-acc-item.is-open .me-faq-acc-icon {
+  color: #FFFFFF;
+  transform: rotate(180deg);
+}
+
+.me-faq-acc-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.me-faq-acc-item.is-open .me-faq-acc-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.me-faq-acc-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.me-faq-acc-panel {
+  padding: 0 1.25rem 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
 }
