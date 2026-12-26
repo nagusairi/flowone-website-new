@@ -26,7 +26,7 @@ export const STACK_3D_LAYERS = [
     description:
       "Align procurement, vendor management, inventory, warehouse operations, and asset & expense workflows with finance.",
     caps: ["Procurement", "Vendor Management", "Inventory", "Warehouse", "Asset & Expense"],
-    baseZ: 52,
+    baseZ: 44,
   },
   {
     id: "finance",
@@ -36,7 +36,7 @@ export const STACK_3D_LAYERS = [
     description:
       "Coordinate Customer-to-Cash, credit & collections, accounts payable, cash & banking, accounting close, and GST workflows.",
     caps: ["Customer-to-Cash", "Credit & Collections", "Accounts Payable", "Cash & Banking", "GST & Close"],
-    baseZ: 104,
+    baseZ: 88,
   },
   {
     id: "governance",
@@ -46,7 +46,7 @@ export const STACK_3D_LAYERS = [
     description:
       "Embed workflow automation, approvals, dynamic forms, audit context, task management, master data, and access controls.",
     caps: ["Workflow Automation", "Approvals", "Dynamic Forms", "Audit Context", "IAM"],
-    baseZ: 156,
+    baseZ: 132,
   },
   {
     id: "intelligence",
@@ -56,7 +56,7 @@ export const STACK_3D_LAYERS = [
     description:
       "Surface AI Finance Copilot insights, predictive intelligence, exception identification, and executive reporting for human review.",
     caps: ["AI Finance Copilot", "Predictive Intelligence", "Executive Reporting", "Exception Review"],
-    baseZ: 208,
+    baseZ: 176,
   },
 ];
 
@@ -140,22 +140,7 @@ export function IntelligenceStack3D({
       <div ref={triggerRef} className="is3d-pinned-wrap">
         <div className="is3d-grid">
           {/* Left: Contextual Editorial Content */}
-          <div>
-            <div className="is3d-progress-pills" role="tablist" aria-label="3D Intelligence Stack Layers">
-              {STACK_3D_LAYERS.map((l, idx) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeIdx}
-                  className={`is3d-phase-pill ${idx === activeIdx ? "is3d-phase-pill--active" : ""}`}
-                  onClick={() => setActiveIdx(idx)}
-                >
-                  {l.phase} · {l.name.split(" ")[0]}
-                </button>
-              ))}
-            </div>
-
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <div
               style={{
                 fontFamily: '"IBM Plex Mono", monospace',

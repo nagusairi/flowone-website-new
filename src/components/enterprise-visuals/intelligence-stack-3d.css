@@ -11,6 +11,7 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: clamp(2rem, 4vw, 3.5rem) 0;
 }
 
@@ -98,13 +99,14 @@
   width: 420px;
   height: 320px;
   transform-style: preserve-3d;
-  transform: rotateX(58deg) rotateZ(-28deg);
+  transform: translateY(72px) rotateX(58deg) rotateZ(-28deg);
 }
 
 @media (max-width: 640px) {
   .is3d-scene {
     width: 260px;
     height: 220px;
+    transform: translateY(48px) rotateX(58deg) rotateZ(-28deg);
   }
 }
 
