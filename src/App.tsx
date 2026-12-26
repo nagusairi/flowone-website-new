@@ -10,6 +10,7 @@ const StartupsStructuredMomentum = lazy(() => import("./startups/StartupsStructu
 const StartupsStructuredMomentumA1 = lazy(() => import("./startups/StartupsStructuredMomentumA1"));
 const StartupsMomentumEffect = lazy(() => import("./startups/StartupsMomentumEffect"));
 const StartupsArchitecturalPrecision = lazy(() => import("./startups/StartupsArchitecturalPrecision"));
+const StartupsHub = lazy(() => import("./startups/StartupsHub"));
 
 type AppView =
   | "final"
@@ -17,6 +18,7 @@ type AppView =
   | "new"
   | "classic"
   | "megamenu"
+  | "startups-hub"
   | "structured-momentum"
   | "structured-momentum-a1"
   | "momentum-effect"
@@ -27,10 +29,12 @@ function resolveInitialView(): AppView {
   const params = new URLSearchParams(window.location.search);
   const v = params.get("view");
   const path = window.location.pathname;
+  if (v === "startups-hub") return "startups-hub";
   if (v === "architectural-precision") return "architectural-precision";
   if (v === "momentum-effect") return "momentum-effect";
   if (v === "structured-momentum-a1") return "structured-momentum-a1";
-  if (isStartupsVariationId(v) || path.startsWith("/for-startups")) return "structured-momentum";
+  if (isStartupsVariationId(v)) return v;
+  if (path.startsWith("/for-startups")) return "startups-hub";
   if (v === "final" || path === "/final") return "final";
   if (v === "flowone-final" || path === "/flowone-final") return "flowone-final";
   if (v === "new" || path === "/new") return "new";
@@ -54,16 +58,19 @@ export default function App() {
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
       if (
+        nextView === "startups-hub" ||
         nextView === "structured-momentum" ||
         nextView === "structured-momentum-a1" ||
         nextView === "momentum-effect" ||
         nextView === "architectural-precision"
       ) {
         url.pathname = "/for-startups/";
-      } else if (url.pathname.startsWith("/for-startups")) {
-        url.pathname = "/";
+        if (nextView === "startups-hub") url.searchParams.delete("view");
+        else url.searchParams.set("view", nextView);
+      } else {
+        if (url.pathname.startsWith("/for-startups")) url.pathname = "/";
+        url.searchParams.set("view", nextView);
       }
-      url.searchParams.set("view", nextView);
       window.history.replaceState({}, "", url.toString());
     }
   };
@@ -78,21 +85,16 @@ export default function App() {
 
   return (
     <>
-      {view === "architectural-precision" ? (
-        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Variation C...</div>}>
-          <StartupsArchitecturalPrecision />
+      {view === "startups-hub" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Hub...</div>}>
+          <StartupsHub initialVariation="hub" />
         </Suspense>
-      ) : view === "momentum-effect" ? (
-        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Variation B...</div>}>
-          <StartupsMomentumEffect />
-        </Suspense>
-      ) : view === "structured-momentum-a1" ? (
-        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Variation A.1...</div>}>
-          <StartupsStructuredMomentumA1 />
-        </Suspense>
-      ) : view === "structured-momentum" ? (
-        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Variation A...</div>}>
-          <StartupsStructuredMomentum />
+      ) : view === "architectural-precision" ||
+        view === "momentum-effect" ||
+        view === "structured-momentum-a1" ||
+        view === "structured-momentum" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Variation...</div>}>
+          <StartupsHub initialVariation={view} />
         </Suspense>
       ) : view === "final" ? (
         <FinalHomepage />
@@ -108,8 +110,13 @@ export default function App() {
         <Homepage />
       )}
 
-      {/* Development & Preview Switcher Toolbar */}
+      {/* Development & Preview Switcher Toolbar (Hidden inside Startups Hub which has its own dedicated bar) */}
       {isDevOrPreview &&
+        view !== "startups-hub" &&
+        view !== "structured-momentum" &&
+        view !== "structured-momentum-a1" &&
+        view !== "momentum-effect" &&
+        view !== "architectural-precision" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">
             <span className="flowone-switcher-tag">
@@ -156,20 +163,13 @@ export default function App() {
             >
               Classic Homepage
             </button>
-            {STARTUPS_VARIATIONS.map((variation) => (
-              <button
-                key={variation.id}
-                type="button"
-                disabled={!variation.implemented}
-                title={variation.implemented ? `${variation.code} — ${variation.name}` : `${variation.code} — ${variation.name} (Planned)`}
-                className={`flowone-switcher-btn ${view === variation.id ? "is-active" : ""}`}
-                style={!variation.implemented ? { opacity: 0.4, cursor: "not-allowed" } : undefined}
-                onClick={() => variation.implemented && handleSwitch(variation.id)}
-                aria-pressed={view === variation.id}
-              >
-                Startups {variation.code}
-              </button>
-            ))}
+            <button
+              type="button"
+              className="flowone-switcher-btn"
+              onClick={() => handleSwitch("startups-hub")}
+            >
+              Startups Variations
+            </button>
             <button
               type="button"
               className="flowone-switcher-btn"
