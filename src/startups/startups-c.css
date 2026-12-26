@@ -1,0 +1,642 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+/* ==========================================================================
+   flowOne for Startups — Variation C: Architectural Precision
+   Swiss International Typographic Style · Scoped under .ap-page
+   ========================================================================== */
+
+.ap-page {
+  --ap-white: #FFFFFF;
+  --ap-porcelain: #FAFAFC;
+  --ap-soft: #F5F5F7;
+  --ap-ink: #101828;
+  --ap-graphite: #1F2937;
+  --ap-muted: #475467;
+  --ap-blue: #185FA5;
+  --ap-violet: #534AB7;
+  --ap-ice: #EAF3FC;
+  --ap-lavender: #F0EEFF;
+  --ap-line: #DCE3EC;
+  --ap-font-display: "Bebas Neue", sans-serif;
+  --ap-font-body: "Lorin", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ap-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  background-color: var(--ap-white);
+  color: var(--ap-ink);
+  font-family: var(--ap-font-body);
+  line-height: 1.55;
+  overflow-x: clip;
+  padding-top: 76px;
+}
+
+.ap-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+.ap-section {
+  padding-block: clamp(4rem, 7.5vw, 6.75rem);
+  border-bottom: 1px solid var(--ap-line);
+}
+
+.ap-bg-white { background-color: var(--ap-white); }
+.ap-bg-porcelain { background-color: var(--ap-porcelain); }
+.ap-bg-soft { background-color: var(--ap-soft); }
+.ap-bg-ice { background-color: var(--ap-ice); }
+
+/* FlowoneEyebrow Pill System */
+.ap-page .hero-eyebrow-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.35rem;
+}
+
+.ap-page .hero-modern-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.32rem 0.75rem 0.32rem 0.38rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
+  border: 1px solid rgba(5, 40, 242, 0.16);
+  border-radius: 9999px;
+  box-shadow: 0 2px 10px -2px rgba(5, 40, 242, 0.08);
+  max-width: 100%;
+}
+
+.ap-page .hero-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem 0.55rem;
+  background: linear-gradient(135deg, #0528F2 0%, #049DD9 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.ap-page .hero-eyebrow-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #0D0D0D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ap-page .hero-eyebrow-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(5, 40, 242, 0.07);
+  color: #0528F2;
+  flex-shrink: 0;
+}
+
+/* Swiss Typography */
+.ap-h1 {
+  font-family: var(--ap-font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 7.6vw, 6.75rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--ap-ink);
+  margin: 0 0 1.25rem;
+}
+
+.ap-h1-accent {
+  color: var(--ap-blue);
+}
+
+.ap-h2 {
+  font-family: var(--ap-font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  color: var(--ap-ink);
+  margin: 0 0 1rem;
+}
+
+.ap-h3 {
+  font-family: var(--ap-font-body);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.25;
+  color: var(--ap-ink);
+  margin: 0 0 0.5rem;
+}
+
+.ap-lead {
+  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--ap-graphite);
+  max-width: 56ch;
+  margin: 0;
+}
+
+.ap-body {
+  font-size: 0.975rem;
+  line-height: 1.6;
+  color: var(--ap-muted);
+  margin: 0;
+}
+
+.ap-mono {
+  font-family: var(--ap-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sharp Architectural Buttons */
+.ap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.ap-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 3px;
+  background: var(--ap-blue);
+  color: #FFFFFF;
+  font-family: var(--ap-font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1px solid var(--ap-blue);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 140ms ease;
+}
+
+.ap-btn-primary:hover {
+  background: #134C87;
+  transform: translateY(-1px);
+}
+
+.ap-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.4rem;
+  border-radius: 3px;
+  background: var(--ap-white);
+  color: var(--ap-ink);
+  font-family: var(--ap-font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1px solid var(--ap-ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ap-btn-secondary:hover {
+  background: var(--ap-ice);
+  border-color: var(--ap-blue);
+}
+
+/* ==========================================================================
+   SECTION 01 — HERO: THE ARCHITECTURE OF GROWTH
+   ========================================================================== */
+.ap-hero {
+  padding-block: clamp(3rem, 5.5vw, 5rem) 0;
+  background: var(--ap-white);
+  border-bottom: 1px solid var(--ap-line);
+}
+
+.ap-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.ap-hero-copy { grid-column: span 6; }
+.ap-hero-visual { grid-column: span 6; }
+
+.ap-arch-canvas {
+  background-color: var(--ap-porcelain);
+  background-image:
+    linear-gradient(to right, rgba(220, 227, 236, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 227, 236, 0.55) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border: 1px solid var(--ap-line);
+  padding: 1.5rem;
+}
+
+.ap-iso-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.65rem;
+  position: relative;
+}
+
+.ap-iso-slab {
+  width: 100%;
+  text-align: left;
+  background: var(--ap-white);
+  border: 1px solid var(--ap-line);
+  border-left: 4px solid var(--ap-line);
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 82px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.ap-iso-slab.is-active {
+  background: var(--ap-ice);
+  border-color: var(--ap-blue);
+  border-left-color: var(--ap-blue);
+  transform: translateX(4px);
+}
+
+.ap-iso-slab.is-top.is-active {
+  background: var(--ap-blue);
+  color: #FFFFFF;
+}
+
+.ap-iso-slab.is-top.is-active .ap-iso-layer,
+.ap-iso-slab.is-top.is-active .ap-iso-title,
+.ap-iso-slab.is-top.is-active .ap-iso-sub {
+  color: #FFFFFF;
+}
+
+.ap-iso-layer {
+  font-family: var(--ap-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ap-blue);
+}
+
+.ap-iso-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ap-ink);
+  display: block;
+}
+
+.ap-iso-sub {
+  font-size: 0.78rem;
+  color: var(--ap-muted);
+  display: block;
+}
+
+.ap-hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ap-line);
+}
+
+.ap-hero-pillar {
+  padding: 1.25rem 1.25rem 1.25rem 0;
+  border-right: 1px solid var(--ap-line);
+  padding-left: 1.25rem;
+}
+
+.ap-hero-pillar:first-child { padding-left: 0; }
+.ap-hero-pillar:last-child { border-right: none; }
+
+.ap-pillar-kicker {
+  font-family: var(--ap-font-mono);
+  font-size: 0.7rem;
+  color: var(--ap-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* ==========================================================================
+   SECTION 02 — THE CHALLENGE (DISCONNECTED RECORDS)
+   ========================================================================== */
+.ap-split-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.ap-col-5 { grid-column: span 5; }
+.ap-col-6 { grid-column: span 6; }
+.ap-col-7 { grid-column: span 7; }
+
+.ap-index-row {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--ap-line);
+  padding: 1.15rem 0;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ap-index-row:last-child {
+  border-bottom: 1px solid var(--ap-line);
+}
+
+.ap-index-row.is-active .ap-index-title {
+  color: var(--ap-blue);
+}
+
+.ap-index-num {
+  font-family: var(--ap-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ap-blue);
+}
+
+.ap-index-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ap-ink);
+}
+
+.ap-records-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.ap-record-box {
+  background: var(--ap-white);
+  border: 1px dashed var(--ap-line);
+  padding: 1.15rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ap-record-box.is-highlighted {
+  border-style: solid;
+  border-color: var(--ap-blue);
+  background: var(--ap-ice);
+}
+
+/* ==========================================================================
+   SECTION 03 — THE FINANCIAL FOUNDATION (6 HORIZONTAL EDITORIAL ROWS)
+   ========================================================================== */
+.ap-foundation-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: center;
+  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--ap-line);
+}
+
+.ap-foundation-row:last-child {
+  border-bottom: 1px solid var(--ap-line);
+}
+
+.ap-foundation-copy { grid-column: span 5; }
+.ap-foundation-viz { grid-column: span 7; }
+.ap-foundation-row.is-flipped .ap-foundation-copy { order: 2; }
+.ap-foundation-row.is-flipped .ap-foundation-viz { order: 1; }
+
+.ap-panel {
+  background: var(--ap-porcelain);
+  border: 1px solid var(--ap-line);
+  padding: 1.25rem;
+}
+
+.ap-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ap-line);
+  font-size: 0.9rem;
+}
+
+.ap-kv-row:last-child { border-bottom: none; }
+
+/* ==========================================================================
+   SECTION 04 — BUILD IN LAYERS
+   ========================================================================== */
+.ap-layer-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ap-line);
+  border-left: 1px solid var(--ap-line);
+  margin-top: 2rem;
+}
+
+.ap-layer-tab {
+  background: var(--ap-white);
+  border: none;
+  border-right: 1px solid var(--ap-line);
+  border-bottom: 1px solid var(--ap-line);
+  padding: 1.15rem 1.25rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ap-layer-tab[aria-selected="true"] {
+  background: var(--ap-ice);
+  box-shadow: inset 0 3px 0 var(--ap-blue);
+}
+
+.ap-layer-panel {
+  border: 1px solid var(--ap-line);
+  border-top: none;
+  background: var(--ap-white);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   SECTION 05 & 06 — INTEGRATIONS & INTELLIGENCE STRUCTURE
+   ========================================================================== */
+.ap-integ-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ap-line);
+  border-left: 1px solid var(--ap-line);
+}
+
+.ap-integ-btn {
+  background: var(--ap-white);
+  border: none;
+  border-right: 1px solid var(--ap-line);
+  border-bottom: 1px solid var(--ap-line);
+  padding: 1.25rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ap-integ-btn.is-active {
+  background: var(--ap-ice);
+  box-shadow: inset 0 -2px 0 var(--ap-blue);
+}
+
+.ap-framework-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--ap-line);
+  margin-bottom: 2rem;
+  background: var(--ap-white);
+}
+
+.ap-framework-step {
+  padding: 1rem 1.25rem;
+  border-right: 1px solid var(--ap-line);
+}
+
+.ap-framework-step:last-child { border-right: none; }
+
+/* ==========================================================================
+   SECTION 10 — FAQ ACCORDION (SWISS HAIRLINES + SMOOTH GRID)
+   ========================================================================== */
+.ap-faq-item {
+  border-top: 1px solid var(--ap-line);
+  transition: background-color 180ms ease;
+}
+
+.ap-faq-item:last-child {
+  border-bottom: 1px solid var(--ap-line);
+}
+
+.ap-faq-item.is-open {
+  background: var(--ap-ice);
+}
+
+.ap-faq-trigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 1rem 1rem;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ap-ink);
+}
+
+.ap-faq-icon {
+  font-family: var(--ap-font-mono);
+  color: var(--ap-blue);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-faq-item.is-open .ap-faq-icon {
+  transform: rotate(180deg);
+}
+
+.ap-faq-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.ap-faq-item.is-open .ap-faq-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ap-faq-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ap-faq-panel {
+  padding: 0 1rem 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ap-graphite);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (1024px, 768px, 390px, 360px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ap-hero-copy,
+  .ap-hero-visual,
+  .ap-col-5,
+  .ap-col-6,
+  .ap-col-7,
+  .ap-foundation-copy,
+  .ap-foundation-viz {
+    grid-column: span 12;
+  }
+
+  .ap-foundation-row.is-flipped .ap-foundation-copy,
+  .ap-foundation-row.is-flipped .ap-foundation-viz {
+    order: initial;
+  }
+}
+
+@media (max-width: 767px) {
+  .ap-hero-pillars,
+  .ap-records-grid,
+  .ap-layer-tabs,
+  .ap-integ-grid,
+  .ap-framework-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-hero-pillar {
+    border-right: none;
+    border-bottom: 1px solid var(--ap-line);
+    padding-left: 0;
+  }
+
+  .ap-hero-pillar:last-child { border-bottom: none; }
+
+  .ap-iso-slab {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .ap-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ap-btn-primary,
+  .ap-btn-secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-iso-slab,
+  .ap-faq-collapse,
+  .ap-faq-icon,
+  .ap-btn-primary,
+  .ap-btn-secondary {
+    transition: none;
+  }
+}

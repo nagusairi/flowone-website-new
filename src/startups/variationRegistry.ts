@@ -2,7 +2,7 @@ export type StartupsVariationId =
   | "structured-momentum"
   | "structured-momentum-a1"
   | "momentum-effect"
-  | "architectural-swiss"
+  | "architectural-precision"
   | "immersive-scrollytelling"
   | "living-product"
   | "full-bleed-editorial";
@@ -40,11 +40,11 @@ export const STARTUPS_VARIATIONS: StartupsVariationMeta[] = [
     implemented: true,
   },
   {
-    id: "architectural-swiss",
+    id: "architectural-precision",
     code: "C",
-    name: "Architectural Swiss Minimalism",
-    description: "Reserved for future experiment.",
-    implemented: false,
+    name: "Architectural Precision",
+    description: "Swiss International Typographic Style and modular architectural foundation.",
+    implemented: true,
   },
   {
     id: "immersive-scrollytelling",

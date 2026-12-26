@@ -9,6 +9,7 @@ const MegaMenuHandoffViewer = lazy(() => import("./components/MegaMenuHandoffVie
 const StartupsStructuredMomentum = lazy(() => import("./startups/StartupsStructuredMomentum"));
 const StartupsStructuredMomentumA1 = lazy(() => import("./startups/StartupsStructuredMomentumA1"));
 const StartupsMomentumEffect = lazy(() => import("./startups/StartupsMomentumEffect"));
+const StartupsArchitecturalPrecision = lazy(() => import("./startups/StartupsArchitecturalPrecision"));
 
 type AppView =
   | "final"
@@ -18,13 +19,15 @@ type AppView =
   | "megamenu"
   | "structured-momentum"
   | "structured-momentum-a1"
-  | "momentum-effect";
+  | "momentum-effect"
+  | "architectural-precision";
 
 function resolveInitialView(): AppView {
   if (typeof window === "undefined") return "final";
   const params = new URLSearchParams(window.location.search);
   const v = params.get("view");
   const path = window.location.pathname;
+  if (v === "architectural-precision") return "architectural-precision";
   if (v === "momentum-effect") return "momentum-effect";
   if (v === "structured-momentum-a1") return "structured-momentum-a1";
   if (isStartupsVariationId(v) || path.startsWith("/for-startups")) return "structured-momentum";
@@ -53,7 +56,8 @@ export default function App() {
       if (
         nextView === "structured-momentum" ||
         nextView === "structured-momentum-a1" ||
-        nextView === "momentum-effect"
+        nextView === "momentum-effect" ||
+        nextView === "architectural-precision"
       ) {
         url.pathname = "/for-startups/";
       } else if (url.pathname.startsWith("/for-startups")) {
@@ -74,7 +78,11 @@ export default function App() {
 
   return (
     <>
-      {view === "momentum-effect" ? (
+      {view === "architectural-precision" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Variation C...</div>}>
+          <StartupsArchitecturalPrecision />
+        </Suspense>
+      ) : view === "momentum-effect" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Variation B...</div>}>
           <StartupsMomentumEffect />
         </Suspense>
@@ -183,8 +191,10 @@ export default function App() {
           >
             <span className="flowone-switcher-dot" aria-hidden="true" />
             <span style={{ padding: "0.2rem 0.5rem", color: "#CBD5E1", fontSize: "0.62rem", fontWeight: 700 }}>
-              {view === "momentum-effect"
-                ? "Startups B"
+              {view === "architectural-precision"
+                ? "Startups C"
+                : view === "momentum-effect"
+                  ? "Startups B"
                 : view === "structured-momentum-a1"
                   ? "Startups A.1"
                 : view === "structured-momentum"
