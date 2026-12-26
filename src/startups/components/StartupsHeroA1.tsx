@@ -74,7 +74,14 @@ const MOMENTS: Record<
 };
 
 export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
-  const [concept, setConcept] = useState<HeroConcept>("conduit");
+  const [concept, setConcept] = useState<HeroConcept>(() => {
+    if (typeof window !== "undefined") {
+      const p = new URLSearchParams(window.location.search).get("heroConcept") as HeroConcept | null;
+      if (p && ["conduit", "stack", "ripple", "rings", "spine", "matrix"].includes(p)) return p;
+    }
+    return "conduit";
+  });
+  const showConceptSwitcher = false; // Preserved in code; hidden visually per design decision
   const [stage, setStage] = useState<GrowthStage>("scale");
   const [focusedPlane, setFocusedPlane] = useState<0 | 1 | 2>(2);
   const [activeRingCap, setActiveRingCap] = useState<RingCapabilityId>("cash");
@@ -140,32 +147,37 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
               role="region"
               aria-label="The Growth Architecture: interactive startup financial workflow concepts"
             >
-              {/* Top Concept & Stage Header */}
+              {/* Top Stage Header (Concept switcher preserved in code, hidden visually) */}
               <div className="sm-a1-arch-bar">
                 <span className="sm-arch-title">The Growth Architecture</span>
-                <div className="sm-a1-concept-pills" role="tablist" aria-label="Hero visual concept">
-                  {(
-                    [
-                      { id: "conduit", label: "Conduit" },
-                      { id: "stack", label: "Layered" },
-                      { id: "ripple", label: "Ripple" },
-                      { id: "rings", label: "Rings" },
-                      { id: "spine", label: "Spine" },
-                      { id: "matrix", label: "Moment" },
-                    ] as const
-                  ).map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={concept === item.id}
-                      className={`sm-a1-cpill ${concept === item.id ? "is-active" : ""}`}
-                      onClick={() => setConcept(item.id)}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
+                <span className="sm-arch-badge">
+                  {stage === "day1" ? "2 Core Layers" : stage === "growing" ? "4 Connected Layers" : "6 Connected Layers"}
+                </span>
+                {showConceptSwitcher && (
+                  <div className="sm-a1-concept-pills" role="tablist" aria-label="Hero visual concept">
+                    {(
+                      [
+                        { id: "conduit", label: "Conduit" },
+                        { id: "stack", label: "Layered" },
+                        { id: "ripple", label: "Ripple" },
+                        { id: "rings", label: "Rings" },
+                        { id: "spine", label: "Spine" },
+                        { id: "matrix", label: "Moment" },
+                      ] as const
+                    ).map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={concept === item.id}
+                        className={`sm-a1-cpill ${concept === item.id ? "is-active" : ""}`}
+                        onClick={() => setConcept(item.id)}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* CONCEPT 1: 3-TIER SPATIAL CONDUIT + MERCURY DARK ANCHOR */}
@@ -174,9 +186,9 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
                   <div className="sm-conduit-stages" role="group" aria-label="Select startup stage">
                     {(
                       [
-                        { id: "day1", label: "Day 1: Core" },
-                        { id: "growing", label: "Growing" },
-                        { id: "scale", label: "At Scale" },
+                        { id: "day1", label: "01 · Day 1: Core" },
+                        { id: "growing", label: "02 · Growing" },
+                        { id: "scale", label: "03 · At Scale" },
                       ] as const
                     ).map((s) => (
                       <button
@@ -199,6 +211,12 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
                         <span className="sm-status-pill is-blue">GST-Ready</span>
                       </div>
                       <span className="sm-conduit-meta">Structured billing &amp; dispatch</span>
+                      <div className="sm-conduit-micro">
+                        <span className="sm-mono">INV-2041</span>
+                        <span className="sm-conduit-micro-bar">
+                          <i style={{ width: "82%" }} />
+                        </span>
+                      </div>
                     </div>
                     <div className="sm-conduit-card is-lit">
                       <div className="sm-conduit-card-top">
@@ -206,21 +224,29 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
                         <span className="sm-status-pill is-blue">Organised</span>
                       </div>
                       <span className="sm-conduit-meta">Vendor bills &amp; spend capture</span>
+                      <div className="sm-conduit-micro">
+                        <span className="sm-mono">PO-319</span>
+                        <span className="sm-conduit-micro-bar">
+                          <i style={{ width: "68%" }} />
+                        </span>
+                      </div>
                     </div>
                   </div>
 
                   {/* SVG Conduit Connectors 1 -> 2 */}
                   <svg
                     className={`sm-conduit-lines ${tier2Active ? "is-lit" : ""}`}
-                    viewBox="0 0 400 28"
+                    viewBox="0 0 400 32"
                     preserveAspectRatio="none"
                     aria-hidden="true"
                   >
-                    <path d="M100 0 V14 H100 V28" className="sm-conduit-path" />
-                    <path d="M300 0 V14 H300 V28" className="sm-conduit-path" />
-                    <path d="M100 14 H300" className="sm-conduit-path" />
-                    <circle cx="100" cy="14" r="3" className="sm-conduit-dot" />
-                    <circle cx="300" cy="14" r="3" className="sm-conduit-dot" />
+                    <path d="M100 0 V16 H100 V32" className="sm-conduit-path" />
+                    <path d="M300 0 V16 H300 V32" className="sm-conduit-path" />
+                    <path d="M100 16 H300" className="sm-conduit-path" />
+                    <path d="M100 0 V32" className="sm-conduit-flow" />
+                    <path d="M300 0 V32" className="sm-conduit-flow" />
+                    <circle cx="100" cy="16" r="3.5" className="sm-conduit-dot" />
+                    <circle cx="300" cy="16" r="3.5" className="sm-conduit-dot" />
                   </svg>
 
                   {/* Tier 2: Receivables + GST */}
@@ -231,6 +257,12 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
                         <span className="sm-status-pill is-green">Tracked</span>
                       </div>
                       <span className="sm-conduit-meta">WhatsApp &amp; Email follow-ups</span>
+                      <div className="sm-conduit-micro">
+                        <span className="sm-mono">3 Due</span>
+                        <span className="sm-conduit-micro-bar is-green">
+                          <i style={{ width: "74%" }} />
+                        </span>
+                      </div>
                     </div>
                     <div className={`sm-conduit-card ${tier2Active ? "is-lit" : ""}`}>
                       <div className="sm-conduit-card-top">
@@ -238,19 +270,27 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
                         <span className="sm-status-pill is-amber">2B Review</span>
                       </div>
                       <span className="sm-conduit-meta">Books vs. GSTR-2B exceptions</span>
+                      <div className="sm-conduit-micro">
+                        <span className="sm-mono">42 = 2B</span>
+                        <span className="sm-conduit-micro-bar is-amber">
+                          <i style={{ width: "90%" }} />
+                        </span>
+                      </div>
                     </div>
                   </div>
 
                   {/* SVG Conduit Connectors 2 -> 3 */}
                   <svg
                     className={`sm-conduit-lines ${tier3Active ? "is-lit" : ""}`}
-                    viewBox="0 0 400 28"
+                    viewBox="0 0 400 32"
                     preserveAspectRatio="none"
                     aria-hidden="true"
                   >
-                    <path d="M100 0 V14 H200 V28" className="sm-conduit-path" />
-                    <path d="M300 0 V14 H200 V28" className="sm-conduit-path" />
-                    <circle cx="200" cy="14" r="3" className="sm-conduit-dot" />
+                    <path d="M100 0 V16 H200 V32" className="sm-conduit-path" />
+                    <path d="M300 0 V16 H200 V32" className="sm-conduit-path" />
+                    <path d="M100 0 V16 H200 V32" className="sm-conduit-flow" />
+                    <path d="M300 0 V16 H200 V32" className="sm-conduit-flow" />
+                    <circle cx="200" cy="16" r="3.5" className="sm-conduit-dot" />
                   </svg>
 
                   {/* Tier 3: Mercury Dark Anchor (Cash Visibility + Workflow Approvals) */}
@@ -263,18 +303,30 @@ export function StartupsHeroA1({ onTalkToTeam }: StartupsHeroA1Props) {
                           Email &amp; WhatsApp statement intake · Illustrative view
                         </span>
                       </div>
-                      <svg width="88" height="32" viewBox="0 0 88 32" fill="none" aria-hidden="true">
+                      <svg width="104" height="38" viewBox="0 0 104 38" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="smHeroSparkFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#34D399" stopOpacity="0.35" />
+                            <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
+                          </linearGradient>
+                        </defs>
                         <path
-                          d="M2 26 L20 20 L38 22 L56 12 L72 14 L86 4"
+                          d="M2 31 L22 24 L42 26 L62 15 L82 17 L102 5 L102 36 L2 36 Z"
+                          fill="url(#smHeroSparkFill)"
+                        />
+                        <path
+                          d="M2 31 L22 24 L42 26 L62 15 L82 17 L102 5"
                           stroke="#34D399"
-                          strokeWidth="2"
+                          strokeWidth="2.2"
                           strokeLinecap="round"
                         />
+                        <circle cx="102" cy="5" r="3" fill="#34D399" />
                       </svg>
                     </div>
                     <div className="sm-conduit-anchor-bar">
                       <span className="sm-conduit-gate">Policy Check · Human Sign-off</span>
                       <span className="sm-mono" style={{ fontSize: "0.68rem", color: "#93C5FD" }}>
+                        <span className="sm-pulse-dot" aria-hidden="true" style={{ background: "#38BDF8" }} />
                         6 capabilities connected
                       </span>
                     </div>
