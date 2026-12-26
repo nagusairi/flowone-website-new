@@ -3,7 +3,7 @@ export type StartupsVariationId =
   | "structured-momentum-a1"
   | "momentum-effect"
   | "architectural-precision"
-  | "immersive-scrollytelling"
+  | "growth-narrative"
   | "living-product"
   | "full-bleed-editorial";
 
@@ -47,11 +47,11 @@ export const STARTUPS_VARIATIONS: StartupsVariationMeta[] = [
     implemented: true,
   },
   {
-    id: "immersive-scrollytelling",
+    id: "growth-narrative",
     code: "D",
-    name: "Immersive Scrollytelling",
-    description: "Reserved for future experiment.",
-    implemented: false,
+    name: "The Growth Narrative",
+    description: "Immersive light-mode scrollytelling from Day 1 to connected scale.",
+    implemented: true,
   },
   {
     id: "living-product",

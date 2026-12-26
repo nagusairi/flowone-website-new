@@ -1,0 +1,509 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+/* ==========================================================================
+   flowOne for Startups — Variation D: The Growth Narrative
+   Immersive Light-Mode Scrollytelling · Scoped under .gn-page
+   ========================================================================== */
+
+.gn-page {
+  --gn-blue: #185FA5;
+  --gn-violet: #534AB7;
+  --gn-porcelain: #FAFAFC;
+  --gn-white: #FFFFFF;
+  --gn-soft: #F5F5F7;
+  --gn-ink: #101828;
+  --gn-graphite: #1F2937;
+  --gn-muted: #475467;
+  --gn-ice: #EAF3FC;
+  --gn-lavender: #F0EEFF;
+  --gn-border: #E2E8F0;
+  --gn-border-strong: #CBD5E1;
+  --gn-font-display: "Bebas Neue", sans-serif;
+  --gn-font-body: "Lorin", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gn-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  background-color: var(--gn-white);
+  color: var(--gn-ink);
+  font-family: var(--gn-font-body);
+  line-height: 1.55;
+  overflow-x: clip;
+  padding-top: 0;
+}
+
+.gn-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+.gn-section {
+  padding-block: clamp(4rem, 7.5vw, 6.5rem);
+  border-bottom: 1px solid var(--gn-border);
+}
+
+.gn-bg-white { background-color: var(--gn-white); }
+.gn-bg-porcelain { background-color: var(--gn-porcelain); }
+.gn-bg-soft { background-color: var(--gn-soft); }
+.gn-bg-ice { background-color: var(--gn-ice); }
+
+/* FlowoneEyebrow Pill System */
+.gn-page .hero-eyebrow-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.35rem;
+}
+
+.gn-page .hero-modern-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.32rem 0.75rem 0.32rem 0.38rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
+  border: 1px solid rgba(5, 40, 242, 0.16);
+  border-radius: 9999px;
+  box-shadow: 0 2px 10px -2px rgba(5, 40, 242, 0.08);
+  max-width: 100%;
+}
+
+.gn-page .hero-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem 0.55rem;
+  background: linear-gradient(135deg, #0528F2 0%, #049DD9 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.gn-page .hero-eyebrow-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #0D0D0D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gn-page .hero-eyebrow-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(5, 40, 242, 0.07);
+  color: #0528F2;
+  flex-shrink: 0;
+}
+
+/* Typography */
+.gn-h1 {
+  font-family: var(--gn-font-display);
+  font-weight: 400;
+  font-size: clamp(3.35rem, 7.2vw, 6.25rem);
+  line-height: 0.94;
+  letter-spacing: 0.012em;
+  color: var(--gn-ink);
+  margin: 0 0 1.25rem;
+}
+
+.gn-h2 {
+  font-family: var(--gn-font-display);
+  font-weight: 400;
+  font-size: clamp(2.35rem, 4.5vw, 3.85rem);
+  line-height: 0.96;
+  letter-spacing: 0.012em;
+  color: var(--gn-ink);
+  margin: 0 0 1rem;
+}
+
+.gn-h3 {
+  font-family: var(--gn-font-body);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.25;
+  color: var(--gn-ink);
+  margin: 0 0 0.5rem;
+}
+
+.gn-lead {
+  font-size: clamp(1.0625rem, 1.35vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--gn-graphite);
+  max-width: 58ch;
+  margin: 0;
+}
+
+.gn-body {
+  font-size: 0.975rem;
+  line-height: 1.6;
+  color: var(--gn-muted);
+  margin: 0;
+}
+
+.gn-mono {
+  font-family: var(--gn-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.gn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.gn-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.75rem 1.55rem;
+  border-radius: 999px;
+  background: var(--gn-blue);
+  color: #FFFFFF;
+  font-family: var(--gn-font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1px solid var(--gn-blue);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 140ms ease;
+}
+
+.gn-btn-primary:hover {
+  background: #134C87;
+  transform: translateY(-1px);
+}
+
+.gn-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.45rem;
+  border-radius: 999px;
+  background: var(--gn-white);
+  color: var(--gn-ink);
+  font-family: var(--gn-font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1px solid var(--gn-border-strong);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.gn-btn-secondary:hover {
+  border-color: var(--gn-blue);
+  background: var(--gn-ice);
+}
+
+/* ==========================================================================
+   CHAPTER PROGRESS BAR (SUBTLE STICKY NARRATIVE NAV)
+   ========================================================================== */
+.gn-chapter-nav {
+  position: sticky;
+  top: 54px;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gn-border);
+}
+
+.gn-chapter-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  overflow-x: auto;
+}
+
+.gn-chapter-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gn-chapter-pill {
+  font-family: var(--gn-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--gn-muted);
+  text-decoration: none;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.gn-chapter-pill.is-active {
+  background: var(--gn-ice);
+  color: var(--gn-blue);
+  border-color: rgba(24, 95, 165, 0.25);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   HERO — EVERY BUSINESS STARTS SOMEWHERE
+   ========================================================================== */
+.gn-hero {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+  border-bottom: 1px solid var(--gn-border);
+}
+
+.gn-pathway-stage {
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  background: var(--gn-white);
+  border: 1px solid var(--gn-border);
+  border-radius: 16px;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.gn-pathway-nodes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.gn-pathway-node {
+  background: var(--gn-porcelain);
+  border: 1px solid var(--gn-border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gn-pathway-node.is-active {
+  background: var(--gn-ice);
+  border-color: var(--gn-blue);
+}
+
+/* ==========================================================================
+   SCROLLYTELLING STICKY + STEPS LAYOUT
+   ========================================================================== */
+.gn-story-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.gn-story-steps {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gn-story-sticky {
+  grid-column: span 7;
+  position: sticky;
+  top: 120px;
+}
+
+.gn-step-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--gn-white);
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.gn-step-btn.is-active {
+  border-color: var(--gn-blue);
+  background: var(--gn-ice);
+}
+
+.gn-canvas-card {
+  background: var(--gn-white);
+  border: 1px solid var(--gn-border-strong);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 16px 36px rgba(16, 24, 40, 0.05);
+}
+
+.gn-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--gn-border);
+  font-size: 0.92rem;
+}
+
+.gn-kv-row:last-child { border-bottom: none; }
+
+/* Alternating Editorial Foundations */
+.gn-alt-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: center;
+  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--gn-border);
+}
+
+.gn-alt-row:last-child { border-bottom: 1px solid var(--gn-border); }
+.gn-alt-copy { grid-column: span 5; }
+.gn-alt-viz { grid-column: span 7; }
+.gn-alt-row.is-flipped .gn-alt-copy { order: 2; }
+.gn-alt-row.is-flipped .gn-alt-viz { order: 1; }
+
+/* Launch / Grow / Scale & Integrations */
+.gn-stage-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.gn-integ-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+/* Smooth FAQ Accordion */
+.gn-faq-item {
+  background: var(--gn-white);
+  border: 1px solid #DDE3EA;
+  border-radius: 12px;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.gn-faq-item.is-open {
+  background: #0528F2;
+  border-color: #0528F2;
+  color: #FFFFFF;
+}
+
+.gn-faq-trigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0D0D0D;
+}
+
+.gn-faq-item.is-open .gn-faq-trigger { color: #FFFFFF; }
+
+.gn-faq-icon {
+  font-family: var(--gn-font-mono);
+  color: #0528F2;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gn-faq-item.is-open .gn-faq-icon {
+  color: #FFFFFF;
+  transform: rotate(180deg);
+}
+
+.gn-faq-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.gn-faq-item.is-open .gn-faq-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.gn-faq-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.gn-faq-panel {
+  padding: 0 1.25rem 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Final Chapter */
+.gn-closing {
+  background: linear-gradient(135deg, #FAFAFC 0%, #EAF3FC 52%, #F0EEFF 100%);
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  border-bottom: 1px solid var(--gn-border);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .gn-story-steps,
+  .gn-story-sticky,
+  .gn-alt-copy,
+  .gn-alt-viz {
+    grid-column: span 12;
+    position: static;
+  }
+
+  .gn-alt-row.is-flipped .gn-alt-copy,
+  .gn-alt-row.is-flipped .gn-alt-viz {
+    order: initial;
+  }
+
+  .gn-pathway-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .gn-pathway-nodes,
+  .gn-stage-tabs,
+  .gn-integ-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gn-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gn-btn-primary,
+  .gn-btn-secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gn-chapter-pill,
+  .gn-step-btn,
+  .gn-faq-collapse,
+  .gn-faq-icon,
+  .gn-btn-primary,
+  .gn-btn-secondary {
+    transition: none;
+  }
+}

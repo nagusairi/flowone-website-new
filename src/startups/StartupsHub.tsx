@@ -5,6 +5,7 @@ const StartupsStructuredMomentum = lazy(() => import("./StartupsStructuredMoment
 const StartupsStructuredMomentumA1 = lazy(() => import("./StartupsStructuredMomentumA1"));
 const StartupsMomentumEffect = lazy(() => import("./StartupsMomentumEffect"));
 const StartupsArchitecturalPrecision = lazy(() => import("./StartupsArchitecturalPrecision"));
+const StartupsGrowthNarrative = lazy(() => import("./StartupsGrowthNarrative"));
 
 interface StartupsHubProps {
   initialVariation?: StartupsVariationId | "hub";
@@ -130,6 +131,10 @@ export default function StartupsHub({ initialVariation = "hub", onSelectVariatio
       ) : selected === "architectural-precision" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading Startups C...</div>}>
           <StartupsArchitecturalPrecision />
+        </Suspense>
+      ) : selected === "growth-narrative" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading Startups D...</div>}>
+          <StartupsGrowthNarrative />
         </Suspense>
       ) : (
         <main style={{ maxWidth: "1280px", marginInline: "auto", padding: "clamp(2.5rem, 5vw, 4.5rem) 1.5rem" }}>
