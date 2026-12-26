@@ -34,18 +34,24 @@ import {
 import {
   BusinessControlStackDiagram,
   BusinessCurrentHeroDiagram,
+  ConnectedBusinessLandscapeDiagram,
   FinanceOpsArchitectureDiagram,
   FlowBreaksDiagram,
   FragmentedStructureDiagram,
+  SilosToConnectedDiagram,
   SmeReceivablesAgeingChart,
   WorkingCapitalPathwayDiagram,
 } from "../components/sme-visuals/SmeDiagrams";
 
 type Category = "All" | "Dashboards" | "Diagrams & Charts" | "Copilot" | "SMEs";
 
-export default function StartupsVisualAssetLab() {
+export default function StartupsVisualAssetLab({
+  initialCategory = "All",
+}: {
+  initialCategory?: Category;
+}) {
   const [demoOpen, setDemoOpen] = useState(false);
-  const [category, setCategory] = useState<Category>("All");
+  const [category, setCategory] = useState<Category>(initialCategory);
   const [query, setQuery] = useState("");
   const [surface, setSurface] = useState<"white" | "porcelain">("white");
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -272,6 +278,20 @@ export default function StartupsVisualAssetLab() {
         category: "SMEs" as const,
         variations: "SME Variation E",
         node: <SmeSolutionFinder />,
+      },
+      {
+        id: "sme-connected-landscape",
+        title: "The Connected Business Landscape (8 Platforms)",
+        category: "SMEs" as const,
+        variations: "SME Variation F",
+        node: <ConnectedBusinessLandscapeDiagram reducedMotion={reducedMotion} />,
+      },
+      {
+        id: "sme-silos-to-connected",
+        title: "Silos to Connected Operating Landscape",
+        category: "SMEs" as const,
+        variations: "SME Variation F",
+        node: <SilosToConnectedDiagram connected />,
       },
     ],
     [reducedMotion, cashAlt]

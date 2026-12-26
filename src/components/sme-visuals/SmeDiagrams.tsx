@@ -642,3 +642,115 @@ export function WorkingCapitalPathwayDiagram({ reducedMotion = false }: { reduce
     </div>
   );
 }
+
+export function ConnectedBusinessLandscapeDiagram({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  const platforms = [
+    { x: 30, y: 28, title: "Sales & Receivables", metric: "₹48.60L Open", tone: "#185FA5" },
+    { x: 225, y: 28, title: "Collections", metric: "18d Priority", tone: "#185FA5" },
+    { x: 420, y: 28, title: "Credit Management", metric: "Exposure Guard", tone: "#185FA5" },
+    { x: 615, y: 28, title: "Procurement", metric: "PO-1904", tone: "#3B82F6" },
+    { x: 30, y: 158, title: "Inventory & Warehouse", metric: "₹34.50L Stock", tone: "#3B82F6" },
+    { x: 225, y: 158, title: "Cash & Banking", metric: "₹26.80L Cash", tone: "#185FA5" },
+    { x: 420, y: 158, title: "GST & Compliance", metric: "118/122 Matched", tone: "#185FA5" },
+    { x: 615, y: 158, title: "Financial Intelligence", metric: "Copilot Signals", tone: "#534AB7" },
+  ];
+
+  return (
+    <div className="sme-card" role="region" aria-label="The Connected Business Landscape: 8 Architectural Platforms">
+      <svg
+        viewBox="0 0 800 245"
+        style={{ width: "100%", height: "auto", display: "block" }}
+        role="img"
+        aria-label="Eight architectural business platforms connected by cobalt and violet pathways"
+      >
+        <path
+          d="M 110 88 L 110 122 L 700 122 M 305 88 L 305 158 M 500 88 L 500 158 M 695 88 L 695 158 M 110 122 L 110 158"
+          fill="none"
+          stroke="#185FA5"
+          strokeWidth="2"
+          strokeDasharray={reducedMotion ? undefined : "6 5"}
+        >
+          {!reducedMotion && (
+            <animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.6s" repeatCount="indefinite" />
+          )}
+        </path>
+
+        {platforms.map((p) => (
+          <g key={p.title}>
+            <rect x={p.x} y={p.y} width="160" height="60" rx="8" fill="#FFFFFF" stroke={p.tone} strokeWidth="1.5" />
+            <text x={p.x + 12} y={p.y + 25} fontSize="12" fontWeight="700" fill="#101828" fontFamily="Lorin, sans-serif">
+              {p.title}
+            </text>
+            <text x={p.x + 12} y={p.y + 44} fontSize="10.5" fill={p.tone} fontFamily="IBM Plex Mono, monospace">
+              {p.metric}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+export function SilosToConnectedDiagram({ connected = true }: { connected?: boolean }) {
+  const islands = [
+    { x: 30, y: 30, title: "Sales & AR" },
+    { x: 250, y: 30, title: "Bank & Cash" },
+    { x: 470, y: 30, title: "GST & GSTR-2B" },
+    { x: 140, y: 132, title: "Inventory" },
+    { x: 360, y: 132, title: "Suppliers & AP" },
+  ];
+
+  return (
+    <div className="sme-card" role="region" aria-label="Silos to Connected Operating Landscape Transformation">
+      <svg
+        viewBox="0 0 640 210"
+        style={{ width: "100%", height: "auto", display: "block" }}
+        role="img"
+        aria-label={connected ? "Connected operating landscape" : "Disconnected operational islands"}
+      >
+        {connected ? (
+          <path
+            d="M 100 58 L 320 58 L 540 58 M 210 158 L 430 158 M 100 58 L 210 158 M 320 58 L 210 158 M 320 58 L 430 158 M 540 58 L 430 158"
+            fill="none"
+            stroke="#185FA5"
+            strokeWidth="2.5"
+          />
+        ) : (
+          <path
+            d="M 175 58 L 245 58 M 395 58 L 465 58"
+            fill="none"
+            stroke="#CBD5E1"
+            strokeWidth="1.5"
+            strokeDasharray="4 5"
+          />
+        )}
+
+        {islands.map((isl) => (
+          <g key={isl.title}>
+            <rect
+              x={isl.x}
+              y={isl.y}
+              width="145"
+              height="54"
+              rx="8"
+              fill={connected ? "#EAF3FC" : "#FAFAFC"}
+              stroke={connected ? "#185FA5" : "#DCE3EC"}
+              strokeWidth="1.5"
+            />
+            <text
+              x={isl.x + 72}
+              y={isl.y + 32}
+              textAnchor="middle"
+              fontSize="12.5"
+              fontWeight="700"
+              fill={connected ? "#185FA5" : "#374151"}
+              fontFamily="Lorin, sans-serif"
+            >
+              {isl.title}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}

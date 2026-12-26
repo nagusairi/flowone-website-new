@@ -30,12 +30,14 @@ type AppView =
   | "living-financial-os"
   | "beyond-the-canvas"
   | "startups-visual-lab"
+  | "sme-visual-lab"
   | "sme-hub"
   | "connected-control"
   | "business-in-motion"
   | "architecture-of-control"
   | "working-capital-journey"
-  | "sme-financial-os";
+  | "sme-financial-os"
+  | "business-without-silos";
 
 function resolveInitialView(): AppView {
   if (typeof window === "undefined") return "final";
@@ -48,6 +50,7 @@ function resolveInitialView(): AppView {
   if (v === "architectural-precision") return "architectural-precision";
   if (v === "momentum-effect") return "momentum-effect";
   if (v === "structured-momentum-a1") return "structured-momentum-a1";
+  if (path.startsWith("/design-lab/sme-visuals")) return "sme-visual-lab";
   if (path.startsWith("/design-lab/startups-visuals")) return "startups-visual-lab";
   if (isSmeVariationId(v)) return v;
   if (path.startsWith("/for-smes")) return "sme-hub";
@@ -94,7 +97,8 @@ export default function App() {
         nextView === "business-in-motion" ||
         nextView === "architecture-of-control" ||
         nextView === "working-capital-journey" ||
-        nextView === "sme-financial-os"
+        nextView === "sme-financial-os" ||
+        nextView === "business-without-silos"
       ) {
         url.pathname = "/for-smes/";
         if (nextView === "sme-hub") url.searchParams.delete("view");
@@ -143,6 +147,14 @@ export default function App() {
       ) : view === "sme-financial-os" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Variation E...</div>}>
           <SmeHub initialVariation="sme-financial-os" />
+        </Suspense>
+      ) : view === "business-without-silos" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Variation F...</div>}>
+          <SmeHub initialVariation="business-without-silos" />
+        </Suspense>
+      ) : view === "sme-visual-lab" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Visual Lab...</div>}>
+          <StartupsVisualAssetLab initialCategory="SMEs" />
         </Suspense>
       ) : view === "startups-visual-lab" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Visual Asset Lab...</div>}>
@@ -193,6 +205,8 @@ export default function App() {
         view !== "architecture-of-control" &&
         view !== "working-capital-journey" &&
         view !== "sme-financial-os" &&
+        view !== "business-without-silos" &&
+        view !== "sme-visual-lab" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">
             <span className="flowone-switcher-tag">

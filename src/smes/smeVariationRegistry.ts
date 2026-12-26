@@ -59,8 +59,9 @@ export const SME_VARIATIONS: SmeVariationMeta[] = [
     id: "business-without-silos",
     code: "F",
     name: "Business Without Silos",
-    description: "Reserved for future SME variation F.",
-    implemented: false,
+    description:
+      "Immersive full-bleed editorial & spatial financial intelligence connecting all 8 SME platforms.",
+    implemented: true,
   },
 ];
 
