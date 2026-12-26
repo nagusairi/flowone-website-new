@@ -577,3 +577,68 @@ export function FragmentedStructureDiagram() {
     </div>
   );
 }
+
+export function WorkingCapitalPathwayDiagram({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  const nodes = [
+    { x: 36, y: 80, title: "Suppliers", sub: "PO · ₹4,00,000" },
+    { x: 204, y: 40, title: "Inventory", sub: "Stock Intake" },
+    { x: 372, y: 80, title: "Customers", sub: "Credit Sale" },
+    { x: 540, y: 40, title: "Invoices", sub: "₹5,00,000 AR" },
+    { x: 708, y: 80, title: "Cash", sub: "Reconciled" },
+  ];
+
+  return (
+    <div className="sme-card" role="region" aria-label="Working Capital Pathway: Suppliers, Inventory, Customers, Invoices, Cash">
+      <svg
+        viewBox="0 0 880 185"
+        style={{ width: "100%", height: "auto", display: "block" }}
+        role="img"
+        aria-label="Animated working capital pathway moving through Suppliers, Inventory, Customers, Invoices, and Cash"
+      >
+        <path
+          d="M 106 108 C 160 108, 220 68, 274 68 C 330 68, 390 108, 442 108 C 500 108, 560 68, 610 68 C 665 68, 725 108, 778 108"
+          fill="none"
+          stroke="#EAF3FC"
+          strokeWidth="18"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 106 108 C 160 108, 220 68, 274 68 C 330 68, 390 108, 442 108 C 500 108, 560 68, 610 68 C 665 68, 725 108, 778 108"
+          fill="none"
+          stroke="#185FA5"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeDasharray={reducedMotion ? undefined : "8 6"}
+        >
+          {!reducedMotion && (
+            <animate attributeName="stroke-dashoffset" from="28" to="0" dur="2.4s" repeatCount="indefinite" />
+          )}
+        </path>
+
+        {nodes.map((n, idx) => (
+          <g key={n.title}>
+            <rect
+              x={n.x}
+              y={n.y}
+              width="136"
+              height="56"
+              rx="10"
+              fill="#FFFFFF"
+              stroke={idx === 4 ? "#534AB7" : "#185FA5"}
+              strokeWidth="1.75"
+            />
+            <text x={n.x + 14} y={n.y + 24} fontSize="13" fontWeight="700" fill="#101828" fontFamily="Lorin, sans-serif">
+              {n.title}
+            </text>
+            <text x={n.x + 14} y={n.y + 42} fontSize="10.5" fill={idx === 4 ? "#534AB7" : "#185FA5"} fontFamily="IBM Plex Mono, monospace">
+              {n.sub}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <div className="sme-foot-note">
+        <span>Simplified illustrative transaction (excludes GST and overheads).</span>
+      </div>
+    </div>
+  );
+}

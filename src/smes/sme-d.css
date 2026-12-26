@@ -1,0 +1,288 @@
+/* flowOne for SMEs — Variation D: The Working Capital Journey (Scrollytelling) */
+.smed-page {
+  background: #ffffff;
+  color: #101828;
+  font-family: "Lorin", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-top: 0;
+  overflow-x: clip;
+}
+
+.smed-wrap {
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.smed-display {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
+  color: #101828;
+  margin: 0;
+}
+
+.smed-hero {
+  padding: clamp(2.75rem, 5vw, 4.75rem) 0 clamp(3rem, 5.5vw, 4.75rem);
+  background: linear-gradient(180deg, #f6f9fd 0%, #ffffff 100%);
+  border-bottom: 1px solid #dce3ec;
+}
+
+.smed-hero-title {
+  font-size: clamp(3.3rem, 7vw, 6.5rem);
+  margin: 1rem 0 1.2rem;
+}
+
+.smed-hero-title span {
+  color: #185fa5;
+}
+
+.smed-lead {
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  line-height: 1.65;
+  color: #374151;
+  margin: 0 0 1.8rem;
+  max-width: 60ch;
+}
+
+.smed-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.smed-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #185fa5;
+  color: #ffffff;
+  border: 1px solid #185fa5;
+  border-radius: 999px;
+  padding: 0.85rem 1.7rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 170ms ease;
+}
+
+.smed-btn-primary:hover {
+  background: #134d87;
+}
+
+.smed-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #101828;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 170ms ease, background-color 170ms ease;
+}
+
+.smed-btn-secondary:hover {
+  border-color: #185fa5;
+  background: #f8fafc;
+}
+
+/* Chapter Nav Strip */
+.smed-chapter-nav {
+  position: sticky;
+  top: 50px;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #dce3ec;
+  padding: 0.65rem 0;
+}
+
+@media (max-width: 900px) {
+  .smed-chapter-nav {
+    position: static;
+  }
+}
+
+.smed-chapter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.smed-chapter-link {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #dce3ec;
+  background: #fafafc;
+  color: #374151;
+  text-decoration: none;
+  transition: all 160ms ease;
+}
+
+.smed-chapter-link--active {
+  background: #185fa5;
+  color: #ffffff;
+  border-color: #185fa5;
+}
+
+.smed-section {
+  padding: clamp(4rem, 6.5vw, 5.75rem) 0;
+}
+
+.smed-section--porcelain {
+  background: #fafafc;
+}
+
+.smed-section--ice {
+  background: #f6f9fd;
+}
+
+.smed-section--soft {
+  background: #f5f5f7;
+}
+
+.smed-h2 {
+  font-size: clamp(2.4rem, 4.8vw, 4.35rem);
+  margin: 0.85rem 0 1rem;
+}
+
+.smed-h3 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.smed-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .smed-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smed-sticky {
+  position: sticky;
+  top: 112px;
+}
+
+@media (max-width: 960px) {
+  .smed-sticky {
+    position: static;
+  }
+}
+
+.smed-story-step {
+  padding: 1.35rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #dce3ec;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.smed-story-step--active {
+  border-color: #185fa5;
+  background: #eaf3fc;
+}
+
+.smed-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.4rem 0;
+}
+
+.smed-pill {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #dce3ec;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.smed-pill[aria-selected="true"],
+.smed-pill[aria-pressed="true"],
+.smed-pill--active {
+  background: #185fa5;
+  color: #ffffff;
+  border-color: #185fa5;
+}
+
+.smed-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 920px;
+  margin-top: 1.75rem;
+}
+
+.smed-faq-item {
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.smed-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #101828;
+  cursor: pointer;
+}
+
+.smed-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smed-faq-panel--open {
+  grid-template-rows: 1fr;
+}
+
+.smed-faq-inner {
+  overflow: hidden;
+}
+
+.smed-faq-answer {
+  padding: 0 1.35rem 1.2rem;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #374151;
+}
+
+.smed-closing {
+  padding: clamp(4.25rem, 7.5vw, 6.5rem) 0;
+  background: radial-gradient(circle at 80% 20%, #eaf3fc 0%, #f0eeff 48%, #fafafc 100%);
+  border-top: 1px solid #dce3ec;
+}

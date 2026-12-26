@@ -21,6 +21,7 @@ import {
   UnrestrictedFlowDiagram,
 } from "../components/startup-visuals/StartupChartsAndDiagrams";
 import {
+  CashConversionCycleSimulator,
   SmeCopilotSimulation,
   SmeFinancialClosePanel,
   SmeGstAndBankReconPanels,
@@ -33,6 +34,7 @@ import {
   FlowBreaksDiagram,
   FragmentedStructureDiagram,
   SmeReceivablesAgeingChart,
+  WorkingCapitalPathwayDiagram,
 } from "../components/sme-visuals/SmeDiagrams";
 
 type Category = "All" | "Dashboards" | "Diagrams & Charts" | "Copilot" | "SMEs";
@@ -224,6 +226,20 @@ export default function StartupsVisualAssetLab() {
         category: "SMEs" as const,
         variations: "SME Variation C",
         node: <FragmentedStructureDiagram />,
+      },
+      {
+        id: "sme-wc-pathway",
+        title: "Working Capital Pathway Diagram",
+        category: "SMEs" as const,
+        variations: "SME Variation D",
+        node: <WorkingCapitalPathwayDiagram reducedMotion={reducedMotion} />,
+      },
+      {
+        id: "sme-ccc-simulator",
+        title: "Cash Conversion Cycle Simulator (DIO + DSO - DPO)",
+        category: "SMEs" as const,
+        variations: "SME Variation D",
+        node: <CashConversionCycleSimulator />,
       },
     ],
     [reducedMotion, cashAlt]

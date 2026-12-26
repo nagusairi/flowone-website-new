@@ -43,8 +43,9 @@ export const SME_VARIATIONS: SmeVariationMeta[] = [
     id: "working-capital-journey",
     code: "D",
     name: "The Working Capital Journey",
-    description: "Reserved for future SME variation D.",
-    implemented: false,
+    description:
+      "Immersive scrollytelling following working capital from procurement to reconciled cash, with a CCC simulator.",
+    implemented: true,
   },
   {
     id: "sme-financial-os",

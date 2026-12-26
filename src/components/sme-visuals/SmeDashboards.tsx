@@ -405,3 +405,145 @@ export function SmeCopilotSimulation() {
     </div>
   );
 }
+
+export function CashConversionCycleSimulator() {
+  const [dio, setDio] = useState(45);
+  const [dso, setDso] = useState(52);
+  const [dpo, setDpo] = useState(32);
+
+  const ccc = dio + dso - dpo;
+
+  const handleReset = () => {
+    setDio(45);
+    setDso(52);
+    setDpo(32);
+  };
+
+  return (
+    <div className="sme-card" role="region" aria-label="Educational Cash Conversion Cycle Simulator">
+      <div className="sme-card-head">
+        <div>
+          <span className="sme-kicker">Educational Simulator · Local Only</span>
+          <h4 className="sme-card-title">Cash Conversion Cycle: DIO + DSO − DPO</h4>
+        </div>
+        <button
+          type="button"
+          onClick={handleReset}
+          style={{
+            padding: "5px 12px",
+            borderRadius: "8px",
+            border: "1px solid #DCE3EC",
+            background: "#FAFAFC",
+            fontSize: "12px",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          Reset
+        </button>
+      </div>
+
+      <div className="sme-kpi-grid">
+        <label className="sme-kpi" style={{ display: "block" }}>
+          <div className="sme-kpi-label">DIO (Days Inventory)</div>
+          <input
+            type="number"
+            min={0}
+            max={365}
+            value={dio}
+            onChange={(e) => setDio(Math.max(0, Number(e.target.value) || 0))}
+            aria-label="Days Inventory Outstanding"
+            style={{
+              width: "100%",
+              padding: "6px 8px",
+              borderRadius: "6px",
+              border: "1px solid #CBD5E1",
+              fontFamily: '"IBM Plex Mono", monospace',
+              fontSize: "15px",
+              fontWeight: 700,
+            }}
+          />
+        </label>
+
+        <label className="sme-kpi" style={{ display: "block" }}>
+          <div className="sme-kpi-label">DSO (Days Sales Outstanding)</div>
+          <input
+            type="number"
+            min={0}
+            max={365}
+            value={dso}
+            onChange={(e) => setDso(Math.max(0, Number(e.target.value) || 0))}
+            aria-label="Days Sales Outstanding"
+            style={{
+              width: "100%",
+              padding: "6px 8px",
+              borderRadius: "6px",
+              border: "1px solid #CBD5E1",
+              fontFamily: '"IBM Plex Mono", monospace',
+              fontSize: "15px",
+              fontWeight: 700,
+            }}
+          />
+        </label>
+
+        <label className="sme-kpi" style={{ display: "block" }}>
+          <div className="sme-kpi-label">DPO (Days Payable)</div>
+          <input
+            type="number"
+            min={0}
+            max={365}
+            value={dpo}
+            onChange={(e) => setDpo(Math.max(0, Number(e.target.value) || 0))}
+            aria-label="Days Payable Outstanding"
+            style={{
+              width: "100%",
+              padding: "6px 8px",
+              borderRadius: "6px",
+              border: "1px solid #CBD5E1",
+              fontFamily: '"IBM Plex Mono", monospace',
+              fontSize: "15px",
+              fontWeight: 700,
+            }}
+          />
+        </label>
+      </div>
+
+      <div
+        style={{
+          padding: "14px 16px",
+          borderRadius: "10px",
+          background: ccc >= 0 ? "#EAF3FC" : "#F0EEFF",
+          border: `1px solid ${ccc >= 0 ? "#CFE2F7" : "#DCD7FE"}`,
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "10px",
+        }}
+      >
+        <div>
+          <div style={{ fontSize: "12px", color: "#374151" }}>Calculated Cash Conversion Cycle</div>
+          <div
+            style={{
+              fontFamily: '"IBM Plex Mono", monospace',
+              fontSize: "24px",
+              fontWeight: 700,
+              color: ccc >= 0 ? "#185FA5" : "#534AB7",
+            }}
+          >
+            {ccc} days
+          </div>
+        </div>
+        <p style={{ margin: 0, maxWidth: "420px", fontSize: "13px", lineHeight: 1.5, color: "#1F2937" }}>
+          {ccc >= 0
+            ? "Positive CCC: working capital is tied up for this many days between paying suppliers and collecting from customers."
+            : "Negative CCC: customer collections arrive before supplier payment terms mature."}
+        </p>
+      </div>
+
+      <div className="sme-foot-note">
+        <span>Educational illustration only — all inputs stay local in your browser.</span>
+      </div>
+    </div>
+  );
+}

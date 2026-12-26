@@ -4,6 +4,7 @@ import { SME_VARIATIONS, SmeVariationId } from "./smeVariationRegistry";
 const SmeConnectedControl = lazy(() => import("./SmeConnectedControl"));
 const SmeBusinessInMotion = lazy(() => import("./SmeBusinessInMotion"));
 const SmeArchitectureControl = lazy(() => import("./SmeArchitectureControl"));
+const SmeWorkingCapitalJourney = lazy(() => import("./SmeWorkingCapitalJourney"));
 
 interface SmeHubProps {
   initialVariation?: SmeVariationId | "hub";
@@ -132,6 +133,10 @@ export default function SmeHub({ initialVariation = "hub" }: SmeHubProps) {
       ) : selected === "architecture-of-control" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading SME Variation C...</div>}>
           <SmeArchitectureControl />
+        </Suspense>
+      ) : selected === "working-capital-journey" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading SME Variation D...</div>}>
+          <SmeWorkingCapitalJourney />
         </Suspense>
       ) : (
         <main style={{ maxWidth: "1280px", marginInline: "auto", padding: "clamp(2.5rem, 5vw, 4.5rem) 1.5rem" }}>
