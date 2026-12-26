@@ -1,0 +1,250 @@
+/* ==========================================================================
+   flowOne for Startups — Variation A.1: Structured Momentum (Refined)
+   Builds on startups-structured-momentum.css with architectural hairline grids,
+   #F5F5F7 bento canvas + #FFFFFF cards, dark focal cash card, and tooltips.
+   ========================================================================== */
+
+/* 1. Architectural Hairline Grid (Hero & Integrations) */
+.sm-a1 .sm-hero {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.sm-a1 .sm-integ-diagram {
+  background-color: #FAFAFC;
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 40, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* 2. Soft #F5F5F7 Bento Canvas + Crisp White Cards */
+.sm-a1 #financial-foundations {
+  background-color: var(--sm-soft);
+}
+
+.sm-a1 #financial-foundations .sm-bento-card {
+  background-color: var(--sm-white);
+  border: 1px solid var(--sm-border);
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.03);
+}
+
+.sm-a1 #financial-foundations .sm-bento-f {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F5FF 100%);
+  border-color: rgba(83, 74, 183, 0.22);
+}
+
+/* 3. Dark Focal Cash Card + 4 Pastel Sparkline Mini-Tiles (Bento A) */
+.sm-a1-dark-card {
+  background: #101828;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sm-a1-dark-label {
+  font-family: var(--sm-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.sm-a1-dark-value {
+  font-family: var(--sm-font-mono);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.sm-a1-dark-delta {
+  font-family: var(--sm-font-mono);
+  font-size: 0.72rem;
+  color: #34D399;
+  margin-left: 0.5rem;
+}
+
+.sm-a1-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}
+
+.sm-a1-mini-tile {
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(16, 24, 40, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sm-a1-mini-tile.is-ice { background: #EAF3FC; }
+.sm-a1-mini-tile.is-lavender { background: #F0EEFF; }
+.sm-a1-mini-tile.is-mint { background: #EBF7F0; }
+.sm-a1-mini-tile.is-slate { background: #F8FAFC; }
+
+.sm-a1-mini-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sm-graphite);
+}
+
+.sm-a1-mini-val {
+  font-family: var(--sm-font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--sm-ink);
+}
+
+/* 4. Interactive Bar Chart + Dark Floating Tooltip */
+.sm-a1-chart-wrap {
+  background: var(--sm-porcelain);
+  border: 1px solid var(--sm-border);
+  border-radius: 10px;
+  padding: 1rem;
+  position: relative;
+}
+
+.sm-a1-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.sm-a1-tooltip {
+  background: #1F2937;
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--sm-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sm-a1-bars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  align-items: end;
+  height: 92px;
+  padding-top: 0.5rem;
+}
+
+.sm-a1-bar-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.sm-a1-bar-col {
+  width: 100%;
+  max-width: 34px;
+  border-radius: 6px 6px 2px 2px;
+  background: rgba(24, 95, 165, 0.24);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.sm-a1-bar-btn.is-active .sm-a1-bar-col,
+.sm-a1-bar-btn:hover .sm-a1-bar-col {
+  background: var(--sm-blue);
+  transform: translateY(-2px);
+}
+
+.sm-a1-bar-label {
+  font-family: var(--sm-font-mono);
+  font-size: 0.68rem;
+  color: var(--sm-muted);
+}
+
+.sm-a1-bar-btn.is-active .sm-a1-bar-label {
+  color: var(--sm-ink);
+  font-weight: 600;
+}
+
+/* 5. Nested Sub-Cards Grid (Procurement / Bills) */
+.sm-a1-nested-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.sm-a1-nested-card {
+  background: var(--sm-porcelain);
+  border: 1px solid var(--sm-border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sm-a1-nested-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--sm-white);
+  border: 1px solid var(--sm-border);
+  display: grid;
+  place-items: center;
+  font-family: var(--sm-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sm-blue);
+}
+
+/* 6. Razor-Sharp Active Borders (Stage Tabs & Copilot) */
+.sm-a1 .sm-stage-tab[aria-selected="true"] {
+  border-width: 1.5px;
+  border-color: var(--sm-blue);
+  box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.08);
+}
+
+.sm-a1 .sm-copilot-q[aria-pressed="true"] {
+  border-width: 1.5px;
+  border-color: var(--sm-violet);
+  box-shadow: 0 0 0 3px rgba(83, 74, 183, 0.08);
+}
+
+@media (max-width: 767px) {
+  .sm-a1-mini-grid,
+  .sm-a1-nested-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sm-a1-dark-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-a1-bar-col {
+    transition: none;
+  }
+}

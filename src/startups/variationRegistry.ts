@@ -1,0 +1,74 @@
+export type StartupsVariationId =
+  | "structured-momentum"
+  | "structured-momentum-a1"
+  | "cinematic-editorial"
+  | "architectural-swiss"
+  | "immersive-scrollytelling"
+  | "living-product"
+  | "full-bleed-editorial";
+
+export interface StartupsVariationMeta {
+  id: StartupsVariationId;
+  code: "A" | "A.1" | "B" | "C" | "D" | "E" | "F";
+  name: string;
+  description: string;
+  implemented: boolean;
+}
+
+export const STARTUPS_VARIATIONS: StartupsVariationMeta[] = [
+  {
+    id: "structured-momentum",
+    code: "A",
+    name: "Structured Momentum",
+    description:
+      "Technical editorial framing, deconstructed bento grid, light-mode minimalism, and native financial visualizations.",
+    implemented: true,
+  },
+  {
+    id: "structured-momentum-a1",
+    code: "A.1",
+    name: "Structured Momentum A.1",
+    description:
+      "Refined bento contrast (#F5F5F7 canvas + #FFFFFF cards), architectural hairline grids, dark cash focal card, and interactive tooltips.",
+    implemented: true,
+  },
+  {
+    id: "cinematic-editorial",
+    code: "B",
+    name: "Cinematic Editorial",
+    description: "Reserved for future experiment.",
+    implemented: false,
+  },
+  {
+    id: "architectural-swiss",
+    code: "C",
+    name: "Architectural Swiss Minimalism",
+    description: "Reserved for future experiment.",
+    implemented: false,
+  },
+  {
+    id: "immersive-scrollytelling",
+    code: "D",
+    name: "Immersive Scrollytelling",
+    description: "Reserved for future experiment.",
+    implemented: false,
+  },
+  {
+    id: "living-product",
+    code: "E",
+    name: "Living Product Experience",
+    description: "Reserved for future experiment.",
+    implemented: false,
+  },
+  {
+    id: "full-bleed-editorial",
+    code: "F",
+    name: "Full-Bleed Editorial",
+    description: "Reserved for future experiment.",
+    implemented: false,
+  },
+];
+
+export function isStartupsVariationId(value: string | null): value is StartupsVariationId {
+  return STARTUPS_VARIATIONS.some((v) => v.id === value && v.implemented);
+}

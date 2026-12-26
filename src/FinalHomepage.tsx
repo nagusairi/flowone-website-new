@@ -220,7 +220,7 @@ const HeroFlow = memo(function HeroFlow() {
 /* ==========================================================================
    FinalFooter — Dedicated 5-Layer Enterprise Footer System for Final Homepage
    ========================================================================== */
-function FinalFooter({ onDemo }: { onDemo: () => void }) {
+export function FinalFooter({ onDemo }: { onDemo: () => void }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
