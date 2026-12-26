@@ -27,7 +27,9 @@ import {
   SmeWorkingCapitalCommandCentre,
 } from "../components/sme-visuals/SmeDashboards";
 import {
+  BusinessCurrentHeroDiagram,
   FinanceOpsArchitectureDiagram,
+  FlowBreaksDiagram,
   SmeReceivablesAgeingChart,
 } from "../components/sme-visuals/SmeDiagrams";
 
@@ -190,8 +192,22 @@ export default function StartupsVisualAssetLab() {
         id: "sme-copilot",
         title: "SME Finance Copilot Simulation",
         category: "SMEs" as const,
-        variations: "SME Variation A",
+        variations: "SME Variations A & B",
         node: <SmeCopilotSimulation />,
+      },
+      {
+        id: "sme-business-current",
+        title: "The Business Current (Three-Pathway Hero)",
+        category: "SMEs" as const,
+        variations: "SME Variation B",
+        node: <BusinessCurrentHeroDiagram reducedMotion={reducedMotion} />,
+      },
+      {
+        id: "sme-flow-breaks",
+        title: "When the Flow Breaks Diagram",
+        category: "SMEs" as const,
+        variations: "SME Variation B",
+        node: <FlowBreaksDiagram />,
       },
     ],
     [reducedMotion, cashAlt]

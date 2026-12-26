@@ -27,8 +27,9 @@ export const SME_VARIATIONS: SmeVariationMeta[] = [
     id: "business-in-motion",
     code: "B",
     name: "The Business in Motion",
-    description: "Reserved for future SME variation B.",
-    implemented: false,
+    description:
+      "Cinematic editorial experience built around The Business Current (Financial, Operational, Information).",
+    implemented: true,
   },
   {
     id: "architecture-of-control",

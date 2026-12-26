@@ -204,3 +204,202 @@ export function SmeIntegrationDiagram({ selectedId }: { selectedId: string }) {
     </div>
   );
 }
+
+export function BusinessCurrentHeroDiagram({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  return (
+    <div className="sme-card" role="region" aria-label="The Business Current: Financial, Operational, and Information Pathways">
+      <svg
+        viewBox="0 0 980 290"
+        style={{ width: "100%", height: "auto", display: "block" }}
+        role="img"
+        aria-label="Three sculptural pathways representing Financial, Operational, and Information currents converging in flowOne"
+      >
+        <defs>
+          <linearGradient id="smeBFinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#185FA5" />
+            <stop offset="100%" stopColor="#2563EB" />
+          </linearGradient>
+          <linearGradient id="smeBOpsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#60A5FA" />
+            <stop offset="100%" stopColor="#185FA5" />
+          </linearGradient>
+          <linearGradient id="smeBInfoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#534AB7" />
+            <stop offset="100%" stopColor="#7C3AED" />
+          </linearGradient>
+        </defs>
+
+        {/* Subtle horizon lines */}
+        <line x1="20" y1="75" x2="960" y2="75" stroke="#EEF2F7" strokeWidth="1" />
+        <line x1="20" y1="145" x2="960" y2="145" stroke="#EEF2F7" strokeWidth="1" />
+        <line x1="20" y1="215" x2="960" y2="215" stroke="#EEF2F7" strokeWidth="1" />
+
+        {/* Operational Current */}
+        <path
+          d="M 40 70 C 240 65, 360 130, 520 145 C 680 160, 780 95, 940 100"
+          fill="none"
+          stroke="#EAF3FC"
+          strokeWidth="18"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 40 70 C 240 65, 360 130, 520 145 C 680 160, 780 95, 940 100"
+          fill="none"
+          stroke="url(#smeBOpsGrad)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray={reducedMotion ? undefined : "7 6"}
+        >
+          {!reducedMotion && (
+            <animate attributeName="stroke-dashoffset" from="26" to="0" dur="2.8s" repeatCount="indefinite" />
+          )}
+        </path>
+
+        {/* Financial Current */}
+        <path
+          d="M 40 145 C 220 145, 340 145, 520 145 C 700 145, 790 145, 940 145"
+          fill="none"
+          stroke="#DBEAFE"
+          strokeWidth="22"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 40 145 C 220 145, 340 145, 520 145 C 700 145, 790 145, 940 145"
+          fill="none"
+          stroke="url(#smeBFinGrad)"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeDasharray={reducedMotion ? undefined : "9 6"}
+        >
+          {!reducedMotion && (
+            <animate attributeName="stroke-dashoffset" from="30" to="0" dur="2.2s" repeatCount="indefinite" />
+          )}
+        </path>
+
+        {/* Information Current */}
+        <path
+          d="M 40 220 C 240 225, 360 160, 520 145 C 680 130, 780 195, 940 190"
+          fill="none"
+          stroke="#F0EEFF"
+          strokeWidth="18"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 40 220 C 240 225, 360 160, 520 145 C 680 130, 780 195, 940 190"
+          fill="none"
+          stroke="url(#smeBInfoGrad)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray={reducedMotion ? undefined : "7 6"}
+        >
+          {!reducedMotion && (
+            <animate attributeName="stroke-dashoffset" from="26" to="0" dur="2.6s" repeatCount="indefinite" />
+          )}
+        </path>
+
+        {/* Left Labels */}
+        <rect x="44" y="42" width="196" height="32" rx="8" fill="#FFFFFF" stroke="#CFE2F7" />
+        <text x="58" y="62" fontSize="12" fontWeight="700" fill="#185FA5" fontFamily="Lorin, sans-serif">
+          Operational Current · Stock & POs
+        </text>
+
+        <rect x="44" y="129" width="210" height="32" rx="8" fill="#FFFFFF" stroke="#185FA5" />
+        <text x="58" y="149" fontSize="12" fontWeight="700" fill="#101828" fontFamily="Lorin, sans-serif">
+          Financial Current · Receivables & Cash
+        </text>
+
+        <rect x="44" y="204" width="214" height="32" rx="8" fill="#FFFFFF" stroke="#DCD7FE" />
+        <text x="58" y="224" fontSize="12" fontWeight="700" fill="#534AB7" fontFamily="Lorin, sans-serif">
+          Information Current · GST & Copilot
+        </text>
+
+        {/* Convergence Node */}
+        <circle cx="520" cy="145" r="26" fill="#FFFFFF" stroke="#185FA5" strokeWidth="3" />
+        <circle cx="520" cy="145" r="10" fill="#534AB7" />
+        <rect x="450" y="90" width="140" height="24" rx="6" fill="#101828" />
+        <text x="520" y="106" textAnchor="middle" fontSize="11" fontWeight="600" fill="#FFFFFF" fontFamily="IBM Plex Mono, monospace">
+          flowOne Unified Core
+        </text>
+
+        {/* Right Outcome */}
+        <rect x="744" y="124" width="196" height="42" rx="10" fill="#EAF3FC" stroke="#185FA5" />
+        <text x="842" y="143" textAnchor="middle" fontSize="12" fontWeight="700" fill="#101828" fontFamily="Lorin, sans-serif">
+          Connected Working Capital
+        </text>
+        <text x="842" y="158" textAnchor="middle" fontSize="10" fill="#185FA5" fontFamily="IBM Plex Mono, monospace">
+          ₹26.80L Cash · 118/122 GST
+        </text>
+      </svg>
+      <div className="sme-foot-note">
+        <span>Three currents — Financial, Operational, and Information — moving together without silos.</span>
+      </div>
+    </div>
+  );
+}
+
+export function FlowBreaksDiagram() {
+  const steps = [
+    { x: 24, label: "Sales", sub: "SO-8841", broken: false },
+    { x: 132, label: "Inventory", sub: "Stock Check", broken: false },
+    { x: 240, label: "Invoice", sub: "INV-20418", broken: false },
+    { x: 348, label: "Receivables", sub: "18d Overdue", broken: true },
+    { x: 456, label: "Collections", sub: "WhatsApp Gap", broken: true },
+    { x: 564, label: "Cash", sub: "Delayed View", broken: true },
+  ];
+
+  return (
+    <div className="sme-card" role="region" aria-label="When the Flow Breaks Diagram">
+      <div className="sme-card-head">
+        <div>
+          <span className="sme-kicker">Downstream Friction · Illustrative</span>
+          <h4 className="sme-card-title">Where Currents Separate</h4>
+        </div>
+        <span className="sme-pill-badge sme-pill-badge--amber">3 Friction Points</span>
+      </div>
+      <svg
+        viewBox="0 0 680 140"
+        style={{ width: "100%", height: "auto", display: "block" }}
+        role="img"
+        aria-label="Sales, Inventory, Invoice, Receivables, Collections, and Cash showing separation at Receivables"
+      >
+        <line x1="60" y1="62" x2="300" y2="62" stroke="#185FA5" strokeWidth="2.5" />
+        <line x1="300" y1="62" x2="620" y2="62" stroke="#F59E0B" strokeWidth="2.5" strokeDasharray="5 5" />
+        {steps.map((s) => (
+          <g key={s.label}>
+            <rect
+              x={s.x}
+              y={s.broken ? 40 : 32}
+              width="92"
+              height="60"
+              rx="10"
+              fill={s.broken ? "#FFFBEB" : "#FAFAFC"}
+              stroke={s.broken ? "#F59E0B" : "#DCE3EC"}
+              strokeWidth="1.5"
+            />
+            <text
+              x={s.x + 46}
+              y={s.broken ? 65 : 57}
+              textAnchor="middle"
+              fontSize="12"
+              fontWeight="700"
+              fill="#101828"
+              fontFamily="Lorin, sans-serif"
+            >
+              {s.label}
+            </text>
+            <text
+              x={s.x + 46}
+              y={s.broken ? 82 : 74}
+              textAnchor="middle"
+              fontSize="10"
+              fill={s.broken ? "#B45309" : "#185FA5"}
+              fontFamily="IBM Plex Mono, monospace"
+            >
+              {s.sub}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}

@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { SME_VARIATIONS, SmeVariationId } from "./smeVariationRegistry";
 
 const SmeConnectedControl = lazy(() => import("./SmeConnectedControl"));
+const SmeBusinessInMotion = lazy(() => import("./SmeBusinessInMotion"));
 
 interface SmeHubProps {
   initialVariation?: SmeVariationId | "hub";
@@ -122,6 +123,10 @@ export default function SmeHub({ initialVariation = "hub" }: SmeHubProps) {
       {selected === "connected-control" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading SME Variation A...</div>}>
           <SmeConnectedControl />
+        </Suspense>
+      ) : selected === "business-in-motion" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center" }}>Loading SME Variation B...</div>}>
+          <SmeBusinessInMotion />
         </Suspense>
       ) : (
         <main style={{ maxWidth: "1280px", marginInline: "auto", padding: "clamp(2.5rem, 5vw, 4.5rem) 1.5rem" }}>

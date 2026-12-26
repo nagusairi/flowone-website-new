@@ -31,7 +31,8 @@ type AppView =
   | "beyond-the-canvas"
   | "startups-visual-lab"
   | "sme-hub"
-  | "connected-control";
+  | "connected-control"
+  | "business-in-motion";
 
 function resolveInitialView(): AppView {
   if (typeof window === "undefined") return "final";
@@ -84,7 +85,11 @@ export default function App() {
         url.pathname = "/for-startups/";
         if (nextView === "startups-hub") url.searchParams.delete("view");
         else url.searchParams.set("view", nextView);
-      } else if (nextView === "sme-hub" || nextView === "connected-control") {
+      } else if (
+        nextView === "sme-hub" ||
+        nextView === "connected-control" ||
+        nextView === "business-in-motion"
+      ) {
         url.pathname = "/for-smes/";
         if (nextView === "sme-hub") url.searchParams.delete("view");
         else url.searchParams.set("view", nextView);
@@ -116,6 +121,10 @@ export default function App() {
       ) : view === "connected-control" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Variation A...</div>}>
           <SmeHub initialVariation="connected-control" />
+        </Suspense>
+      ) : view === "business-in-motion" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Variation B...</div>}>
+          <SmeHub initialVariation="business-in-motion" />
         </Suspense>
       ) : view === "startups-visual-lab" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Visual Asset Lab...</div>}>
@@ -162,6 +171,7 @@ export default function App() {
         view !== "startups-visual-lab" &&
         view !== "sme-hub" &&
         view !== "connected-control" &&
+        view !== "business-in-motion" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">
             <span className="flowone-switcher-tag">

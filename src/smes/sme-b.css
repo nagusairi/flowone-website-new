@@ -1,0 +1,238 @@
+/* flowOne for SMEs — Variation B: The Business in Motion */
+.smeb-page {
+  background: #ffffff;
+  color: #101828;
+  font-family: "Lorin", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-top: 0;
+  overflow-x: hidden;
+}
+
+.smeb-wrap {
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.smeb-display {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
+  color: #101828;
+  margin: 0;
+}
+
+.smeb-hero {
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.25rem, 6vw, 5rem);
+  background: radial-gradient(circle at 50% 0%, #eaf3fc 0%, rgba(240, 238, 255, 0.35) 45%, #ffffff 78%);
+  border-bottom: 1px solid #dce3ec;
+}
+
+.smeb-hero-center {
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+
+.smeb-hero-title {
+  font-size: clamp(3.4rem, 7.8vw, 7.25rem);
+  margin: 1rem 0 1.25rem;
+}
+
+.smeb-hero-title span {
+  color: #185fa5;
+}
+
+.smeb-lead {
+  font-size: clamp(1.04rem, 1.3vw, 1.22rem);
+  line-height: 1.65;
+  color: #374151;
+  margin: 0 0 1.9rem;
+}
+
+.smeb-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: center;
+}
+
+.smeb-cta-row--left {
+  justify-content: flex-start;
+}
+
+.smeb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #185fa5;
+  color: #ffffff;
+  border: 1px solid #185fa5;
+  border-radius: 999px;
+  padding: 0.88rem 1.8rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.smeb-btn-primary:hover {
+  background: #134d87;
+  transform: translateY(-1px);
+}
+
+.smeb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #101828;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.88rem 1.65rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.smeb-btn-secondary:hover {
+  border-color: #185fa5;
+  background: #f8fafc;
+}
+
+.smeb-section {
+  padding: clamp(4rem, 7vw, 6.25rem) 0;
+}
+
+.smeb-section--porcelain {
+  background: #fafafc;
+}
+
+.smeb-section--ice {
+  background: #f6f9fd;
+}
+
+.smeb-section--lavender {
+  background: linear-gradient(180deg, #ffffff 0%, #f0eeff 52%, #eaf3fc 100%);
+}
+
+.smeb-section--soft {
+  background: #f5f5f7;
+}
+
+.smeb-h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  margin: 0.85rem 0 1rem;
+}
+
+.smeb-h3 {
+  font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+  margin: 0.5rem 0 0.85rem;
+}
+
+.smeb-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+  align-items: center;
+}
+
+.smeb-split--reverse {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+@media (max-width: 960px) {
+  .smeb-split,
+  .smeb-split--reverse {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smeb-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.5rem 0;
+}
+
+.smeb-pill {
+  padding: 0.58rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid #dce3ec;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 170ms ease;
+}
+
+.smeb-pill[aria-selected="true"],
+.smeb-pill[aria-pressed="true"],
+.smeb-pill--active {
+  background: #185fa5;
+  color: #ffffff;
+  border-color: #185fa5;
+}
+
+.smeb-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 920px;
+  margin-top: 1.75rem;
+}
+
+.smeb-faq-item {
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.smeb-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #101828;
+  cursor: pointer;
+}
+
+.smeb-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smeb-faq-panel--open {
+  grid-template-rows: 1fr;
+}
+
+.smeb-faq-inner {
+  overflow: hidden;
+}
+
+.smeb-faq-answer {
+  padding: 0 1.35rem 1.2rem;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #374151;
+}
+
+.smeb-closing {
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  background: radial-gradient(circle at 50% 15%, #eaf3fc 0%, #f0eeff 48%, #ffffff 100%);
+  border-top: 1px solid #dce3ec;
+}
