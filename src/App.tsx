@@ -23,7 +23,8 @@ type AppView =
   | "structured-momentum-a1"
   | "momentum-effect"
   | "architectural-precision"
-  | "growth-narrative";
+  | "growth-narrative"
+  | "living-financial-os";
 
 function resolveInitialView(): AppView {
   if (typeof window === "undefined") return "final";
@@ -31,6 +32,7 @@ function resolveInitialView(): AppView {
   const v = params.get("view");
   const path = window.location.pathname;
   if (v === "startups-hub") return "startups-hub";
+  if (v === "living-financial-os") return "living-financial-os";
   if (v === "growth-narrative") return "growth-narrative";
   if (v === "architectural-precision") return "architectural-precision";
   if (v === "momentum-effect") return "momentum-effect";
@@ -65,7 +67,8 @@ export default function App() {
         nextView === "structured-momentum-a1" ||
         nextView === "momentum-effect" ||
         nextView === "architectural-precision" ||
-        nextView === "growth-narrative"
+        nextView === "growth-narrative" ||
+        nextView === "living-financial-os"
       ) {
         url.pathname = "/for-startups/";
         if (nextView === "startups-hub") url.searchParams.delete("view");
@@ -92,7 +95,8 @@ export default function App() {
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Startups Hub...</div>}>
           <StartupsHub initialVariation="hub" />
         </Suspense>
-      ) : view === "growth-narrative" ||
+      ) : view === "living-financial-os" ||
+        view === "growth-narrative" ||
         view === "architectural-precision" ||
         view === "momentum-effect" ||
         view === "structured-momentum-a1" ||
@@ -122,6 +126,7 @@ export default function App() {
         view !== "momentum-effect" &&
         view !== "architectural-precision" &&
         view !== "growth-narrative" &&
+        view !== "living-financial-os" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">
             <span className="flowone-switcher-tag">
@@ -196,7 +201,9 @@ export default function App() {
           >
             <span className="flowone-switcher-dot" aria-hidden="true" />
             <span style={{ padding: "0.2rem 0.5rem", color: "#CBD5E1", fontSize: "0.62rem", fontWeight: 700 }}>
-              {view === "growth-narrative"
+              {view === "living-financial-os"
+                ? "Startups E"
+                : view === "growth-narrative"
                 ? "Startups D"
                 : view === "architectural-precision"
                 ? "Startups C"

@@ -4,7 +4,7 @@ export type StartupsVariationId =
   | "momentum-effect"
   | "architectural-precision"
   | "growth-narrative"
-  | "living-product"
+  | "living-financial-os"
   | "full-bleed-editorial";
 
 export interface StartupsVariationMeta {
@@ -54,11 +54,11 @@ export const STARTUPS_VARIATIONS: StartupsVariationMeta[] = [
     implemented: true,
   },
   {
-    id: "living-product",
+    id: "living-financial-os",
     code: "E",
-    name: "Living Product Experience",
-    description: "Reserved for future experiment.",
-    implemented: false,
+    name: "The Living Financial OS",
+    description: "Interactive light-mode financial workspace, workflow explorer, and Solution Finder.",
+    implemented: true,
   },
   {
     id: "full-bleed-editorial",
