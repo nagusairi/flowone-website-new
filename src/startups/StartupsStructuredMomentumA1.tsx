@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { WebsiteHeader } from "../components/navigation-system";
 import { BookDemoModal } from "../components/book-demo";
 import { FinalFooter } from "../FinalHomepage";
-import { StartupsHero } from "./components/StartupsHero";
+import { StartupsHeroA1 } from "./components/StartupsHeroA1";
 import { StartupChallenges } from "./components/StartupChallenges";
 import { FinancialFoundationsBentoA1 } from "./components/FinancialFoundationsBentoA1";
 import { GrowthJourney } from "./components/GrowthJourney";
@@ -57,7 +57,7 @@ export default function StartupsStructuredMomentumA1() {
       <WebsiteHeader onDemo={openDemo} />
 
       <main id="main-content">
-        <StartupsHero onTalkToTeam={openDemo} />
+        <StartupsHeroA1 onTalkToTeam={openDemo} />
         <StartupChallenges />
         <FinancialFoundationsBentoA1 />
         <GrowthJourney />
