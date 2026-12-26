@@ -23,6 +23,10 @@ import {
   GeometricTransformationSculpture,
 } from "../components/enterprise-visuals/EnterpriseTransformationDiagrams";
 import {
+  DefaultDecisionTheatrePreview,
+  EnterprisePrioritySelector,
+} from "../components/enterprise-visuals/EnterpriseDecisionTheatre";
+import {
   EnterpriseCloseAndGstLedgers,
   EnterpriseExecutiveBrief,
   EnterpriseGovernanceMatrix,
@@ -124,6 +128,8 @@ export default function EnterpriseVisualAssetLab() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
           <IntelligenceStack3D material={material} staticPreview />
+          <DefaultDecisionTheatrePreview />
+          <EnterprisePrioritySelector />
           <GeometricTransformationSculpture assembled />
           <BeforeAfterContextTransformation />
           <EnterpriseAtlasHeroDiagram reducedMotion={reducedMotion} />

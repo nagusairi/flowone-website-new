@@ -1,0 +1,206 @@
+/* flowOne for Enterprises — Variation E: The Executive Decision Theatre */
+.ente-page {
+  background: #ffffff;
+  color: #101828;
+  font-family: "Lorin", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-top: 0;
+  overflow-x: clip;
+}
+
+.ente-wrap {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.ente-display {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
+  color: #101828;
+  margin: 0;
+}
+
+.ente-hero {
+  padding: clamp(2.75rem, 5.5vw, 4.75rem) 0 clamp(3rem, 5.5vw, 4.75rem);
+  background: radial-gradient(circle at 80% 15%, #eaf3fc 0%, #fafafc 55%, #ffffff 100%);
+  border-bottom: 1px solid #dce3ec;
+}
+
+.ente-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .ente-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ente-hero-title {
+  font-size: clamp(3.3rem, 6.8vw, 6.5rem);
+  margin: 0 0 1.2rem;
+}
+
+.ente-hero-title span {
+  color: #185fa5;
+}
+
+.ente-lead {
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  line-height: 1.65;
+  color: #374151;
+  margin: 0 0 1.8rem;
+  max-width: 58ch;
+}
+
+.ente-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.ente-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #185fa5;
+  color: #ffffff;
+  border: 1px solid #185fa5;
+  padding: 0.85rem 1.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.ente-btn-primary:hover {
+  background: #134d87;
+}
+
+.ente-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #101828;
+  border: 1px solid #cbd5e1;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.ente-btn-secondary:hover {
+  border-color: #185fa5;
+  background: #f8fafc;
+}
+
+.ente-scenario-bar {
+  position: sticky;
+  top: 50px;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #dce3ec;
+  padding: 0.7rem 0;
+}
+
+@media (max-width: 900px) {
+  .ente-scenario-bar {
+    position: static;
+  }
+}
+
+.ente-section {
+  padding: clamp(3.75rem, 6.5vw, 5.75rem) 0;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.ente-section--porcelain {
+  background: #fafafc;
+}
+
+.ente-section--lavender {
+  background: linear-gradient(180deg, #ffffff 0%, #f0eeff 52%, #eaf3fc 100%);
+}
+
+.ente-h2 {
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+  margin: 0.5rem 0 1rem;
+}
+
+.ente-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .ente-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ente-faq-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  margin-top: 1.75rem;
+  border-top: 2px solid #101828;
+}
+
+.ente-faq-item {
+  border-bottom: 1px solid #dce3ec;
+}
+
+.ente-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0.25rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #101828;
+  cursor: pointer;
+}
+
+.ente-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ente-faq-panel--open {
+  grid-template-rows: 1fr;
+}
+
+.ente-faq-inner {
+  overflow: hidden;
+}
+
+.ente-faq-answer {
+  padding: 0 0.25rem 1.25rem;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #374151;
+}
+
+.ente-closing {
+  padding: clamp(4.25rem, 7.5vw, 6.5rem) 0;
+  background: radial-gradient(circle at 80% 20%, #eaf3fc 0%, #f0eeff 48%, #ffffff 100%);
+  border-top: 1px solid #dce3ec;
+}

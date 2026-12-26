@@ -3,7 +3,7 @@ export type EnterpriseVariationId =
   | "intelligence-fabric"
   | "intelligence-atlas"
   | "enterprise-transformation"
-  | "enterprise-var-e"
+  | "decision-theatre"
   | "enterprise-var-f";
 
 export interface EnterpriseVariationMeta {
@@ -48,11 +48,12 @@ export const ENTERPRISE_VARIATIONS: EnterpriseVariationMeta[] = [
     implemented: true,
   },
   {
-    id: "enterprise-var-e",
+    id: "decision-theatre",
     code: "E",
-    name: "Variation E",
-    description: "Reserved for future enterprise design direction E.",
-    implemented: false,
+    name: "The Executive Decision Theatre",
+    description:
+      "Scenario-driven executive evaluation across 5 synchronized enterprise situations and adaptive charts.",
+    implemented: true,
   },
   {
     id: "enterprise-var-f",
