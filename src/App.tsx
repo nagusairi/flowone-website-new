@@ -5,6 +5,7 @@ import FinalHomepage from "./FinalHomepage";
 import FlowoneFinal from "./FlowoneFinal";
 import { STARTUPS_VARIATIONS, isStartupsVariationId } from "./startups/variationRegistry";
 import { isSmeVariationId } from "./smes/smeVariationRegistry";
+import { isEnterpriseVariationId } from "./enterprises/enterpriseVariationRegistry";
 
 const MegaMenuHandoffViewer = lazy(() => import("./components/MegaMenuHandoffViewer"));
 const StartupsStructuredMomentum = lazy(() => import("./startups/StartupsStructuredMomentum"));
@@ -14,6 +15,8 @@ const StartupsArchitecturalPrecision = lazy(() => import("./startups/StartupsArc
 const StartupsHub = lazy(() => import("./startups/StartupsHub"));
 const StartupsVisualAssetLab = lazy(() => import("./startups/StartupsVisualAssetLab"));
 const SmeHub = lazy(() => import("./smes/SmeHub"));
+const EnterpriseHub = lazy(() => import("./enterprises/EnterpriseHub"));
+const EnterpriseVisualAssetLab = lazy(() => import("./enterprises/EnterpriseVisualAssetLab"));
 
 type AppView =
   | "final"
@@ -37,7 +40,10 @@ type AppView =
   | "architecture-of-control"
   | "working-capital-journey"
   | "sme-financial-os"
-  | "business-without-silos";
+  | "business-without-silos"
+  | "enterprise-hub"
+  | "executive-briefing"
+  | "enterprise-visual-lab";
 
 function resolveInitialView(): AppView {
   if (typeof window === "undefined") return "final";
@@ -50,8 +56,11 @@ function resolveInitialView(): AppView {
   if (v === "architectural-precision") return "architectural-precision";
   if (v === "momentum-effect") return "momentum-effect";
   if (v === "structured-momentum-a1") return "structured-momentum-a1";
+  if (path.startsWith("/design-lab/enterprise-visuals")) return "enterprise-visual-lab";
   if (path.startsWith("/design-lab/sme-visuals")) return "sme-visual-lab";
   if (path.startsWith("/design-lab/startups-visuals")) return "startups-visual-lab";
+  if (isEnterpriseVariationId(v)) return v;
+  if (path.startsWith("/for-enterprises")) return "enterprise-hub";
   if (isSmeVariationId(v)) return v;
   if (path.startsWith("/for-smes")) return "sme-hub";
   if (isStartupsVariationId(v)) return v;
@@ -103,6 +112,13 @@ export default function App() {
         url.pathname = "/for-smes/";
         if (nextView === "sme-hub") url.searchParams.delete("view");
         else url.searchParams.set("view", nextView);
+      } else if (nextView === "enterprise-hub" || nextView === "executive-briefing") {
+        url.pathname = "/for-enterprises/";
+        if (nextView === "enterprise-hub") url.searchParams.delete("view");
+        else url.searchParams.set("view", nextView);
+      } else if (nextView === "enterprise-visual-lab") {
+        url.pathname = "/design-lab/enterprise-visuals/";
+        url.searchParams.delete("view");
       } else if (nextView === "startups-visual-lab") {
         url.pathname = "/design-lab/startups-visuals/";
         url.searchParams.delete("view");
@@ -124,7 +140,19 @@ export default function App() {
 
   return (
     <>
-      {view === "sme-hub" ? (
+      {view === "enterprise-hub" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Hub...</div>}>
+          <EnterpriseHub initialVariation="hub" />
+        </Suspense>
+      ) : view === "executive-briefing" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Variation A...</div>}>
+          <EnterpriseHub initialVariation="executive-briefing" />
+        </Suspense>
+      ) : view === "enterprise-visual-lab" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Visual Lab...</div>}>
+          <EnterpriseVisualAssetLab />
+        </Suspense>
+      ) : view === "sme-hub" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Hub...</div>}>
           <SmeHub initialVariation="hub" />
         </Suspense>
@@ -207,6 +235,9 @@ export default function App() {
         view !== "sme-financial-os" &&
         view !== "business-without-silos" &&
         view !== "sme-visual-lab" &&
+        view !== "enterprise-hub" &&
+        view !== "executive-briefing" &&
+        view !== "enterprise-visual-lab" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">
             <span className="flowone-switcher-tag">
