@@ -34,7 +34,8 @@ type AppView =
   | "connected-control"
   | "business-in-motion"
   | "architecture-of-control"
-  | "working-capital-journey";
+  | "working-capital-journey"
+  | "sme-financial-os";
 
 function resolveInitialView(): AppView {
   if (typeof window === "undefined") return "final";
@@ -92,7 +93,8 @@ export default function App() {
         nextView === "connected-control" ||
         nextView === "business-in-motion" ||
         nextView === "architecture-of-control" ||
-        nextView === "working-capital-journey"
+        nextView === "working-capital-journey" ||
+        nextView === "sme-financial-os"
       ) {
         url.pathname = "/for-smes/";
         if (nextView === "sme-hub") url.searchParams.delete("view");
@@ -137,6 +139,10 @@ export default function App() {
       ) : view === "working-capital-journey" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Variation D...</div>}>
           <SmeHub initialVariation="working-capital-journey" />
+        </Suspense>
+      ) : view === "sme-financial-os" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading SME Variation E...</div>}>
+          <SmeHub initialVariation="sme-financial-os" />
         </Suspense>
       ) : view === "startups-visual-lab" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Visual Asset Lab...</div>}>
@@ -186,6 +192,7 @@ export default function App() {
         view !== "business-in-motion" &&
         view !== "architecture-of-control" &&
         view !== "working-capital-journey" &&
+        view !== "sme-financial-os" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">
             <span className="flowone-switcher-tag">

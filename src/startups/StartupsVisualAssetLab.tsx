@@ -22,9 +22,13 @@ import {
 } from "../components/startup-visuals/StartupChartsAndDiagrams";
 import {
   CashConversionCycleSimulator,
+  DsoSensitivitySimulator,
   SmeCopilotSimulation,
+  SmeExceptionCentre,
   SmeFinancialClosePanel,
+  SmeFinancialCommandCentre5Tab,
   SmeGstAndBankReconPanels,
+  SmeSolutionFinder,
   SmeWorkingCapitalCommandCentre,
 } from "../components/sme-visuals/SmeDashboards";
 import {
@@ -238,8 +242,36 @@ export default function StartupsVisualAssetLab() {
         id: "sme-ccc-simulator",
         title: "Cash Conversion Cycle Simulator (DIO + DSO - DPO)",
         category: "SMEs" as const,
-        variations: "SME Variation D",
+        variations: "SME Variations D & E",
         node: <CashConversionCycleSimulator />,
+      },
+      {
+        id: "sme-5tab-command",
+        title: "SME Financial Command Centre (5-Tab OS)",
+        category: "SMEs" as const,
+        variations: "SME Variation E",
+        node: <SmeFinancialCommandCentre5Tab />,
+      },
+      {
+        id: "sme-dso-sensitivity",
+        title: "DSO Sensitivity Simulator",
+        category: "SMEs" as const,
+        variations: "SME Variation E",
+        node: <DsoSensitivitySimulator />,
+      },
+      {
+        id: "sme-exception-centre",
+        title: "SME Financial Exception Centre",
+        category: "SMEs" as const,
+        variations: "SME Variation E",
+        node: <SmeExceptionCentre />,
+      },
+      {
+        id: "sme-solution-finder",
+        title: "Personalized SME Solution Finder",
+        category: "SMEs" as const,
+        variations: "SME Variation E",
+        node: <SmeSolutionFinder />,
       },
     ],
     [reducedMotion, cashAlt]

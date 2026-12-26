@@ -547,3 +547,482 @@ export function CashConversionCycleSimulator() {
     </div>
   );
 }
+
+export function SmeFinancialCommandCentre5Tab() {
+  const [tab, setTab] = useState<"overview" | "receivables" | "gst" | "inventory" | "bank">("overview");
+
+  return (
+    <div className="sme-card" role="region" aria-label="SME Financial Command Centre Simulation">
+      <div className="sme-card-head">
+        <div>
+          <span className="sme-kicker">SME Financial Command Centre · Illustrative Simulation</span>
+          <h3 className="sme-card-title">{SME_META.companyName}</h3>
+        </div>
+        <span className="sme-pill-badge sme-pill-badge--violet">No Sign-In Required</span>
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px" }} role="tablist" aria-label="Command Centre 5 Views">
+        {[
+          { id: "overview", label: "Financial Overview" },
+          { id: "receivables", label: "Receivables" },
+          { id: "gst", label: "GST Reconciliation" },
+          { id: "inventory", label: "Inventory Intelligence" },
+          { id: "bank", label: "Bank Reconciliation" },
+        ].map((item) => {
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(item.id as typeof tab)}
+              style={{
+                padding: "6px 11px",
+                borderRadius: "8px",
+                border: `1px solid ${active ? "#185FA5" : "#DCE3EC"}`,
+                background: active ? "#185FA5" : "#FAFAFC",
+                color: active ? "#FFFFFF" : "#1F2937",
+                fontSize: "12.5px",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {tab === "overview" && (
+        <div className="sme-kpi-grid">
+          <div className="sme-kpi">
+            <div className="sme-kpi-label">Outstanding Receivables</div>
+            <div className="sme-kpi-val" style={{ color: "#185FA5" }}>{SME_OVERVIEW_METRICS.receivablesTotal}</div>
+          </div>
+          <div className="sme-kpi">
+            <div className="sme-kpi-label">Overdue Balances</div>
+            <div className="sme-kpi-val" style={{ color: "#B45309" }}>{SME_OVERVIEW_METRICS.overdueTotal}</div>
+          </div>
+          <div className="sme-kpi">
+            <div className="sme-kpi-label">Upcoming Payables</div>
+            <div className="sme-kpi-val" style={{ color: "#534AB7" }}>{SME_OVERVIEW_METRICS.upcomingPayables}</div>
+          </div>
+        </div>
+      )}
+
+      {tab === "receivables" && <SmeReceivablesAgeingChart />}
+
+      {tab === "gst" && (
+        <div className="sme-rows">
+          {SME_GST_RECORDS.map((r) => (
+            <div key={r.ref} className="sme-row">
+              <div>
+                <div className="sme-row-title">{r.ref}</div>
+                <div className="sme-row-sub">Books: {r.booksVal} · GSTR-2B: {r.gstr2bVal}</div>
+              </div>
+              <span className={`sme-pill-badge ${r.state === "Matched" ? "" : "sme-pill-badge--amber"}`}>{r.state}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === "inventory" && (
+        <div className="sme-rows">
+          {SME_INVENTORY_ITEMS.map((item) => (
+            <div key={item.sku} className="sme-row">
+              <div>
+                <div className="sme-row-title">{item.sku} · {item.name}</div>
+                <div className="sme-row-sub">{item.warehouse} · {item.daysOnHand} · {item.value}</div>
+              </div>
+              <span className={`sme-pill-badge ${item.status === "Healthy" ? "" : "sme-pill-badge--amber"}`}>{item.status}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === "bank" && (
+        <div className="sme-rows">
+          {SME_BANK_RECON_ITEMS.map((b) => (
+            <div key={b.id} className="sme-row">
+              <div>
+                <div className="sme-row-title">{b.narration} ({b.amount})</div>
+                <div className="sme-row-sub">{b.source} → {b.ref}</div>
+              </div>
+              <span className={`sme-pill-badge ${b.state === "Needs Review" ? "sme-pill-badge--amber" : ""}`}>{b.state}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="sme-foot-note">
+        <span>{SME_META.disclaimer}</span>
+        <span>All actions remain human-approved</span>
+      </div>
+    </div>
+  );
+}
+
+export function DsoSensitivitySimulator() {
+  const [annualSalesCr, setAnnualSalesCr] = useState(50);
+  const [currentDso, setCurrentDso] = useState(55);
+  const [altDso, setAltDso] = useState(42);
+
+  const currentAvgRecCr = (annualSalesCr * currentDso) / 365;
+  const altAvgRecCr = (annualSalesCr * altDso) / 365;
+  const diffCr = currentAvgRecCr - altAvgRecCr;
+
+  const handleReset = () => {
+    setAnnualSalesCr(50);
+    setCurrentDso(55);
+    setAltDso(42);
+  };
+
+  return (
+    <div className="sme-card" role="region" aria-label="Educational DSO Sensitivity Simulator">
+      <div className="sme-card-head">
+        <div>
+          <span className="sme-kicker">Educational Simulator · Local Only</span>
+          <h4 className="sme-card-title">DSO Sensitivity: (Sales × DSO) ÷ 365</h4>
+        </div>
+        <button
+          type="button"
+          onClick={handleReset}
+          style={{
+            padding: "5px 12px",
+            borderRadius: "8px",
+            border: "1px solid #DCE3EC",
+            background: "#FAFAFC",
+            fontSize: "12px",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          Reset
+        </button>
+      </div>
+
+      <div className="sme-kpi-grid">
+        <label className="sme-kpi" style={{ display: "block" }}>
+          <div className="sme-kpi-label">Annual Credit Sales (₹ Cr)</div>
+          <input
+            type="number"
+            min={1}
+            max={5000}
+            value={annualSalesCr}
+            onChange={(e) => setAnnualSalesCr(Math.max(1, Number(e.target.value) || 1))}
+            aria-label="Annual Credit Sales in Crores"
+            style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #CBD5E1", fontFamily: '"IBM Plex Mono", monospace', fontSize: "15px", fontWeight: 700 }}
+          />
+        </label>
+        <label className="sme-kpi" style={{ display: "block" }}>
+          <div className="sme-kpi-label">Current DSO (Days)</div>
+          <input
+            type="number"
+            min={0}
+            max={365}
+            value={currentDso}
+            onChange={(e) => setCurrentDso(Math.max(0, Number(e.target.value) || 0))}
+            aria-label="Current DSO"
+            style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #CBD5E1", fontFamily: '"IBM Plex Mono", monospace', fontSize: "15px", fontWeight: 700 }}
+          />
+        </label>
+        <label className="sme-kpi" style={{ display: "block" }}>
+          <div className="sme-kpi-label">Alternative DSO (Days)</div>
+          <input
+            type="number"
+            min={0}
+            max={365}
+            value={altDso}
+            onChange={(e) => setAltDso(Math.max(0, Number(e.target.value) || 0))}
+            aria-label="Alternative DSO"
+            style={{ width: "100%", padding: "6px 8px", borderRadius: "6px", border: "1px solid #CBD5E1", fontFamily: '"IBM Plex Mono", monospace', fontSize: "15px", fontWeight: 700 }}
+          />
+        </label>
+      </div>
+
+      <div style={{ padding: "14px 16px", borderRadius: "10px", background: "#EAF3FC", border: "1px solid #CFE2F7", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "10px" }}>
+        <div>
+          <div style={{ fontSize: "12px", color: "#374151" }}>Estimated Average Receivables Difference</div>
+          <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "22px", fontWeight: 700, color: "#185FA5" }}>
+            ₹{Math.abs(diffCr).toFixed(2)} Cr {diffCr >= 0 ? "lower" : "higher"}
+          </div>
+        </div>
+        <div style={{ fontSize: "12.5px", color: "#1F2937", maxWidth: "340px", lineHeight: 1.5 }}>
+          Current: ₹{currentAvgRecCr.toFixed(2)} Cr vs Alternative: ₹{altAvgRecCr.toFixed(2)} Cr.
+          Assumes stable annual credit sales; does not guarantee cash recovery.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function SmeExceptionCentre() {
+  const [cat, setCat] = useState<"receivables" | "gst" | "bank" | "suppliers">("receivables");
+
+  const data = {
+    receivables: {
+      title: "Overdue & Disputed Receivables",
+      context: "INV-20418 (₹6,80,000, 18 days past due) has a partial ₹4,00,000 receipt awaiting allocation.",
+      action: "Review partial payment UTR and send balance reminder via WhatsApp Business.",
+      rows: SME_INVOICES.slice(0, 2).map((i) => ({ ref: `${i.id} · ${i.customer}`, sub: i.dueStatus, val: i.amount, badge: i.priority })),
+    },
+    gst: {
+      title: "Books vs GSTR-2B Variances",
+      context: "4 of 122 purchase records require review before GSTR-3B preparation.",
+      action: "Request GSTR-1 filing confirmation from Narmada Industrial Fasteners for BILL-4412.",
+      rows: SME_GST_RECORDS.slice(0, 2).map((r) => ({ ref: r.ref, sub: r.gstr2bVal, val: r.booksVal, badge: r.state })),
+    },
+    bank: {
+      title: "Unmatched Email / WhatsApp Statement Entries",
+      context: "BNK-702 (₹1,85,000 credit) arrived via WhatsApp Business statement without customer reference.",
+      action: "Assign customer remittance advice and confirm match in ledger.",
+      rows: SME_BANK_RECON_ITEMS.slice(0, 2).map((b) => ({ ref: b.narration, sub: b.source, val: b.amount, badge: b.state })),
+    },
+    suppliers: {
+      title: "Supplier Invoices Requiring Review",
+      context: "BILL-4412 (₹3,45,000) is on hold due to missing GSTR-2B reflection.",
+      action: "Resolve GST exception before releasing payment approval.",
+      rows: SME_PAYABLES.slice(0, 2).map((p) => ({ ref: `${p.id} · ${p.supplier}`, sub: `Due ${p.dueDate} · ${p.gstState}`, val: p.amount, badge: p.approvalState })),
+    },
+  }[cat];
+
+  return (
+    <div className="sme-card" role="region" aria-label="SME Financial Exception Centre">
+      <div className="sme-card-head">
+        <div>
+          <span className="sme-kicker">Financial Exception Centre · Illustrative</span>
+          <h4 className="sme-card-title">{data.title}</h4>
+        </div>
+        <span className="sme-pill-badge sme-pill-badge--amber">Human Review</span>
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px" }} role="tablist" aria-label="Exception Categories">
+        {[
+          { id: "receivables", label: "Receivables" },
+          { id: "gst", label: "GST" },
+          { id: "bank", label: "Bank Reconciliation" },
+          { id: "suppliers", label: "Supplier Transactions" },
+        ].map((c) => {
+          const active = cat === c.id;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setCat(c.id as typeof cat)}
+              style={{
+                padding: "6px 12px",
+                borderRadius: "8px",
+                border: `1px solid ${active ? "#185FA5" : "#DCE3EC"}`,
+                background: active ? "#185FA5" : "#FAFAFC",
+                color: active ? "#FFFFFF" : "#1F2937",
+                fontSize: "13px",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {c.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <p style={{ margin: "0 0 12px", fontSize: "13.5px", color: "#374151" }}>{data.context}</p>
+
+      <div className="sme-rows">
+        {data.rows.map((r) => (
+          <div key={r.ref} className="sme-row">
+            <div>
+              <div className="sme-row-title">{r.ref}</div>
+              <div className="sme-row-sub">{r.sub}</div>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "12.5px", fontWeight: 700 }}>{r.val}</span>
+              <span className="sme-pill-badge sme-pill-badge--amber">{r.badge}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="sme-foot-note">
+        <span>Suggested human review: {data.action}</span>
+      </div>
+    </div>
+  );
+}
+
+export function SmeSolutionFinder({
+  onInterestsChange,
+}: {
+  onInterestsChange?: (summary: string[]) => void;
+}) {
+  const [businessType, setBusinessType] = useState("Manufacturing");
+  const [challenges, setChallenges] = useState<string[]>([
+    "Overdue customer payments",
+    "GST reconciliation",
+  ]);
+  const [system, setSystem] = useState("Tally");
+
+  const toggleChallenge = (ch: string) => {
+    const next = challenges.includes(ch)
+      ? challenges.filter((x) => x !== ch)
+      : [...challenges, ch];
+    setChallenges(next);
+    if (onInterestsChange) onInterestsChange(next);
+  };
+
+  const recommendations = [
+    ...(challenges.includes("Overdue customer payments") || challenges.includes("Customer credit exposure")
+      ? [{ name: "Customer-to-Cash & Credit Management", href: "/solutions/customer-to-cash/" }]
+      : []),
+    ...(challenges.includes("GST reconciliation") || challenges.includes("Bank reconciliation")
+      ? [{ name: "GST & AI-Assisted Bank Reconciliation", href: "/solutions/gst-compliance/" }]
+      : []),
+    ...(challenges.includes("Inventory visibility") || businessType === "Manufacturing"
+      ? [{ name: "Procure-to-Pay & Inventory Intelligence", href: "/solutions/procure-to-pay/" }]
+      : []),
+  ];
+
+  const finalRecs =
+    recommendations.length > 0
+      ? recommendations
+      : [{ name: "Unified Working Capital Overview", href: "/solutions/cash-and-banking/" }];
+
+  return (
+    <div className="sme-card" role="region" aria-label="Personalized SME Solution Finder">
+      <div className="sme-card-head">
+        <div>
+          <span className="sme-kicker">Interactive Discovery · Local Only</span>
+          <h4 className="sme-card-title">Personalized SME Solution Finder</h4>
+        </div>
+        <span className="sme-pill-badge">Rules-Based Guide</span>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <div>
+          <div style={{ fontWeight: 700, fontSize: "13.5px", marginBottom: "6px" }}>
+            1. What type of business do you operate?
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            {["Manufacturing", "Wholesale & Distribution", "Trading", "B2B Services", "Other growing business"].map((bt) => (
+              <button
+                key={bt}
+                type="button"
+                aria-pressed={businessType === bt}
+                onClick={() => setBusinessType(bt)}
+                style={{
+                  padding: "5px 11px",
+                  borderRadius: "999px",
+                  border: `1px solid ${businessType === bt ? "#185FA5" : "#DCE3EC"}`,
+                  background: businessType === bt ? "#185FA5" : "#FAFAFC",
+                  color: businessType === bt ? "#FFFFFF" : "#1F2937",
+                  fontSize: "12.5px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                {bt}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div style={{ fontWeight: 700, fontSize: "13.5px", marginBottom: "6px" }}>
+            2. Which financial challenges matter most? (Select multiple)
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            {[
+              "Overdue customer payments",
+              "Customer credit exposure",
+              "Cash visibility",
+              "GST reconciliation",
+              "Bank reconciliation",
+              "Inventory visibility",
+            ].map((ch) => {
+              const selected = challenges.includes(ch);
+              return (
+                <button
+                  key={ch}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => toggleChallenge(ch)}
+                  style={{
+                    padding: "5px 11px",
+                    borderRadius: "999px",
+                    border: `1px solid ${selected ? "#534AB7" : "#DCE3EC"}`,
+                    background: selected ? "#F0EEFF" : "#FAFAFC",
+                    color: selected ? "#534AB7" : "#1F2937",
+                    fontSize: "12.5px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  {selected ? "✓ " : ""}{ch}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <div style={{ fontWeight: 700, fontSize: "13.5px", marginBottom: "6px" }}>
+            3. Which systems are part of your existing setup?
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            {["Tally", "Zoho", "SAP", "Spreadsheets", "Other accounting or ERP systems"].map((sys) => (
+              <button
+                key={sys}
+                type="button"
+                aria-pressed={system === sys}
+                onClick={() => setSystem(sys)}
+                style={{
+                  padding: "5px 11px",
+                  borderRadius: "999px",
+                  border: `1px solid ${system === sys ? "#185FA5" : "#DCE3EC"}`,
+                  background: system === sys ? "#EAF3FC" : "#FAFAFC",
+                  color: system === sys ? "#185FA5" : "#1F2937",
+                  fontSize: "12.5px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                {sys}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ padding: "14px", borderRadius: "10px", background: "#F6F9FD", border: "1px solid #CFE2F7" }}>
+          <div className="sme-kicker">Suggested Areas for {businessType} ({system})</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "8px" }}>
+            {finalRecs.map((rec) => (
+              <a
+                key={rec.name}
+                href={rec.href}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: "8px",
+                  background: "#FFFFFF",
+                  border: "1px solid #DCE3EC",
+                  color: "#185FA5",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                  textDecoration: "none",
+                }}
+              >
+                {rec.name} →
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="sme-foot-note">
+        <span>Illustrative starting-point guide — not a commercial quote or financial advice.</span>
+      </div>
+    </div>
+  );
+}

@@ -51,8 +51,9 @@ export const SME_VARIATIONS: SmeVariationMeta[] = [
     id: "sme-financial-os",
     code: "E",
     name: "The SME Financial OS",
-    description: "Reserved for future SME variation E.",
-    implemented: false,
+    description:
+      "Interactive product-led experience with 5-tab Command Centre, DSO/CCC simulators, Exception Centre, and Solution Finder.",
+    implemented: true,
   },
   {
     id: "business-without-silos",
