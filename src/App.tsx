@@ -44,6 +44,7 @@ type AppView =
   | "enterprise-hub"
   | "executive-briefing"
   | "intelligence-fabric"
+  | "intelligence-atlas"
   | "enterprise-visual-lab";
 
 function resolveInitialView(): AppView {
@@ -116,7 +117,8 @@ export default function App() {
       } else if (
         nextView === "enterprise-hub" ||
         nextView === "executive-briefing" ||
-        nextView === "intelligence-fabric"
+        nextView === "intelligence-fabric" ||
+        nextView === "intelligence-atlas"
       ) {
         url.pathname = "/for-enterprises/";
         if (nextView === "enterprise-hub") url.searchParams.delete("view");
@@ -156,6 +158,10 @@ export default function App() {
       ) : view === "intelligence-fabric" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Variation B...</div>}>
           <EnterpriseHub initialVariation="intelligence-fabric" />
+        </Suspense>
+      ) : view === "intelligence-atlas" ? (
+        <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Variation C...</div>}>
+          <EnterpriseHub initialVariation="intelligence-atlas" />
         </Suspense>
       ) : view === "enterprise-visual-lab" ? (
         <Suspense fallback={<div style={{ padding: "4rem", textAlign: "center", color: "#475467" }}>Loading Enterprise Visual Lab...</div>}>
@@ -247,6 +253,7 @@ export default function App() {
         view !== "enterprise-hub" &&
         view !== "executive-briefing" &&
         view !== "intelligence-fabric" &&
+        view !== "intelligence-atlas" &&
         view !== "enterprise-visual-lab" &&
         (switcherVisible ? (
           <div className="flowone-page-switcher" role="navigation" aria-label="Page version comparison switcher">

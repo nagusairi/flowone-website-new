@@ -161,6 +161,19 @@
   border: 1.5px solid #101828;
 }
 
+.is3d-slab--cartographic {
+  background-color: rgba(250, 250, 252, 0.92);
+  background-image:
+    radial-gradient(circle at 75% 25%, rgba(24, 95, 165, 0.08) 0%, transparent 55%),
+    repeating-linear-gradient(0deg, transparent, transparent 22px, rgba(220, 227, 236, 0.45) 23px),
+    repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(220, 227, 236, 0.45) 23px);
+  border: 1.5px solid #185fa5;
+}
+.is3d-slab--cartographic.is3d-slab--intel {
+  background-color: rgba(240, 238, 255, 0.88);
+  border-color: #534ab7;
+}
+
 .is3d-slab--active {
   border-color: #185fa5 !important;
   box-shadow: 0 22px 44px rgba(24, 95, 165, 0.16);

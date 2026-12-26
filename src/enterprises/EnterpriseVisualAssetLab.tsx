@@ -14,6 +14,11 @@ import {
   StackMaterialPreset,
 } from "../components/enterprise-visuals/IntelligenceStack3D";
 import {
+  EnterpriseAtlasHeroDiagram,
+  InteractiveEnterpriseAtlas,
+  SignalPropagationAtlas,
+} from "../components/enterprise-visuals/EnterpriseAtlasDiagrams";
+import {
   EnterpriseCloseAndGstLedgers,
   EnterpriseExecutiveBrief,
   EnterpriseGovernanceMatrix,
@@ -73,6 +78,7 @@ export default function EnterpriseVisualAssetLab() {
                   { id: "frosted", label: "A: Frosted Glass" },
                   { id: "porcelain", label: "B: Porcelain" },
                   { id: "optical", label: "C: Optical (Default)" },
+                  { id: "cartographic", label: "D: Cartographic Atlas" },
                 ] as const
               ).map((m) => (
                 <button
@@ -113,6 +119,9 @@ export default function EnterpriseVisualAssetLab() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
           <IntelligenceStack3D material={material} staticPreview />
+          <EnterpriseAtlasHeroDiagram reducedMotion={reducedMotion} />
+          <InteractiveEnterpriseAtlas />
+          <SignalPropagationAtlas />
           <FinancialConsequenceMap />
           <RolePerspectiveExhibit />
           <ExecutiveSignalExhibit reducedMotion={reducedMotion} />
