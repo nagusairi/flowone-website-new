@@ -206,3 +206,204 @@
   background: radial-gradient(circle at 50% 20%, #eaf3fc 0%, #f0eeff 48%, #ffffff 100%);
   border-top: 1px solid #dce3ec;
 }
+
+/* ==========================================================================
+   Executive Oversight — Deconstructed Bento Grid × Technical Editorial Framing
+   ========================================================================== */
+.entb-oversight-frame {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.entb-oversight-rail {
+  border-top: 1.5px solid #101828;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.entb-rail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.entb-rail-k {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.entb-rail-v {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: #9ca3af;
+  line-height: 1.45;
+}
+
+.entb-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.entb-bento-cell {
+  position: relative;
+  border: 1px solid #dce3ec;
+  border-radius: 4px;
+  padding: 1.35rem 1.4rem;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(220, 227, 236, 0.36) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 227, 236, 0.36) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.entb-bento-cell--spotlight {
+  grid-column: span 7;
+  background-color: #fafafc;
+  border-color: #cbd5e1;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.entb-bento-cell--context {
+  grid-column: span 5;
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  padding: clamp(1.35rem, 2.2vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.entb-bento-role {
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 132px;
+}
+
+.entb-bento-role:hover {
+  border-color: #185fa5;
+}
+
+.entb-bento-role--active {
+  border-color: #185fa5;
+  background-color: #eaf3fc;
+  background-image:
+    linear-gradient(to right, rgba(24, 95, 165, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 95, 165, 0.08) 1px, transparent 1px);
+  box-shadow: inset 0 0 0 1px rgba(24, 95, 165, 0.25);
+}
+
+.entb-bento-span-5 { grid-column: span 5; }
+.entb-bento-span-4 { grid-column: span 4; }
+.entb-bento-span-3 { grid-column: span 3; }
+
+.entb-bento-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.entb-bento-role--active .entb-bento-meta {
+  color: #185fa5;
+  font-weight: 700;
+}
+
+.entb-bento-role-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #101828;
+  margin: 0;
+}
+
+.entb-bento-role-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.entb-bento-chip {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #dce3ec;
+  background: rgba(255, 255, 255, 0.9);
+  color: #374151;
+  border-radius: 2px;
+}
+
+.entb-bento-role--active .entb-bento-chip {
+  border-color: rgba(24, 95, 165, 0.35);
+  color: #101828;
+}
+
+.entb-context-nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.entb-context-node {
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.55rem 0.7rem;
+  border-radius: 2px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: #475467;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.entb-context-node--lit {
+  border-color: #534ab7;
+  background: #f0eeff;
+  color: #101828;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .entb-oversight-frame {
+    grid-template-columns: 1fr;
+  }
+  .entb-oversight-rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .entb-bento-cell--spotlight,
+  .entb-bento-cell--context,
+  .entb-bento-span-5,
+  .entb-bento-span-4,
+  .entb-bento-span-3 {
+    grid-column: span 12;
+  }
+}
