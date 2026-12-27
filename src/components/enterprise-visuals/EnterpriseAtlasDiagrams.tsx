@@ -84,62 +84,353 @@ const ATLAS_TERRITORIES = [
   },
 ];
 
+const HERO_ATLAS_NODES = [
+  {
+    id: "rev-ar",
+    cx: 85,
+    cy: 112,
+    code: "T-01",
+    basin: "Commercial Basin",
+    tone: "cobalt",
+    labelOffset: { x: 16, y: -25 },
+    links: ["credit", "cash-bank", "close"],
+  },
+  {
+    id: "credit",
+    cx: 345,
+    cy: 84,
+    code: "T-02",
+    basin: "Commercial Basin",
+    tone: "cobalt",
+    labelOffset: { x: 16, y: -25 },
+    links: ["rev-ar", "inv-wh", "gov"],
+  },
+  {
+    id: "inv-wh",
+    cx: 295,
+    cy: 204,
+    code: "T-03",
+    basin: "Commercial Basin",
+    tone: "cobalt",
+    labelOffset: { x: 16, y: -25 },
+    links: ["credit", "proc-ap", "close"],
+  },
+  {
+    id: "proc-ap",
+    cx: 85,
+    cy: 312,
+    code: "T-04",
+    basin: "Supply & Statutory",
+    tone: "cobalt",
+    labelOffset: { x: 16, y: -25 },
+    links: ["inv-wh", "gst", "cash-bank"],
+  },
+  {
+    id: "cash-bank",
+    cx: 365,
+    cy: 334,
+    code: "T-05",
+    basin: "Supply & Statutory",
+    tone: "cobalt",
+    labelOffset: { x: 16, y: -25 },
+    links: ["rev-ar", "proc-ap", "close"],
+  },
+  {
+    id: "gst",
+    cx: 540,
+    cy: 222,
+    code: "T-06",
+    basin: "Supply & Statutory",
+    tone: "cobalt",
+    labelOffset: { x: 16, y: -25 },
+    links: ["proc-ap", "close", "gov"],
+  },
+  {
+    id: "close",
+    cx: 675,
+    cy: 114,
+    code: "T-07",
+    basin: "Institutional Core",
+    tone: "cobalt",
+    labelOffset: { x: 16, y: -25 },
+    links: ["rev-ar", "cash-bank", "gst", "gov"],
+  },
+  {
+    id: "gov",
+    cx: 855,
+    cy: 320,
+    code: "T-08",
+    basin: "Intelligence Peak",
+    tone: "violet",
+    labelOffset: { x: -196, y: -25 },
+    links: ["credit", "gst", "close"],
+  },
+] as const;
+
+const HERO_ATLAS_PATHS = [
+  { from: "rev-ar", to: "credit", d: "M 85 112 Q 210 64 345 84", tone: "cobalt" },
+  { from: "rev-ar", to: "cash-bank", d: "M 85 112 C 165 215, 250 295, 365 334", tone: "cobalt" },
+  { from: "credit", to: "inv-wh", d: "M 345 84 Q 332 148 295 204", tone: "cobalt" },
+  { from: "inv-wh", to: "proc-ap", d: "M 295 204 Q 195 245 85 312", tone: "cobalt" },
+  { from: "proc-ap", to: "cash-bank", d: "M 85 312 Q 225 358 365 334", tone: "cobalt" },
+  { from: "proc-ap", to: "gst", d: "M 85 312 C 260 278, 415 244, 540 222", tone: "cobalt" },
+  { from: "cash-bank", to: "close", d: "M 365 334 C 480 250, 580 175, 675 114", tone: "cobalt" },
+  { from: "inv-wh", to: "close", d: "M 295 204 C 445 155, 560 124, 675 114", tone: "cobalt" },
+  { from: "gst", to: "close", d: "M 540 222 Q 615 178 675 114", tone: "cobalt" },
+  { from: "credit", to: "gov", d: "M 345 84 C 575 45, 815 145, 855 320", tone: "violet" },
+  { from: "gst", to: "gov", d: "M 540 222 Q 705 288 855 320", tone: "violet" },
+  { from: "close", to: "gov", d: "M 675 114 C 785 170, 845 245, 855 320", tone: "violet" },
+] as const;
+
 export function EnterpriseAtlasHeroDiagram({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  const [activeId, setActiveId] = useState<string>("gov");
+  const activeTerritory = ATLAS_TERRITORIES.find((t) => t.id === activeId) || ATLAS_TERRITORIES[7];
+  const activeNode = HERO_ATLAS_NODES.find((n) => n.id === activeId) || HERO_ATLAS_NODES[7];
+
   return (
-    <div className="ent-exhibit" role="region" aria-label="Enterprise Intelligence Atlas: 8 Connected Information Territories">
-      <div className="ent-exhibit-head">
+    <div
+      className="ent-exhibit"
+      style={{ padding: "1.5rem", background: "#FFFFFF" }}
+      role="region"
+      aria-label="Enterprise Intelligence Atlas: 8 Connected Information Territories"
+    >
+      <div className="ent-exhibit-head" style={{ marginBottom: "1rem" }}>
         <div>
-          <span className="ent-mono-label">Cartographic Landscape · Illustrative</span>
+          <span className="ent-mono-label">Topographic Information Cartography · Interactive</span>
           <h3 className="ent-exhibit-title">Eight Interconnected Enterprise Territories</h3>
         </div>
-        <span className="ent-tag">Atlas Overview</span>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <span className="ent-tag">{activeNode.code} · {activeNode.basin}</span>
+          <span className="ent-tag ent-tag--violet">Atlas Overview</span>
+        </div>
       </div>
 
-      <svg
-        viewBox="0 0 880 265"
-        style={{ width: "100%", height: "auto", display: "block" }}
-        role="img"
-        aria-label="Topographic information atlas connecting 8 enterprise financial and operational territories"
+      <div
+        style={{
+          border: "1px solid #DCE3EC",
+          background: "linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 100%)",
+          borderRadius: "4px",
+          overflow: "hidden",
+        }}
       >
-        {/* Topographic contour lines */}
-        <ellipse cx="440" cy="132" rx="410" ry="118" fill="none" stroke="#EDF1F7" strokeWidth="1.2" />
-        <ellipse cx="440" cy="132" rx="330" ry="92" fill="none" stroke="#EAF3FC" strokeWidth="1.2" />
-        <ellipse cx="440" cy="132" rx="220" ry="62" fill="none" stroke="#F0EEFF" strokeWidth="1.2" />
-
-        {/* Pathways */}
-        <path
-          d="M 130 96 L 130 130 L 745 130 M 335 96 L 335 162 M 540 96 L 540 162 M 745 96 L 745 162 M 130 130 L 130 162"
-          fill="none"
-          stroke="#185FA5"
-          strokeWidth="1.75"
-          strokeDasharray={reducedMotion ? undefined : "6 5"}
+        <svg
+          viewBox="0 0 940 410"
+          style={{ width: "100%", height: "auto", display: "block" }}
+          role="img"
+          aria-label="Interactive topographic information atlas connecting 8 enterprise financial and operational territories"
         >
-          {!reducedMotion && (
-            <animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.8s" repeatCount="indefinite" />
-          )}
-        </path>
+          <defs>
+            <pattern id="atlasSurveyGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#EEF2F6" strokeWidth="1" />
+            </pattern>
+            <radialGradient id="atlasBasinBlue" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#EAF3FC" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#EAF3FC" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="atlasPeakViolet" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#F0EEFF" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#F0EEFF" stopOpacity="0" />
+            </radialGradient>
+          </defs>
 
-        {ATLAS_TERRITORIES.map((t, idx) => (
-          <g key={t.id}>
-            <rect
-              x={t.x}
-              y={t.y}
-              width="185"
-              height="62"
-              rx="4"
-              fill="#FFFFFF"
-              stroke={idx === 7 ? "#534AB7" : "#185FA5"}
-              strokeWidth="1.35"
-            />
-            <text x={t.x + 12} y={t.y + 25} fontSize="11.5" fontWeight="700" fill="#101828" fontFamily="Lorin, sans-serif">
-              {t.name}
-            </text>
-            <text x={t.x + 12} y={t.y + 45} fontSize="10" fill={idx === 7 ? "#534AB7" : "#185FA5"} fontFamily="IBM Plex Mono, monospace">
-              {t.metric}
-            </text>
-          </g>
-        ))}
-      </svg>
+          {/* Subtle Survey Grid */}
+          <rect width="940" height="410" fill="url(#atlasSurveyGrid)" />
+
+          {/* Regional Elevation Basins */}
+          <ellipse cx="265" cy="145" rx="220" ry="125" fill="url(#atlasBasinBlue)" />
+          <ellipse cx="385" cy="295" rx="240" ry="110" fill="url(#atlasBasinBlue)" />
+          <ellipse cx="735" cy="215" rx="185" ry="150" fill="url(#atlasPeakViolet)" />
+
+          {/* Organic Topographic Contour Rings */}
+          <path
+            d="M 70 165 C 70 60, 260 25, 420 55 C 580 85, 860 55, 880 205 C 895 335, 700 385, 470 375 C 240 365, 70 295, 70 165 Z"
+            fill="none"
+            stroke="#E2E8F0"
+            strokeWidth="1"
+          />
+          <path
+            d="M 118 175 C 125 90, 285 65, 430 92 C 570 118, 805 92, 825 215 C 840 310, 675 352, 465 342 C 265 332, 110 275, 118 175 Z"
+            fill="none"
+            stroke="#DCE3EC"
+            strokeWidth="1"
+            strokeDasharray="4 4"
+          />
+          <path
+            d="M 555 215 C 555 115, 665 82, 765 112 C 855 138, 855 315, 755 338 C 655 362, 555 305, 555 215 Z"
+            fill="none"
+            stroke="#D6D3F5"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M 615 218 C 615 148, 690 125, 755 148 C 815 170, 815 288, 745 305 C 675 320, 615 278, 615 218 Z"
+            fill="none"
+            stroke="#C7C2F0"
+            strokeWidth="1"
+            strokeDasharray="3 3"
+          />
+
+          {/* Cartographic Basin Labels */}
+          <text x="64" y="42" fontSize="9.5" fill="#64748B" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.12em">
+            ZONE I · COMMERCIAL &amp; WORKING CAPITAL
+          </text>
+          <text x="64" y="388" fontSize="9.5" fill="#64748B" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.12em">
+            ZONE II · SUPPLY &amp; STATUTORY LEDGERS
+          </text>
+          <text x="652" y="42" fontSize="9.5" fill="#534AB7" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.12em">
+            ZONE III · CORE &amp; INTELLIGENCE PEAK
+          </text>
+
+          {/* Curved Information Arteries */}
+          {HERO_ATLAS_PATHS.map((p) => {
+            const isConnected = p.from === activeId || p.to === activeId;
+            const strokeColor = p.tone === "violet" ? "#534AB7" : "#185FA5";
+            return (
+              <g key={`${p.from}-${p.to}`}>
+                <path
+                  d={p.d}
+                  fill="none"
+                  stroke={strokeColor}
+                  strokeWidth={isConnected ? 2.2 : 1.1}
+                  strokeOpacity={isConnected ? 0.92 : 0.24}
+                />
+                {isConnected && !reducedMotion && (
+                  <path
+                    d={p.d}
+                    fill="none"
+                    stroke={strokeColor}
+                    strokeWidth="2.4"
+                    strokeDasharray="6 14"
+                    strokeLinecap="round"
+                  >
+                    <animate attributeName="stroke-dashoffset" from="40" to="0" dur="1.8s" repeatCount="indefinite" />
+                  </path>
+                )}
+              </g>
+            );
+          })}
+
+          {/* Cartographic Territory Beacons + Editorial Callouts */}
+          {HERO_ATLAS_NODES.map((node) => {
+            const t = ATLAS_TERRITORIES.find((item) => item.id === node.id)!;
+            const isActive = node.id === activeId;
+            const isLinked = (activeNode.links as readonly string[]).includes(node.id);
+            const accent = node.tone === "violet" ? "#534AB7" : "#185FA5";
+            const lx = node.cx + node.labelOffset.x;
+            const ly = node.cy + node.labelOffset.y;
+
+            return (
+              <g
+                key={node.id}
+                onClick={() => setActiveId(node.id)}
+                onMouseEnter={() => setActiveId(node.id)}
+                style={{ cursor: "pointer" }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${t.name}: ${t.metric}`}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveId(node.id);
+                  }
+                }}
+              >
+                {/* Beacon Halo */}
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r={isActive ? 17 : isLinked ? 12 : 9}
+                  fill={node.tone === "violet" ? "#F0EEFF" : "#EAF3FC"}
+                  stroke={accent}
+                  strokeOpacity={isActive ? 0.85 : isLinked ? 0.55 : 0.25}
+                  strokeWidth={isActive ? 1.5 : 1}
+                />
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r={isActive ? 5.5 : 4}
+                  fill={isActive ? accent : "#FFFFFF"}
+                  stroke={accent}
+                  strokeWidth="1.8"
+                />
+
+                {/* Editorial Callout Plaque */}
+                <g transform={`translate(${lx}, ${ly})`}>
+                  <rect
+                    x="0"
+                    y="0"
+                    width="180"
+                    height="50"
+                    rx="3"
+                    fill={isActive ? (node.tone === "violet" ? "#F5F3FF" : "#F0F7FF") : "#FFFFFF"}
+                    fillOpacity="0.96"
+                    stroke={isActive ? accent : isLinked ? accent : "#CBD5E1"}
+                    strokeWidth={isActive ? 1.6 : 1}
+                  />
+                  <text
+                    x="10"
+                    y="15"
+                    fontSize="8.5"
+                    fill={accent}
+                    fontFamily="IBM Plex Mono, monospace"
+                    letterSpacing="0.08em"
+                  >
+                    {node.code} · {t.metric}
+                  </text>
+                  <text
+                    x="10"
+                    y="34"
+                    fontSize="11.5"
+                    fontWeight="700"
+                    fill="#101828"
+                    fontFamily="Lorin, sans-serif"
+                  >
+                    {t.name}
+                  </text>
+                </g>
+              </g>
+            );
+          })}
+        </svg>
+
+        {/* Live Cartographic Field Note Bar */}
+        <div
+          style={{
+            borderTop: "1px solid #DCE3EC",
+            background: "#FAFBFD",
+            padding: "0.95rem 1.25rem",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "0.85rem 1.5rem",
+          }}
+        >
+          <div style={{ flex: "1 1 380px" }}>
+            <span
+              style={{
+                fontFamily: '"IBM Plex Mono", monospace',
+                fontSize: "0.7rem",
+                color: activeNode.tone === "violet" ? "#534AB7" : "#185FA5",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                fontWeight: 700,
+              }}
+            >
+              {activeNode.code} · {activeTerritory.name} — {activeTerritory.metric}
+            </span>
+            <p style={{ margin: "0.25rem 0 0", fontSize: "0.9rem", color: "#1F2937", lineHeight: 1.5 }}>
+              {activeTerritory.explanation}
+            </p>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+            {activeTerritory.processes.map((proc) => (
+              <span key={proc} className="ent-tag">
+                {proc}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
