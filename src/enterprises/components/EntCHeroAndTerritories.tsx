@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { FlowoneEyebrow } from "../../startups/components/FlowoneEyebrow";
 import {
+  ComparativeTerritoryLandscape,
   EnterpriseAtlasHeroDiagram,
   InteractiveEnterpriseAtlas,
 } from "../../components/enterprise-visuals/EnterpriseAtlasDiagrams";
-import { SilosToConnectedDiagram } from "../../components/sme-visuals/SmeDiagrams";
 
 interface HeroProps {
   onDemo: () => void;
@@ -93,7 +93,7 @@ export function EntCHeroAndTerritories({ onDemo }: HeroProps) {
               </div>
             </div>
 
-            <SilosToConnectedDiagram connected={connectedTerritories} />
+            <ComparativeTerritoryLandscape connected={connectedTerritories} />
           </div>
         </div>
       </section>

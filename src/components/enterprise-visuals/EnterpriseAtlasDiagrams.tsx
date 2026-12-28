@@ -435,6 +435,275 @@ export function EnterpriseAtlasHeroDiagram({ reducedMotion = false }: { reducedM
   );
 }
 
+const COMPARATIVE_NODES = [
+  { id: "sales", code: "01", label: "Sales & AR", sub: "Invoices · Ageing", x: 112, y: 82 },
+  { id: "bank", code: "02", label: "Bank & Cash", sub: "Statements · Receipts", x: 330, y: 66 },
+  { id: "gst", code: "03", label: "GST & GSTR-2B", sub: "ITC · Filings", x: 548, y: 82 },
+  { id: "inv", code: "04", label: "Inventory", sub: "Plants · Depots", x: 190, y: 266 },
+  { id: "ap", code: "05", label: "Suppliers & AP", sub: "POs · Vendor Bills", x: 470, y: 266 },
+] as const;
+
+const COMPARATIVE_LINKS = [
+  "M 112 82 Q 220 52 330 66",
+  "M 330 66 Q 440 52 548 82",
+  "M 112 82 Q 138 180 190 266",
+  "M 548 82 Q 522 180 470 266",
+  "M 190 266 Q 330 295 470 266",
+  "M 112 82 Q 220 135 330 168",
+  "M 330 66 L 330 168",
+  "M 548 82 Q 440 135 330 168",
+  "M 190 266 Q 255 210 330 168",
+  "M 470 266 Q 405 210 330 168",
+] as const;
+
+export function ComparativeTerritoryLandscape({ connected }: { connected: boolean }) {
+  return (
+    <div
+      className="ent-exhibit"
+      style={{ padding: "1.25rem", background: "#FFFFFF", border: "1px solid #DCE3EC" }}
+      role="region"
+      aria-label={connected ? "Connected Pathways Landscape" : "Isolated Territories Landscape"}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "0.75rem",
+          paddingBottom: "0.85rem",
+          marginBottom: "0.85rem",
+          borderBottom: "1px solid #EDF1F7",
+          fontFamily: '"IBM Plex Mono", monospace',
+          fontSize: "0.7rem",
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
+        }}
+      >
+        <span style={{ color: connected ? "#185FA5" : "#64748B", fontWeight: 700 }}>
+          {connected ? "STATE // CONNECTED PATHWAYS" : "STATE // ISOLATED TERRITORIES"}
+        </span>
+        <span className={connected ? "ent-tag ent-tag--blue" : "ent-tag"}>
+          {connected ? "Unified Financial Context" : "Manual Handoffs"}
+        </span>
+      </div>
+
+      <div
+        style={{
+          border: "1px solid #E2E8F0",
+          borderRadius: "4px",
+          background: connected
+            ? "linear-gradient(180deg, #FAFBFD 0%, #F4F8FD 100%)"
+            : "linear-gradient(180deg, #FAFAFC 0%, #F5F5F7 100%)",
+          overflow: "hidden",
+        }}
+      >
+        <svg
+          viewBox="0 0 660 336"
+          style={{ width: "100%", height: "auto", display: "block" }}
+          role="img"
+          aria-label={
+            connected
+              ? "Five enterprise territories connected to a unified financial context core"
+              : "Five enterprise territories operating in isolated silos without shared pathways"
+          }
+        >
+          <defs>
+            <pattern id="compSurveyGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E8EDF4" strokeWidth="0.9" />
+            </pattern>
+            <radialGradient id="compCoreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#534AB7" stopOpacity="0.18" />
+              <stop offset="60%" stopColor="#185FA5" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          <rect width="660" height="336" fill="url(#compSurveyGrid)" />
+
+          {/* Topographic Elevation Rings */}
+          <ellipse
+            cx="330"
+            cy="168"
+            rx="275"
+            ry="136"
+            fill="none"
+            stroke={connected ? "#DCE6F2" : "#E5E7EB"}
+            strokeWidth="1"
+          />
+          <ellipse
+            cx="330"
+            cy="168"
+            rx="190"
+            ry="94"
+            fill="none"
+            stroke={connected ? "#D5D2F4" : "#E5E7EB"}
+            strokeWidth="1"
+            strokeDasharray="4 4"
+          />
+
+          {connected && <circle cx="330" cy="168" r="112" fill="url(#compCoreGlow)" />}
+
+          {/* Pathways: Connected vs Severed Stubs */}
+          {connected ? (
+            <g>
+              {COMPARATIVE_LINKS.map((d, idx) => (
+                <g key={d}>
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={idx >= 5 ? "#534AB7" : "#185FA5"}
+                    strokeWidth={idx >= 5 ? 1.8 : 1.5}
+                    strokeOpacity="0.65"
+                  />
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={idx >= 5 ? "#534AB7" : "#185FA5"}
+                    strokeWidth="2.1"
+                    strokeDasharray="5 12"
+                    strokeLinecap="round"
+                  >
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      from="34"
+                      to="0"
+                      dur="2s"
+                      repeatCount="indefinite"
+                    />
+                  </path>
+                </g>
+              ))}
+            </g>
+          ) : (
+            <g>
+              {/* Fractured stubs showing isolation */}
+              <path d="M 185 82 L 222 82 M 248 66 L 268 66" stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="3 3" />
+              <path d="M 405 66 L 442 66 M 462 82 L 478 82" stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="3 3" />
+              <path d="M 122 124 L 138 158 M 162 204 L 176 230" stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="3 3" />
+              <path d="M 538 124 L 522 158 M 498 204 L 484 230" stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="3 3" />
+              <path d="M 272 266 L 310 266 M 350 266 L 388 266" stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="3 3" />
+            </g>
+          )}
+
+          {/* Central Nexus */}
+          <g transform="translate(248, 142)">
+            <rect
+              x="0"
+              y="0"
+              width="164"
+              height="52"
+              rx="4"
+              fill={connected ? "#F5F3FF" : "#FFFFFF"}
+              stroke={connected ? "#534AB7" : "#CBD5E1"}
+              strokeWidth={connected ? 1.6 : 1.1}
+              strokeDasharray={connected ? undefined : "4 4"}
+            />
+            <text
+              x="82"
+              y="22"
+              textAnchor="middle"
+              fontSize="9"
+              fontFamily="IBM Plex Mono, monospace"
+              letterSpacing="0.08em"
+              fill={connected ? "#534AB7" : "#64748B"}
+            >
+              {connected ? "UNIFIED NEXUS" : "CONTEXT GAP"}
+            </text>
+            <text
+              x="82"
+              y="39"
+              textAnchor="middle"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="Lorin, sans-serif"
+              fill={connected ? "#101828" : "#475467"}
+            >
+              {connected ? "Shared Financial Record" : "Manual Reconciliation"}
+            </text>
+          </g>
+
+          {/* 5 Territory Stations */}
+          {COMPARATIVE_NODES.map((n) => (
+            <g key={n.id} transform={`translate(${n.x - 78}, ${n.y - 28})`}>
+              <rect
+                x="0"
+                y="0"
+                width="156"
+                height="56"
+                rx="3"
+                fill="#FFFFFF"
+                stroke={connected ? "#185FA5" : "#CBD5E1"}
+                strokeWidth={connected ? 1.5 : 1.2}
+                strokeDasharray={connected ? undefined : "4 3"}
+              />
+              <text
+                x="12"
+                y="18"
+                fontSize="8.5"
+                fontFamily="IBM Plex Mono, monospace"
+                letterSpacing="0.08em"
+                fill={connected ? "#185FA5" : "#64748B"}
+              >
+                T-{n.code} · {connected ? "LINKED" : "ISOLATED"}
+              </text>
+              <text
+                x="12"
+                y="35"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="Lorin, sans-serif"
+                fill={connected ? "#101828" : "#374151"}
+              >
+                {n.label}
+              </text>
+              <text
+                x="12"
+                y="49"
+                fontSize="9"
+                fontFamily="IBM Plex Mono, monospace"
+                fill="#64748B"
+              >
+                {n.sub}
+              </text>
+            </g>
+          ))}
+        </svg>
+
+        <div
+          style={{
+            borderTop: "1px solid #E2E8F0",
+            background: "#FFFFFF",
+            padding: "0.75rem 1rem",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "0.75rem",
+            flexWrap: "wrap",
+            fontSize: "0.84rem",
+            color: "#374151",
+          }}
+        >
+          <span>
+            {connected
+              ? "Receivables, bank statements, GST, inventory, and payables share one traceable context."
+              : "Teams export spreadsheets and reconcile discrepancies manually across disconnected tools."}
+          </span>
+          <span
+            style={{
+              fontFamily: '"IBM Plex Mono", monospace',
+              fontSize: "0.72rem",
+              color: connected ? "#185FA5" : "#64748B",
+              fontWeight: 600,
+            }}
+          >
+            {connected ? "5/5 TERRITORIES SYNCED" : "0/5 PATHWAYS ACTIVE"}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function InteractiveEnterpriseAtlas() {
   const [selectedId, setSelectedId] = useState(ATLAS_TERRITORIES[0].id);
   const active = ATLAS_TERRITORIES.find((t) => t.id === selectedId) || ATLAS_TERRITORIES[0];
